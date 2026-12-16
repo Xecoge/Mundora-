@@ -135,9 +135,14 @@ async function msgAt(c, i) { const [r] = await kvMulti([['LRANGE', 'cm:' + c, St
 async function chatList(me) {
   const [ci, cu] = await kvMulti([['HGETALL', 'ci:' + me], ['HGETALL', 'cu:' + me]]);
   const C = pairs(ci), U = pairs(cu);
-  const E = Object.entries(C); const RD = E.length ? await kvMulti(E.map(([c]) => isG(c) ? ['HGETALL', 'cr:' + c] : ['HGET', 'cr:' + c, peerOf(c, me)])) : [];
-  const GS = await Promise.all(E.map(([c]) => isG(c) ? gget(c) : null));
-  const out = await Promise.all(E.map(async ([c, v], k) => { let o = {}; try { o = JSON.parse(v); } catch (e) {} const g = GS[k];
+  const E = Object.entries(C), groups = E.filter(([c]) => isG(c));
+  // One pipeline for read positions and group cards, regardless of folder count.
+  const RD = await kvMulti([
+    ...E.map(([c]) => isG(c) ? ['HGETALL', 'cr:' + c] : ['HGET', 'cr:' + c, peerOf(c, me)]),
+    ...groups.map(([c]) => ['GET', 'gr:' + c])
+  ]);
+  const GS = new Map(groups.map(([c], i) => [c, JSON.parse(RD[E.length + i] || 'null')]));
+  const out = await Promise.all(E.map(async ([c, v], k) => { let o = {}; try { o = JSON.parse(v); } catch (e) {} const g = GS.get(c);
     if (isG(c) && (!g || !(g.members || []).map(String).includes(String(me)))) return null;
     return { c, p: isG(c) ? null : peerOf(c, me), ...(g ? { g: gOut(g, me) } : {}), t: o.t || 0, f: o.f, n: o.n || 0, pv: (await open(c, o.pv)) || '', u: +U[c] || 0, r: isG(c) ? readOf(RD[k], me) : RD[k] == null ? -1 : +RD[k] }; }));
   return out.filter(Boolean).sort((a, b) => b.t - a.t);
@@ -220,27 +225,35 @@ export default async function handler(req, ctx) {
     const me = W.id;
 
     if (a === 'poll') {
-      if (q('hb')) await kvMulti([['SET', 'on:' + me, '1', 'EX', '35'], ['SET', 'ls:' + me, String(Date.now())]]); // «в сети», пока сайт открыт
-      const v = (await kv('GET', 'mv:' + me)) || '0';
+      const heartbeat = q('hb');
+      const v = (heartbeat ? (await kvMulti([['GET', 'mv:' + me], ['SET', 'on:' + me, '1', 'EX', '35'], ['SET', 'ls:' + me, String(Date.now())]]))[0] : await kv('GET', 'mv:' + me)) || '0';
       if (v === q('v')) return json({ v, same: 1 });
-      const c = q('c'), s = +q('s');
-      const out = { v, chats: await chatList(me) };
-      const cin = await kv('GET', 'cin:' + me);
-      if (cin) { const k = await jget('call:' + cin); const r = ringing(k, me); if (r) out.call = { id: k.id, from: r.by, kind: k.kind, group: r.group, t: k.t }; }
-      const G = c ? await access(c, me) : null;
-      if (c && G) {
-        const p = isG(c) ? null : peerOf(c, me);
-        const [raw, rd, ty, dl] = await kvMulti([['LRANGE', 'cm:' + c, String(Math.max(0, isFinite(s) ? s + 1 : 0)), '-1'], isG(c) ? ['HGETALL', 'cr:' + c] : ['HGET', 'cr:' + c, p], isG(c) ? ['GET', 'tyg:' + c] : ['GET', 'ty:' + c + ':' + p], ['HGETALL', 'cd:' + c]]);
-        out.msgs = await decodeMsgs(c, raw, Math.max(0, isFinite(s) ? s + 1 : 0)); out.read = isG(c) ? readOf(rd, me) : rd == null ? -1 : +rd; out.typing = isG(c) ? (ty && ty !== String(me) ? +ty : 0) : !!ty; out.del = Object.keys(pairs(dl)).map(Number); Object.assign(out, await extras(c, me));
-        if (isG(c)) out.g = gOut(G, me);
-      }
+      const c = q('c'), s = +q('s'), out = { v };
+      await Promise.all([
+        chatList(me).then(chats => { out.chats = chats; }),
+        (async () => {
+          const cin = await kv('GET', 'cin:' + me);
+          if (!cin) return;
+          const k = await jget('call:' + cin), r = ringing(k, me);
+          if (r) out.call = { id: k.id, from: r.by, kind: k.kind, group: r.group, t: k.t };
+        })(),
+        (async () => {
+          const G = c ? await access(c, me) : null;
+          if (c && G) {
+            const p = isG(c) ? null : peerOf(c, me);
+            const [[raw, rd, ty, dl], extra] = await Promise.all([kvMulti([['LRANGE', 'cm:' + c, String(Math.max(0, isFinite(s) ? s + 1 : 0)), '-1'], isG(c) ? ['HGETALL', 'cr:' + c] : ['HGET', 'cr:' + c, p], isG(c) ? ['GET', 'tyg:' + c] : ['GET', 'ty:' + c + ':' + p], ['HGETALL', 'cd:' + c]]), extras(c, me)]);
+            out.msgs = await decodeMsgs(c, raw, Math.max(0, isFinite(s) ? s + 1 : 0)); out.read = isG(c) ? readOf(rd, me) : rd == null ? -1 : +rd; out.typing = isG(c) ? (ty && ty !== String(me) ? +ty : 0) : !!ty; out.del = Object.keys(pairs(dl)).map(Number); Object.assign(out, extra);
+            if (isG(c)) out.g = gOut(G, me);
+          }
+        })()
+      ]);
       return json(out);
     }
     if (a === 'hist') {
       const c = q('c'); const G = await access(c, me); if (!G) return json({ error: 'Нет доступа' }, 403);
-      const len = await kv('LLEN', 'cm:' + c); const before = q('before') == null ? len : Math.min(len, +q('before')); const from = Math.max(0, before - 60);
+      const [len, extra] = await Promise.all([kv('LLEN', 'cm:' + c), extras(c, me)]); const before = q('before') == null ? len : Math.min(len, +q('before')); const from = Math.max(0, before - 60);
       const [raw, rd, dl] = await kvMulti([['LRANGE', 'cm:' + c, String(from), String(before - 1)], isG(c) ? ['HGETALL', 'cr:' + c] : ['HGET', 'cr:' + c, peerOf(c, me)], ['HGETALL', 'cd:' + c]]);
-      return json({ msgs: before > 0 ? await decodeMsgs(c, raw, from) : [], from, read: isG(c) ? readOf(rd, me) : rd == null ? -1 : +rd, del: Object.keys(pairs(dl)).map(Number), ...(await extras(c, me)), ...(isG(c) ? { g: gOut(G, me) } : {}) });
+      return json({ msgs: before > 0 ? await decodeMsgs(c, raw, from) : [], from, read: isG(c) ? readOf(rd, me) : rd == null ? -1 : +rd, del: Object.keys(pairs(dl)).map(Number), ...extra, ...(isG(c) ? { g: gOut(G, me) } : {}) });
     }
     if (a === 'ginfo') {
       const c = q('c'); const G = await access(c, me);

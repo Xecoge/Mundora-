@@ -2273,6 +2273,207 @@ body.ms-quiet-calls .cl *,body.ms-quiet-calls .cl,.msgr.ms-reduced{animation:non
 .msgr .ms-main .ms-msgs{padding-bottom:calc(90px + env(safe-area-inset-bottom));-webkit-mask-image:linear-gradient(transparent calc(36px + env(safe-area-inset-top)),#000 calc(72px + env(safe-area-inset-top)));mask-image:linear-gradient(transparent calc(36px + env(safe-area-inset-top)),#000 calc(72px + env(safe-area-inset-top)))}
 .msgr .ms-main .ms-cht .ms-person .ms-vf{vertical-align:middle}
 @media(max-height:500px) and (pointer:coarse){.msgr .ms-main .ms-ch .ms-back{display:grid}.msgr .ms-main .ms-msgs .mb{max-width:76%}}
+/* Chat list and theme tokens */
+.msgr{--ink:#fafaff;--secondary:#b3b5c6;--panel:#ffffff0d;--rule:#ffffff17}
+.msgr.day{--ink:#182036;--secondary:#535d71;--panel:#ffffff89;--rule:#202c4c22}
+.msgr:where(.ios,.day) .ms-side{font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;color:var(--ink)}
+.msgr:where(.ios,.day) .ms-side .ms-lhead{padding:calc(10px + env(safe-area-inset-top)) 16px 9px;min-height:64px;gap:8px}
+.msgr:where(.ios,.day) .ms-lhead h1{text-align:left;font-size:30px;font-weight:770;letter-spacing:-.04em}
+.msgr:where(.ios,.day) .ms-lhead .ms-home{order:1}
+.msgr:where(.ios,.day) .ms-lhead .ms-palette{order:2}
+.msgr:where(.ios,.day) .ms-lhead .ib[data-act=ms-newchat]{order:3;background:var(--ms-bubble);color:white}
+.msgr:where(.ios,.day) .ms-lhead:not(.ms-lsel) .ib:not([data-act=ms-newchat]){background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule),inset 0 1px #ffffff20}
+.msgr:where(.ios,.day) .ms-palette .i{width:24px;height:24px}
+.msgr:where(.ios,.day) .ms-side .ms-search{margin:2px 15px 6px;border-radius:26px;background:var(--panel);border-color:var(--rule);color:var(--secondary);box-shadow:inset 0 1px #ffffff09}
+.msgr:where(.ios,.day) .ms-side .ms-search:focus-within{border-color:var(--tone)}
+.msgr:where(.ios,.day) .ms-side .ms-search input{color:var(--ink)}
+.msgr:where(.ios,.day) .ms-side .ms-search input::placeholder{color:var(--secondary)}
+.msgr:where(.ios,.day) .ms-list{padding-inline:7px;padding-top:2px}
+.msgr:where(.ios,.day) .ms-ftabs{align-items:center;gap:6px;padding:4px 8px 7px}
+.msgr:where(.ios,.day) .ms-ftab{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;min-height:39px;border-radius:20px;border:0;background:transparent;color:var(--secondary);padding:0 12px;font-size:14px}
+.msgr:where(.ios,.day) .ms-ftab.on{color:var(--tone);background:var(--tint);box-shadow:inset 0 0 0 1px var(--rule)}
+.msgr:where(.ios,.day) .ms-ftab b{border-radius:11px;padding:2px 6px;min-width:19px;color:white;font-size:11.5px;background:var(--ms-bubble)}
+.msgr:where(.ios,.day) .ms-list .ms-it{padding:9px 9px;min-height:80px;margin:0;gap:13px;border-radius:21px;color:var(--ink)}
+.msgr:where(.ios,.day) .ms-list .ms-avw{display:grid;place-items:center}
+.msgr:where(.ios,.day) .ms-list .ms-it .ms-ava{width:60px;height:60px;box-shadow:inset 0 0 0 1px var(--rule);background-color:var(--panel)}
+.msgr:where(.ios,.day) .ms-list .ms-dot{background:#35cf7c;box-shadow:0 0 0 2.5px var(--base);bottom:3px;right:2px}
+.msgr:where(.ios,.day) .ms-list .ms-it .ms-r1 b{font-size:17px;font-weight:650;letter-spacing:-.018em;line-height:1.28}
+.msgr:where(.ios,.day) .ms-list .ms-it .ms-r2{min-height:22px;gap:12px}
+.msgr:where(.ios,.day) .ms-list .ms-it .ms-r2 span,.msgr:where(.ios,.day) .ms-list .ms-tm,.msgr:where(.ios,.day) .ms-list .ms-sec,.msgr:where(.ios,.day) .ms-list .ms-empty{color:var(--secondary)}
+.msgr:where(.ios,.day) .ms-list .ms-it .ms-r2 span{font-size:15px;line-height:1.3}
+.msgr:where(.ios,.day) .ms-list .ms-tm{font-size:12.5px;font-variant-numeric:tabular-nums}
+.msgr:where(.ios,.day) .ms-list .ms-it+.ms-it .ms-itx:before{display:none}
+.msgr:where(.ios,.day) .ms-list .ms-it{position:relative}
+.msgr:where(.ios,.day) .ms-list .ms-it+.ms-it:after{content:'';position:absolute;inset:-1px 5px auto 82px;height:1px;transform:scaleY(.5);background:var(--rule)}
+.msgr:where(.ios,.day) .ms-list .ms-it.on,.msgr:where(.ios,.day) .ms-list .ms-it:active{background:var(--tint);border-color:transparent}
+.msgr:where(.ios,.day) .ms-list .ms-it .ms-ub:not(.mut){background:var(--ms-bubble)!important}
+.msgr:where(.ios,.day) .ms-list .ms-it .ms-ub.mut{background:#737e96!important}
+.msgr:where(.ios,.day) .ms-list .ms-r2 em,.msgr:where(.ios,.day) .ms-list .ms-tk.rd,.msgr:where(.ios,.day) .ms-list .ms-it:has(.ms-ub:not(.mut)) .ms-tm{color:var(--tone)}
+.msgr:where(.ios,.day) .ms-list .ms-empty b{color:var(--ink)}
+.msgr:where(.ios,.day) .ms-tabs .ms-drop{background:var(--tint)}
+.msgr:where(.ios,.day) .ms-tabs button.on{color:var(--tab-tone)!important}
+.msgr:where(.ios,.day) .ms-tabs{background:linear-gradient(170deg,#ffffff10,transparent 55%),var(--surface)!important}
+.msgr.day .ms-main::before{filter:invert(1)}
+.msgr.day .ms-main .mb.th:not(.bare){background:#fffffff5;color:#182036}
+.msgr.day .ms-main .mb.th:not(.bare) .ms-mt{color:#60697a}
+.msgr.day .ms-hello,.msgr.day .ms-hello b,.msgr.day .ms-blank b,.msgr.day .ms-blank{color:var(--ink)}
+.msgr.ms-compact .ms-list .ms-it{min-height:62px;padding:5px 9px}
+.msgr.ms-compact .ms-list .ms-ava{width:46px;height:46px}
+.msgr.ms-compact .ms-list .ms-it+.ms-it:after{left:68px}
+.msgr.ms-compact .ms-list .ms-it .ms-r1 b{font-size:15.5px}
+.msgr.ms-compact .ms-list .ms-it .ms-r2 span{font-size:13.5px}
+.msgr.ms-compact .ms-list .ms-it .ms-r2{margin-top:0}
+.msgr .ms-set .st-mini.light .st-sample:not(.me){background:white;color:#1c2335}
+.msgr .ms-set .st-mini .w{height:114px}
+.msgr .ms-set .st-mini .nm{font-size:14px}
+.msgr .ms-set .st-wallgrid{padding-bottom:12px}
+.msgr .st-page[data-key=root-walls] .st-illustration{display:none}
+.msgr .st-page[data-key=root-walls] .st-lead{margin-bottom:10px}
+@media(max-width:355px),(max-height:500px){
+ .msgr .ms-side .ms-lhead{padding-inline:12px;gap:6px}
+ .msgr .ms-lhead h1{font-size:24px}
+ .msgr .ms-list .ms-it{min-height:70px;gap:10px;padding-inline:6px}
+ .msgr .ms-list .ms-it .ms-ava{width:52px;height:52px}
+ .msgr .ms-list .ms-it+.ms-it:after{left:68px}
+}
+@media(max-height:500px){.msgr .ms-side .ms-lhead{min-height:50px;padding-block:3px}.msgr .ms-side .ms-search{height:38px;margin-block:0}.msgr .ms-ftabs{padding-block:2px}}
+/* Each scene uses the existing gift art, independently of profile placement. */
+mu-gift{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:1;pointer-events:none;flex:none;overflow:visible}
+.pfg-t mu-gift{width:62%}
+.tgp-stage.bubbles .tgp-g mu-gift{width:60%}
+.gv-img mu-gift{width:120px}
+.gs-it mu-gift,.tgp-gt mu-gift{width:62px;margin-bottom:4px}
+mu-gift .gift-object{display:block;position:absolute;inset:0;transform-origin:50% 65%}
+mu-gift .gift-object>img,.tgp-stage.bubbles .tgp-g mu-gift .gift-object>img{display:block;width:100%!important;height:100%!important;object-fit:contain;position:absolute;inset:0;margin:0;z-index:1}
+mu-gift .gift-fx{position:absolute;display:block;z-index:2;pointer-events:none;opacity:0}
+mu-gift .shine{background:linear-gradient(115deg,transparent 35%,#fff9 49%,transparent 61%);background-size:300% 100%;mix-blend-mode:screen;mask:var(--art) center/contain no-repeat;-webkit-mask:var(--art) center/contain no-repeat}
+mu-gift .glint{background:#fffcda;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%)}
+mu-gift .jet{background:linear-gradient(45deg,transparent 4%,#ff8324 35%,#fffbd9 76%);clip-path:polygon(0 100%,34% 18%,92% 0,80% 60%);filter:drop-shadow(0 0 3px #ff9a30);z-index:0}
+mu-gift .rotor{border-radius:50%;background:repeating-conic-gradient(#c498ff99 0 14deg,#20113f77 16deg 60deg);mask:radial-gradient(transparent 18%,black 22%);-webkit-mask:radial-gradient(transparent 18%,black 22%)}
+mu-gift .ring{border-radius:50%;border:2px solid currentColor}
+mu-gift .orb{border-radius:50%;background:radial-gradient(circle at 30% 25%,white,currentColor 48%,transparent 78%)}
+mu-gift .note{fill:currentColor;overflow:visible}
+.gv-img:has(mu-gift){cursor:pointer;touch-action:manipulation}
+.gv .gv-img:has(mu-gift){margin-top:32px}
+.msgr .ms-side .ms-it .ms-ava.ms-fav{color:white;background:var(--ms-bubble)}
+.msgr.day .ms-side .ms-list .ms-archi{color:white;background:#738196}
+.msgr.day .ms-list .ms-push{color:#fff}
+.msgr .ms-side .ms-ftabs{scrollbar-width:none}
+.msgr .ms-list .ms-it .ms-tk{vertical-align:middle}
+@media(max-width:355px){.msgr .ms-side .ms-lhead h1{font-size:22px}}
+/* iPhone navigation and grouped lists. Keep backdrop filtering off scrolling cells. */
+.msgr.ios{
+ --paper:color-mix(in srgb,var(--base) 65%,#060609);
+ --group:color-mix(in srgb,var(--base) 60%,#303037);
+ --frost:color-mix(in srgb,var(--group) 74%,transparent);
+ --edge:#ffffff26;--gleam:#ffffff20;--muted:#a6a6b0;
+ --blur:blur(22px) saturate(170%);--line:color-mix(in srgb,var(--ink) 15%,transparent);
+ font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.015em;color-scheme:dark;
+}
+.msgr.ios.day{--paper:color-mix(in srgb,var(--base) 21%,white);--group:#fff;--frost:#ffffffac;--edge:#ffffffbf;--gleam:#ffffffd9;--muted:#666671;--ink:#121217;color-scheme:light}
+.msgr.ios.automatic{--paper:#070709;--group:#1c1c1e;--tone:#43acff!important;--ms-bubble:linear-gradient(145deg,#1685f5,#006bcc)!important}
+.msgr.ios.automatic.day{--paper:#fff;--tone:#0072e2!important;--ms-sky:radial-gradient(ellipse at 0% 60%,#c4ead8,transparent 71%),radial-gradient(ellipse at 90% 92%,#e0cfff,transparent 62%),#b8daff!important}
+.msgr.ios .ms-side{background:var(--paper)!important;font-family:inherit}
+.msgr.ios .ms-side .ms-lhead{padding-inline:14px;gap:6px}
+.msgr.ios .ms-lhead:not(.ms-lsel) h1{order:1;text-align:center;font-size:19px;font-weight:690;letter-spacing:-.025em;padding-left:50px}
+.msgr.ios .ms-lhead .ms-home{order:0}
+.msgr.ios .ms-side .ms-search,.msgr.ios .ms-set .st-find{background:color-mix(in srgb,var(--ink) 7%,transparent);border:0;box-shadow:none;height:40px;border-radius:22px;color:var(--muted)}
+.msgr.ios .ms-side .ms-search{margin:4px 15px 7px}
+.msgr.ios .ms-side .ms-search input{font-size:17px;-webkit-appearance:none;min-width:0}
+.msgr.ios .ms-search input::placeholder,.msgr.ios .ms-set .st-find input::placeholder{color:var(--muted)}
+.msgr.ios .ms-ftabs{padding-inline:14px;gap:2px;box-shadow:0 .5px var(--line)}
+.msgr.ios .ms-ftab{font-size:14.5px;min-height:36px;color:var(--muted);padding-inline:12px}
+.msgr.ios .ms-ftab.on,.msgr.ios .ms-tabs .ms-drop{background:color-mix(in srgb,var(--tone) 12%,transparent);box-shadow:none;color:var(--tone)}
+.msgr.ios .ms-list{padding-inline:0}
+.msgr.ios .ms-list .ms-it{padding-inline:14px;gap:12px;border-radius:0}
+.msgr.ios .ms-list .ms-it+.ms-it:after{left:86px;background:var(--line);height:.5px}
+.msgr.ios .ms-list .ms-it .ms-r1 b{font-weight:640;font-size:17px;letter-spacing:-.025em}
+.msgr.ios .ms-list .ms-it .ms-r2 span{color:var(--muted);font-size:15.5px}
+.msgr.ios .ms-list .ms-it .ms-tm{font-size:13px;color:var(--muted)}
+.msgr.ios .ms-list .ms-it:active{background:var(--panel);transform:none}
+.msgr.ios.ms-compact .ms-list .ms-it+.ms-it:after{left:72px}
+.msgr.ios .ms-tabs,.msgr.ios .ms-side .ms-lhead .ib:not([data-act=ms-newchat]),.msgr.ios .ms-main .ms-ch :is(.ib,a.ms-cht.lq,div.ms-cht),.msgr.ios .ms-main .ms-comp :is(.ms-att,.ms-mic:where(.ms-comp:not(.rec) *),.ms-inp.lq),.msgr.ios .ms-set .st-back,.msgr.ios .ms-emo{
+ background:linear-gradient(165deg,var(--gleam),transparent 40%),var(--frost)!important;
+ -webkit-backdrop-filter:var(--blur)!important;backdrop-filter:var(--blur)!important;
+ border:0!important;color:var(--ink)!important;
+ box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 1px #ffffff54,0 1px 3px #16223c10,0 4px 18px #1724421a!important;
+}
+.msgr.ios .ms-tabs{border-radius:39px;height:68px;padding:5px;bottom:calc(8px + env(safe-area-inset-bottom))}
+.msgr.ios .ms-tabs button{font-size:11px;font-weight:550;letter-spacing:-.02em;color:var(--ink);gap:3px}
+.msgr.ios .ms-tabs button.on{color:var(--tone)!important}
+.msgr.ios .ms-tabs button .i{height:27px;width:27px}
+.msgr.ios .ms-tabs .ms-drop{border-radius:32px;transition:transform .35s cubic-bezier(.2,.82,.22,1.12),width .25s}
+.msgr.ios .ms-tabs button:first-of-type svg path,.msgr.ios .ms-tabs button:first-of-type svg circle:nth-child(2){fill:var(--paper)}
+.msgr.ios .ms-main .ms-comp{background:none;padding-top:8px}
+.msgr.ios .ms-main .ms-comp :is(textarea,.ms-emob){color:var(--ink)}
+.msgr.ios .ms-main .ms-comp textarea{font-size:17px}
+.msgr.ios .ms-main .ms-comp textarea::placeholder,.msgr.ios .ms-ch .ms-cht .ms-person small{color:var(--muted)}
+.msgr.ios .ms-main .ms-comp .ms-send{background:var(--ms-bubble)!important}
+.msgr.ios .ms-main .ms-ch a.ms-cht.lq{min-width:0;padding:5px 16px 5px 6px;gap:9px;border-radius:28px}
+.msgr.ios .ms-main .ms-ch .ms-person b{font-size:16px;font-weight:650}
+.msgr.ios .ms-main .ms-msgs .mb:not(.bare){border:0;box-shadow:0 1px 2px #00102d18;letter-spacing:-.013em}
+.msgr.ios .ms-main .ms-msgs .mb.th:not(.bare){background:var(--group);color:var(--ink)}
+.msgr.ios .ms-main .ms-day span{background:#1b273f64;color:white;border:0}
+.msgr.ios .ms-set{background:color-mix(in srgb,var(--paper) 94%,#4a517b);color:var(--ink)}
+.msgr.ios .ms-set .st-nav{background:color-mix(in srgb,var(--paper) 69%,transparent)!important;border:0!important;box-shadow:none}
+.msgr.ios .ms-set :is(.st-row,.st-title,.st-back,.st-find input,.st-me,.st-mini .nm){color:var(--ink)}
+.msgr.ios .ms-set :is(.st-card,.st-mini){background:var(--group);border-color:transparent;border-radius:23px}
+.msgr.ios .ms-set .st-mini.on{box-shadow:0 0 0 2px var(--tone)}
+.msgr.ios .ms-set :is(.st-mini .nm svg,.st-add .st-tx){color:var(--tone)}
+.msgr.ios .ms-set .st-row{min-height:53px;font-size:16.5px;font-weight:440}
+.msgr.ios .ms-set .st-row+.st-row{border-top:.5px solid var(--line)}
+.msgr.ios .ms-set :is(.st-tx small,.st-label,.st-lead,.st-note,.st-row em,.st-me small){color:var(--muted)}
+.msgr.ios .ms-set .st-label{font-size:13px;font-weight:510;margin-left:16px}
+.msgr.ios .ms-set .st-profile{border:0;background:linear-gradient(125deg,#174a95,#6a56ca 66%,#8c72ef)}
+.msgr.ios .ms-set .st-tg i{background:#85859462}
+.msgr.ios .ms-set .st-tg input:checked+i{background:#31c759}
+.msgr.ios .ms-set .st-tg i:after{box-shadow:0 2px 4px #0002}
+.msgr.ios .ms-set .st-tg input:focus-visible+i{outline:2px solid var(--tone);outline-offset:3px}
+.msgr.ios :is(.ib,.ms-ftab,.ms-att,.ms-send,.ms-mic){transition:transform .2s,background-color .2s}
+.msgr.ios :is(.ib,.ms-ftab,.ms-att):active{transform:scale(.92)}
+@media(max-height:500px){.msgr.ios .ms-tabs{height:54px}.msgr.ios .ms-tabs button .i{height:21px}}
+@media(prefers-reduced-transparency:reduce){.msgr.ios{--frost:var(--group);--blur:none}}
+.msgr.ios.ms-reduced{--frost:var(--group);--blur:none}
+.msgr.ios.automatic.day{--group:white}
+.msgr.ios .ms-set .st-profile small{color:#f4f4ff}
+.msgr.ios .ms-set .st-me .pill,.msgr.ios .ms-set .st-folder .add,.msgr.ios .ms-set .st-btn.ghost{color:var(--tone);background:var(--tint)}
+.msgr.ios .ms-set .st-folder{background:var(--group);color:var(--ink)}
+.msgr.ios .ms-set .st-system{margin:0 0 15px;justify-content:center;gap:7px;border-radius:22px;background:var(--group);color:var(--tone);font-weight:550;min-height:46px}
+.msgr.ios .ms-set .st-system[aria-pressed=false] svg{visibility:hidden}
+.msgr.ios .ms-set .st-row+.st-row:before{display:none}
+.msgr.ios .ms-main .ms-pfh{background:none!important;box-shadow:none!important;border:none!important}
+.msgr.ios .ms-main .ms-pfh .ms-cht{padding:10px 18px;border-radius:30px}
+.msgr.ios[data-pane=prof] .ms-main,.msgr.ios[data-pane=ginfo] .ms-main{background:color-mix(in srgb,var(--paper) 94%,#4a517b)!important}
+.msgr.ios .ms-pfs :is(.tgp-a,.tgp-info,.pfg-tabs,.ms-grp){background:var(--group)!important;color:var(--ink);border-radius:22px;box-shadow:none}
+.msgr.ios .ms-pfs .tgp:not(.has-cov){background:radial-gradient(ellipse at 50% 12%,#7a7dde,#283c79 70%,#1a2450);border-radius:30px}
+.msgr.ios .ms-pfs :is(.tgp-row b,.ms-row,.pfg-tabs button){color:var(--ink)}
+.msgr.ios .ms-pfs :is(.tgp-row small,.pfg-hint,.ms-row small){color:var(--muted)}
+.msgr.ios .ms-pfs :is(.tgp-a .i,.pfg-tabs button.on){color:var(--tone)}
+.msgr.ios .ms-pfs .tgp-sub{color:#d8e6ff}
+.msgr.ios .ms-list :is(.ms-sec,.ms-empty,.ms-itx small){color:var(--muted)}
+.msgr.ios.day .ms-main .ms-msgs .mb.th:not(.bare) .ms-mt{color:#646471}
+body:has(.msgr.ios.day[data-pane]) :is(.bub.ios-menu,.ms-ctx.ios-menu .ms-ctxa,.ms-ctx.ios-menu .ms-ctxr){background:#ffffffd9!important;box-shadow:inset 0 1px #fff,0 8px 26px #16223c22!important}
+body:has(.msgr.ios.day[data-pane]) .ios-menu :is(.bub-it,.ms-ctxa button):not(.red){color:#111116}
+body:has(.msgr.ios.day[data-pane]) .ios-menu .red{color:#d22326}
+.ios-menu :is(.ms-ctxa button,.bub-it){min-height:44px;font-size:16px}
+@media(max-width:355px){.msgr.ios .ms-side .ms-lhead{padding-inline:9px}.msgr.ios .ms-lhead:not(.ms-lsel) h1{padding-left:0}.msgr.ios .ms-ftab{padding-inline:8px;font-size:13px}.msgr.ios .ms-set .st-row{font-size:15px}}
+.msgr.ios .ms-main .ms-comp:before{background:linear-gradient(to top,color-mix(in srgb,var(--paper) 40%,transparent),transparent)}
+.msgr.ios.day .ms-main .ms-comp .ms-mic svg{color:#152037}
+.msgr.ios.day .ms-list .ms-it:active{background:#e8eaf0}
+.msgr.ios.day .ms-list .ms-ava{background:#edf1fa}
+.msgr.ios.day .ms-list .ms-ava img{filter:drop-shadow(0 1px 3px #36318d33)}
+.msgr.ios.day .ms-set .st-btn.danger{color:#c52134}
+.msgr.ios.day .ms-set .st-row.sel .st-tx{color:var(--tone)}
+.msgr.ios .ms-set .st-ic{border-radius:9px}
+.msgr:not(.ios,.day) .ms-ftab b{margin-left:5px;border-radius:12px;padding:2px 6px;background:var(--ms-bubble);color:white}
+body:has(.msgr.ios.on) .sheet:has(#pfName){border-radius:32px;background:#1c1c20ee;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+body:has(.msgr.ios.day.on) .sheet:has(#pfName){background:#f7f8fbf2;color:#15151a;--panel2:#e8eaf3}
+body:has(.msgr.ios.day.on) .sheet:has(#pfName) :is(.k,.in,.ib,.btn.ghost,.ava-up,.pf-tg){color:#363745}
+body:has(.msgr.ios.day.on) .sheet:has(#pfName) :is(.in,.btn.ghost,.pf-tg){background:white;border-color:#e7e8ee;font-size:16px}
+body:has(.msgr.ios.day.on) .sheet:has(#pfName) .in::placeholder{color:#767683}
+body:has(.msgr.ios.on) [data-act=pf-save]{background:#0877eb;color:white;min-height:48px;border-radius:25px}
+@media(prefers-reduced-motion:reduce){.msgr.ios *,.ios-menu,.ios-menu *{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -2335,6 +2536,7 @@ body.ms-quiet-calls .cl *,body.ms-quiet-calls .cl,.msgr.ms-reduced{animation:non
 <symbol id="i-key" viewBox="0 0 24 24"><path d="M13 13a5.8 5.8 0 1 0-2-2L3 19v3h4v-3h3v-3z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5 12q7-6.5 14 0M8.5 15.5q3.5-3 7 0M12 19h.1"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.3-1.6 1.4-2.9-1.4-1.9-.3-3.5 2-3.5h2.4c2.4 0 3.6-1.6 3.2-4.1A9 9 0 0 0 12 3Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.45"/><circle cx="10" cy="7.7" r="1.45"/><circle cx="15.3" cy="8.2" r="1.45"/></g></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></symbol>
@@ -3398,19 +3600,44 @@ const linkify=s=>s.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank"
 /* ---------- каркас + клавиатура iPhone: подгоняем высоту под видимую часть экрана ---------- */
 function msVV(){const m=$('#msgr');if(!m||!MS.on)return;const vv=window.visualViewport;if(!vv)return;m.style.height=vv.height+'px';m.style.transform=`translateY(${vv.offsetTop}px)`;const ml=$('#msMsgs');if(ml&&ml.dataset.stick!=='0')ml.scrollTop=ml.scrollHeight}
 if(window.visualViewport){visualViewport.addEventListener('resize',msVV);visualViewport.addEventListener('scroll',msVV)}
+// Base, name, ambient colour, outgoing bubble, accent, light surface.
 const msThemes=[
-  ['#0b1015','Сумерки','#483975','#6951ce'],
-  ['#1a1030','Сирень','#703bad','#9142c6'],
-  ['#101a2e','Океан','#175b90','#176cc1'],
-  ['#1f1424','Закат','#953f66','#bd3966'],
-  ['#12211d','Хвоя','#176458','#13806b'],
-  ['#161617','Графит','#484751','#525363']
+  ['#0b1015','Сумерки','#302957','#6652d2','#bcadff'],
+  ['#0a111f','Полночь','#163759','#126fd1','#67bcff'],
+  ['#e5eef8','Лёд','#b6ddff','#126abe','#075aa7',true],
+  ['#1a1030','Сирень','#703bad','#9142c6','#dda3ff'],
+  ['#101a2e','Океан','#175b90','#176cc1','#76caff'],
+  ['#1f1424','Закат','#953f66','#bd3966','#ffabca'],
+  ['#12211d','Хвоя','#176458','#13806b','#88f1cb'],
+  ['#161617','Графит','#484751','#525363','#e0e1eb'],
+  ['#f4e9f4','Сакура','#ffced8','#ab3b72','#921853',true],
+  ['#14102b','Аврора','#05696b','#3364bd','#7cf2ea'],
+  ['#241b17','Корица','#754023','#a7431a','#ffbe82'],
+  ['#0c1826','Лагуна','#12495b','#08728a','#75dffb'],
+  ['#fff3df','Песок','#efc992','#9b4f1d','#813b1a',true],
+  ['#080809','OLED','#080809','#303239','#c2d5ee'],
+  ['#e1f3eb','Мята','#afe3cf','#117463','#086550',true],
+  ['#231524','Вишня','#771938','#b42850','#ff8da9']
 ];
-const msTheme=()=>msThemes.find(t=>t[0]===LS.get('msPref_wall',''))||msThemes[0];
+const msIPhone=/iPhone|iPod/.test(navigator.userAgent);
+const msDark=matchMedia('(prefers-color-scheme: dark)');
+msDark.addEventListener?.('change',()=>{
+  const app=$('#msgr');
+  if(msIPhone&&app&&!LS.get('msPref_wall',''))msLook(app);
+});
+const msTheme=()=>{const saved=LS.get('msPref_wall','');return msThemes.find(t=>t[0]===saved)||msThemes[msIPhone?(msDark.matches?1:2):0]};
+const msThemeLabel=()=>msIPhone&&!LS.get('msPref_wall','')?'Как на iPhone':msTheme()[1];
 const msSky=([base,,glow])=>`radial-gradient(ellipse at 5% 0%,${glow},transparent 70%),radial-gradient(ellipse at 100% 100%,${glow}77,transparent 58%),${base}`;
 function msLook(app){
+  app.classList.toggle('ios',msIPhone);
+  app.classList.toggle('automatic',msIPhone&&!LS.get('msPref_wall',''));
   const theme=msTheme(),pref=(k,d)=>LS.get('msPref_'+k,d);
   app.style.setProperty('--ms-sky',msSky(theme));
+  app.style.setProperty('--base',theme[0]);
+  app.style.setProperty('--tone',theme[4]);
+  app.style.setProperty('--tab-tone',theme[5]?'#f0f6ff':theme[4]);
+  app.style.setProperty('--tint',theme[4]+'23');
+  app.classList.toggle('day',!!theme[5]);
   app.style.setProperty('--ms-bubble',`linear-gradient(140deg,${theme[3]},${theme[3]}dc)`);
   app.classList.toggle('ms-private-list',!pref('preview',true));
   app.classList.toggle('ms-compact',!!pref('compact',false));
@@ -3457,18 +3684,44 @@ function msHide(){const m=$('#msgr');MS.on=false;document.body.classList.remove(
 /* ---------- списки: чаты и контакты ---------- */
 function msDrawSide(){const s=$('#msSide');if(!s)return;const ct=MS.tab==='contacts';
   if(MS.sel&&MS.sel.size&&ct)MS.sel.clear();const sel=MS.sel&&MS.sel.size;
-  s.innerHTML=`${sel?msSelBar():MS.arch&&!ct?`<div class="ms-lhead"><button class="ib lq" data-act="ms-arch-x" title="Назад">${ico('left')}</button><h1>Архив</h1></div>`:`<div class="ms-lhead"><button class="ib ms-home" data-act="ms-exit" title="На сайт Mundora">${ico('home')}</button><h1>${ct?'Контакты':'Чаты'}</h1><button class="ib" data-act="ms-newchat" title="Новый чат">${ico('edit')}</button></div>`}
-    <label class="ms-search">${ico('search','s')}<input id="msQ" placeholder="${ct?'Ник или ID человека':'Поиск людей и чатов'}" value="${esc(MS.q)}" autocomplete="off"></label>
+  s.innerHTML=`${sel?msSelBar():MS.arch&&!ct?`<div class="ms-lhead"><button class="ib lq" data-act="ms-arch-x" title="Назад">${ico('left')}</button><h1>Архив</h1></div>`:`<div class="ms-lhead"><button class="ib ms-home" data-act="ms-exit" title="На сайт Mundora">${ico('home')}</button><h1>${ct?'Контакты':'Чаты'}</h1>${ct?'':`<button class="ib ms-palette" title="Темы чатов" data-act="ms-themes">${ico('palette')}</button>`}<button class="ib" data-act="ms-newchat" title="Новый чат">${ico('edit')}</button></div>`}
+    <label class="ms-search">${ico('search','s')}<input id="msQ" type="search" aria-label="Поиск" placeholder="${ct?'Ник или ID человека':'Поиск людей и чатов'}" value="${esc(MS.q)}" autocomplete="off"></label>
     <div class="ms-list" id="msList">${ct?msContactsHTML():msListHTML()}</div>`;
   const q=$('#msQ');let t;q.addEventListener('input',()=>{MS.q=q.value;clearTimeout(t);t=setTimeout(msSearch,250)});if(MS.q)msSearch()}
 const msPvNice=pv=>{pv=String(pv||'');if(/^📍 /.test(pv))return '📍 Геопозиция';const r=/^👤 ([^\n]+)/.exec(pv);if(r)return '👤 Контакт: '+r[1].replace(/<[^>]*>/g,'').replace(/\s+https?:.*$/,'');return pv};
-function msListHTML(){const F=LS.get('msFolders',[]),sel=LS.get('msFolderSel','');const tabs=(F.length&&MS.tab==='chats'&&!MS.arch&&!MS.q)?`<div class="ms-ftabs"><button class="ms-ftab${sel===''?' on':''}" data-act="ms-folder" data-i="">Все</button>${F.map((f,i)=>{const n=f.n||f;return `<button class="ms-ftab${String(sel)===String(i)?' on':''}" data-act="ms-folder" data-i="${i}">${esc(n)}</button>`}).join('')}</div>`:'';
-  return (MS.q?'':pushCard())+tabs+msListHTML0()}
-function msListFiltered(L){const F=LS.get('msFolders',[]),sel=LS.get('msFolderSel','');let R=L;if(sel!==''&&F.length){const f=F[+sel],n=(f&&f.n)||f;const map={'Новые':c=>c.u>0,'Личные':c=>!c.g,'Группы':c=>c.g&&c.g.type!=='channel','Каналы':c=>c.g&&c.g.type==='channel'};R=R.filter(Object.hasOwn(map,n)?map[n]:c=>!f?.ids||f.ids.includes(c.c))}
-  if(!LS.get('msPref_c_dm',true))R=R.filter(c=>c.g);
-  if(!LS.get('msPref_c_grp',true))R=R.filter(c=>!c.g||c.g.type==='channel');
-  if(!LS.get('msPref_c_ch',true))R=R.filter(c=>!c.g||c.g.type!=='channel');
-  return R}
+function msVisibleChats(L){
+  const show=k=>LS.get('msPref_c_'+k,true);
+  const dm=show('dm'),groups=show('grp'),channels=show('ch');
+  return L.filter(c=>!c.g?dm:c.g.type==='channel'?channels:groups);
+}
+const msFolderRules={'Новые':c=>c.u>0,'Личные':c=>!c.g,'Группы':c=>c.g&&c.g.type!=='channel','Каналы':c=>c.g?.type==='channel'};
+function msFolders(){
+  const tabs=LS.get('msFolders',[]).map((f,i)=>({name:f.n||f,id:String(i),ids:f.ids}));
+  for(const name of ['Новые','Личные','Группы','Каналы']){
+    if(!LS.get('msFolderHidden',[]).includes(name)&&!tabs.some(t=>t.name===name)&&(name==='Новые'||MS.chats.some(msFolderRules[name])))tabs.push({name,id:'auto-'+name});
+  }
+  return tabs;
+}
+function msInFolder(c,f){
+  return !f|| (Object.hasOwn(msFolderRules,f.name)?msFolderRules[f.name](c):!f.ids||f.ids.includes(c.c));
+}
+function msListHTML(){
+  let tabs='';
+  if(MS.tab==='chats'&&!MS.arch&&!MS.q&&MS.chats.length){
+    const F=msFolders(),sel=F.find(f=>f.id===String(LS.get('msFolderSel','')))?.id||'';
+    const A=new Set(msArchL()),H=msHid();
+    const unread=msVisibleChats(MS.chats).filter(c=>c.u&&!A.has(c.c)&&!(H[c.c]>=c.t));
+    tabs='<div class="ms-ftabs">'+[{name:'Все',id:''},...F].map(f=>{
+      const count=f.name==='Новые'?unread.length:0;
+      return `<button class="ms-ftab${sel===f.id?' on':''}" aria-pressed="${sel===f.id}" data-act="ms-folder" data-i="${esc(f.id)}">${esc(f.name==='Новые'?'Непрочитанные':f.name)}${count?`<b>${count}</b>`:''}</button>`;
+    }).join('')+'</div>';
+  }
+  return (MS.q?'':pushCard())+tabs+msListHTML0();
+}
+function msListFiltered(L){
+  const folder=msFolders().find(f=>f.id===String(LS.get('msFolderSel','')));
+  return msVisibleChats(L).filter(c=>msInFolder(c,folder));
+}
 function msListHTML0(){const q=MS.q.trim().toLowerCase();
   const L=MS.chats.filter(c=>!q||(c.g&&c.g.title.toLowerCase().includes(q))||(MS.peers[c.p]&&MS.peers[c.p].name.toLowerCase().includes(q))||(c.pv||'').toLowerCase().includes(q));
   if(!L.length&&!q&&!MS.arch)return `<div class="ms-empty"><img src="/img/chat.webp" alt=""><b>Пока нет переписок</b><span>Найди человека по нику или ID в поиске сверху — и напиши первым.</span></div>`;
@@ -3514,16 +3767,17 @@ function pfPaint(p){if(!p)return;if(route()==='u-'+p.id){const b=$('#view #pfBox
 
 /* ---------- чат ---------- */
 async function msOpenChat(){const c=MS.c,had=!!MS.msgs[c];MS.typing=false;msDrawMain();MS.prT=0;msPresence(true);
-  if(!MS.msgs[c]){try{const j=await msApi('hist',null,'&c='+c);MS.msgs[c]=j.msgs;MS.from[c]=j.from;MS.read[c]=j.read;msDel(c,j.del);msExtras(c,j);if(j.g){MS.G[c]=j.g;if(MS.c===c&&!msCanW()!==!$('#msComp')?.hidden)msDrawMain()}}catch(e){MS.msgs[c]=[];toast(e.message,'x')}}
+  if(!MS.msgs[c]){try{const j=await msApi('hist',null,'&c='+c);// Sending can start while history is still loading.
+    msSwapPend(c,j.msgs);MS.from[c]=j.from??0;MS.read[c]=j.read;msDel(c,j.del);msExtras(c,j);if(j.g){MS.G[c]=j.g;if(MS.c===c&&!msCanW()!==!$('#msComp')?.hidden)msDrawMain()}}catch(e){MS.msgs[c]??=[];MS.from[c]??=0;toast(e.message,'x')}}
   if(MS.c!==c)return;MS.reply=null;MS.edit=null;mqShow(c);msPaintMsgs(true);msPinBar();msMarkRead();msFwPeers(c);if(had)msCatchUp(c)}
 // чат уже был открыт раньше: догружаем всё, что пришло, пока он был закрыт
-async function msCatchUp(c){try{const j=await msApi('hist',null,'&c='+c);if(MS.c!==c||!MS.msgs[c])return;const L=MS.msgs[c];const last=Math.max(-1,...L.filter(m=>m.i!=null).map(m=>m.i));const add=(j.msgs||[]).filter(m=>m.i>last);
+async function msCatchUp(c){try{const j=await msApi('hist',null,'&c='+c);if(MS.c!==c||!MS.msgs[c])return;const L=MS.msgs[c];const have=new Set(L.map(m=>m.i));const add=(j.msgs||[]).filter(m=>!have.has(m.i));
   MS.read[c]=j.read;msDel(c,j.del);msExtras(c,j);if(add.length){msSwapPend(c,add);msPaintMsgs(true);msMarkRead();msFwPeers(c)}else{const ml=$('#msMsgs');const y=ml?ml.scrollTop:0;msPaintMsgs();if(ml)ml.scrollTop=y}msPinBar();MS.v=''}catch(e){}}
 async function msFwPeers(c){const ids=[...new Set((MS.msgs[c]||[]).flatMap(m=>[m.fw,...(msIsG(c)?[m.f,...(m.u||[])]:[]),(/#msgp-(\d+)$/.exec(m.x||'')||[])[1]]).filter(x=>x!=null&&!MS.peers[x]).map(String))];if(!ids.length)return;await msPeers(ids);if(MS.c===c)msPaintMsgs()}
 function msDrawMain(){const box=$('#msMain');if(!box)return;
   if(!MS.c){box.innerHTML=`<div class="ms-blank"><div class="ce-orb"><img src="/img/logo-mark.webp" alt=""></div><b>Выбери чат</b><span>или найди человека в поиске слева</span></div>`;return}
   const p=MS.peers[MS.peer],G=msIsG(MS.c)?msGr(MS.c):null,hl=G?'#msgi-'+MS.c:'#msgp-'+MS.peer;
-  box.innerHTML=`<header class="ms-ch"><button class="ib ms-back lq" data-act="ms-back">${ico('left')}<b class="ms-badge" hidden></b></button>
+  box.innerHTML=`<header class="ms-ch"><button class="ib ms-back lq" aria-label="Назад" data-act="ms-back">${ico('left')}<b class="ms-badge" hidden></b></button>
       <a class="ms-cht lq" href="${hl}">${G?msGAva(G,'sm'):msAva(p,'sm')}<span class="ms-person"><b>${G?esc(G.title)+msGVf(G):String(MS.peer)===String(MS.me)?'Избранное':msName(p)}</b><small id="msStat">${msStatus(p)}</small></span></a>
       ${!G&&String(MS.peer)!==String(MS.me)&&!(MS.peers[MS.peer]||{}).bot?`<button class="ib lq ms-callb" data-act="ms-callmenu" title="Позвонить">${ico('phone')}</button>`:''}</header>
     <div class="ms-msgs" id="msMsgs"><div class="ms-load">${ico('loader','s ldg')}</div></div>
@@ -3531,9 +3785,9 @@ function msDrawMain(){const box=$('#msMain');if(!box)return;
     ${msCanW()?'':`<div class="ms-chbar"><button class="lq" data-act="ms-gmute">${ico(LS.get('msMute_'+MS.c,false)?'vol':'bell')}<span>${LS.get('msMute_'+MS.c,false)?'Включить звук':'Выключить звук'}</span></button></div>`}
     <form class="ms-comp" id="msComp"${msCanW()?'':' hidden'}>
       <button type="button" class="ms-att lq" data-act="ms-attach" title="Фото, видео, файл">${ico('clip')}</button>
-      <div class="ms-inp lq"><textarea id="msIn" rows="1" placeholder="Сообщение" enterkeyhint="send">${esc(MS.draft&&MS.draft[MS.c]||'')}</textarea><button type="button" class="ms-emob" data-act="ms-emo" title="Эмодзи">${SMILE}</button></div>
+      <div class="ms-inp lq"><textarea aria-label="Сообщение" id="msIn" rows="1" placeholder="Сообщение" enterkeyhint="send">${esc(MS.draft&&MS.draft[MS.c]||'')}</textarea><button type="button" class="ms-emob" data-act="ms-emo" title="Эмодзи">${SMILE}</button></div>
       <button type="submit" class="ms-send lq" id="msSend" title="Отправить">${ico('send')}</button>
-      <button type="button" class="ms-mic lq" id="msMic">${MIC}</button>
+      <button type="button" class="ms-mic lq" id="msMic" aria-label="Записать сообщение">${MIC}</button>
       <div class="ms-recbar lq" id="msRecBar" hidden><i class="ms-recdot"></i><span id="msRecT">0:00</span><canvas id="msRecWave" height="28"></canvas><button type="button" class="ms-reccan" data-act="ms-rec-cancel">Отмена</button></div>
     </form>`;
   msBadge();
@@ -3595,16 +3849,85 @@ const msFind=k=>(MS.msgs[MS.c]||[]).find(x=>String(x.i??x.tmp)===String(k));
 async function msSend(){const inp=$('#msIn');const x=(inp?inp.value:'').trim();if(!MS.c)return;if(MS.edit)return msEditSend(x);if(!x)return;
   const rr=MS.reply?MS.reply.i:null;if(MS.reply){MS.reply=null;msBar()}
   inp.value='';inp.style.height='';$('#msComp').classList.remove('has');if(MS.draft)delete MS.draft[MS.c];
-  const m={tmp:'t'+Date.now()+Math.random().toString(36).slice(2,6),f:+MS.me,t:Date.now(),x,pend:1,...(rr!=null?{r:rr}:{})};(MS.msgs[MS.c]=MS.msgs[MS.c]||[]).push(m);msAppend([m]);
-  await msPost(m,{to:MS.peer,x,...(rr!=null?{r:rr}:{})})}
-function msSwapPend(c,add){const L=(MS.msgs[c]||[]).slice(),fresh=[];add.forEach(a=>{const k=a.k?L.findIndex(m=>m.pend&&m.tmp===a.k):-1;if(k>=0){const o=L[k];L[k]=o.fl&&o.fl.local?{...a,fl:{...a.fl,local:o.fl.local}}:a}else if(!L.some(m=>m.i!=null&&m.i===a.i)){L.push(a);fresh.push(a)}});MS.msgs[c]=L;return fresh}
-async function msPost(m,body,c0,p0){const c=c0||MS.c,peer=p0||MS.peer;try{const j=await msApi('send',{...body,tmp:m.tmp});const L=MS.msgs[c]||[];const k=L.indexOf(m);
-    const real={...j.m};if(m.fl&&m.fl.local)real.fl={...real.fl,local:m.fl.local};
-    if(L.some(x=>x.i===real.i)){if(k>=0)L.splice(k,1)}else if(k>=0)L[k]=real;
-    const ch=MS.chats.find(x=>x.c===c);const pv=body.x?body.x.slice(0,80):(body.fl&&body.fl.vo?'🎤 Голосовое':body.fl&&body.fl.rd?'📹 Видеосообщение':'Файл');if(ch){ch.t=real.t;ch.f=MS.me;ch.pv=pv;ch.n=real.i+1}else MS.chats.unshift({c,p:peer,t:real.t,f:MS.me,pv,n:real.i+1,u:0});
-    if(MS.c===c)msPaintMsgs();msListPaint()}
-  catch(e){m.pend=0;m.err=1;if(MS.c===c)msPaintMsgs();if(!m._j)toast(e.message,'x');else throw e}}
-function msListPaint(){const l=$('#msList');if(l&&!MS.q)l.innerHTML=MS.tab==='contacts'?msContactsHTML():msListHTML();msBadge()}
+  return msQueueText(x,rr)}
+function msQueueText(x,reply){
+  const c=MS.c,to=MS.peer;
+  const m={tmp:'t'+Date.now()+Math.random().toString(36).slice(2,8),f:+MS.me,t:Date.now(),x,pend:1,...(reply!=null?{r:reply}:{})};
+  const L=MS.msgs[c]??=[];
+  L.push(m);
+  // Start the request before touching layout. Only append the new text bubble.
+  const request=msPost(m,{to,x,...(reply!=null?{r:reply}:{})},c,to);
+  const ml=$('#msMsgs'),prev=L.at(-2);
+  if(!ml||!prev||prev.d||prev.sys||ml.lastElementChild?.classList.contains('mb')!==true){
+    msPaintMsgs(true);
+  }else{
+    const day=new Date(prev.t).toDateString()!==new Date(m.t).toDateString();
+    if(day)ml.insertAdjacentHTML('beforeend',`<div class="ms-day"><span>${msDay(m.t)}</span></div>`);
+    else if(String(prev.f)===String(m.f)&&m.t-prev.t<120000)ml.lastElementChild.classList.remove('tail');
+    ml.insertAdjacentHTML('beforeend',msMsgHTML(m,null,prev));
+    ml.lastElementChild.classList.add('new');
+    ml.scrollTop=ml.scrollHeight;
+  }
+  return request;
+}
+function msSwapPend(c,add){
+  const L=MS.msgs[c]??=[],fresh=[],ids=new Set(L.map(m=>m.i));
+  for(const a of add){
+    if(ids.has(a.i))continue;
+    const k=a.k?L.findIndex(m=>m.tmp===a.k&&String(m.f)===String(a.f)):-1;
+    if(k>=0){
+      const o=L[k];
+      L[k]=o.fl?.local?{...a,fl:{...a.fl,local:o.fl.local}}:a;
+    }else{L.push(a);fresh.push(a)}
+    ids.add(a.i);
+  }
+  L.sort((a,b)=>(a.i??Infinity)-(b.i??Infinity));
+  return fresh;
+}
+async function msPost(m,body,c=MS.c,peer=MS.peer){
+  let j;
+  try{
+    j=await msApi('send',{...body,tmp:m.tmp});
+    if(!Number.isInteger(j.m?.i))throw new Error('Нет подтверждения отправки');
+  }catch(e){
+    if(MS.msgs[c]?.some(x=>x.k===m.tmp&&x.f===m.f))return;
+    m.pend=0;m.err=1;
+    if(MS.c===c)msPaintMsgs();
+    if(m._j)throw e;
+    toast(e.message,'x');return;
+  }
+  const L=MS.msgs[c]||[],k=L.indexOf(m),real=j.m;
+  if(k>=0){
+    const duplicate=L.some(x=>x.i===real.i);
+    if(duplicate)L.splice(k,1);
+    else{
+      if(m.fl?.local)real.fl={...real.fl,local:m.fl.local};
+      L[k]=real;
+      L.sort((a,b)=>(a.i??Infinity)-(b.i??Infinity));
+    }
+    if(MS.c===c){
+      const bubble=$('#msMsgs')?.querySelector(`.mb[data-tmp="${CSS.escape(m.tmp)}"]`);
+      if(bubble&&!duplicate&&!m.fl&&L[k]===real&&new Date(m.t).toDateString()===new Date(real.t).toDateString()){
+        bubble.outerHTML=msMsgHTML(real,L[k+1],L[k-1]);
+      }else msPaintMsgs();
+    }
+  }
+  const ch=MS.chats.find(x=>x.c===c);
+  if(!ch||ch.n<=real.i||ch.n==null){
+    const pv=real.x?real.x.slice(0,80):body.fl?.vo?'🎤 Голосовое':body.fl?.rd?'📹 Видеосообщение':'Файл';
+    const row=ch||{c,p:peer,u:0,...(msIsG(c)&&MS.G[c]?{g:MS.G[c]}:{})};
+    Object.assign(row,{t:real.t,f:MS.me,pv,n:real.i+1});
+    if(!ch)MS.chats.push(row);
+    (MS.lastSent??=new Map()).set(c,{...row});
+    MS.chats.sort((a,b)=>b.t-a.t);
+  }
+  msListPaint();
+}
+function msListPaint(){const l=$('#msList');if(l&&!MS.q){
+    const x=l.querySelector('.ms-ftabs')?.scrollLeft||0;
+    l.innerHTML=MS.tab==='contacts'?msContactsHTML():msListHTML();
+    const tabs=l.querySelector('.ms-ftabs');if(tabs)tabs.scrollLeft=x;
+  }msBadge()}
 function msTyping(){const now=Date.now();if(now-MS.lastTy<3000||!MS.c||MS.peer===String(MS.me)||!msCanW()||(msGr(MS.c)||{}).type==='channel')return;MS.lastTy=now;msApi('typing',{c:MS.c}).catch(()=>{})}
 async function msMarkRead(){const c=MS.c,L=MS.msgs[c]||[];if(!c||document.hidden)return;const last=[...L].reverse().find(m=>m.i!=null);if(!last)return;
   const ch=MS.chats.find(x=>x.c===c);if(ch&&!ch.u&&MS.rs===c+':'+last.i)return;MS.rs=c+':'+last.i;if(ch){ch.u=0;msListPaint()}
@@ -3626,31 +3949,43 @@ function mqDB(){return MQ.db||(MQ.db=new Promise((res,rej)=>{const r=indexedDB.o
 async function mqTx(mode,fn){try{const db=await mqDB();return await new Promise((res,rej)=>{const t=db.transaction('q',mode);const r=fn(t.objectStore('q'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}catch(e){return null}}
 const mqPut=j=>mqTx('readwrite',s=>s.put(j)),mqDel=tmp=>mqTx('readwrite',s=>s.delete(tmp)),mqAll=()=>mqTx('readonly',s=>s.getAll());
 function mqMsg(j){let m=MQ.m.get(j.tmp);if(!m){m={tmp:j.tmp,f:+j.me,t:j.t,x:j.x||'',pend:1,prog:Math.round(j.next/Math.max(1,j.n)*100)||2,fl:{...j.fl,local:URL.createObjectURL(j.f)}};MQ.m.set(j.tmp,m)}return m}
-function mqShow(c){for(const m of MQ.m.values()){const j=m._j;if(!j||j.c!==c)continue;const L=(MS.msgs[c]=MS.msgs[c]||[]);if(!L.includes(m))L.push(m)}}
+function mqShow(c){for(const m of MQ.m.values()){const j=m._j;if(!j||j.c!==c)continue;const L=(MS.msgs[c]=MS.msgs[c]||[]);if(!L.includes(m)&&!L.some(x=>x.k===m.tmp&&String(x.f)===String(m.f)))L.push(m)}}
 async function mqResume(){const all=(await mqAll())||[];for(const j of all){if(String(j.me)!==String(MS.me))continue;const m=mqMsg(j);m._j=j;if(MS.msgs[j.c])mqShow(j.c);msRun(j,m)}if(MS.c)msPaintMsgs()}
 addEventListener('online',()=>{for(const m of MQ.m.values())if(m._j&&m.err){m.err=0;m.pend=1;msRun(m._j,m)}});
 async function msRun(j,m){if(MQ.busy.has(j.tmp))return;MQ.busy.add(j.tmp);m._j=j;
   try{const n=j.n;
-    for(let i=j.next;i<n;i++){if(m.cancel)throw Object.assign(new Error('cancel'),{cancel:1});
+    const upload=async i=>{if(m.cancel)throw Object.assign(new Error('cancel'),{cancel:1});
       const data=b64ab(await j.f.slice(i*CH_SZ,(i+1)*CH_SZ).arrayBuffer());let r,tries=0;
       for(;;){try{r=await msApi('up',{to:j.to,id:j.id,i,n,name:j.fl.n,type:j.fl.ty,size:j.fl.sz,data});break}catch(e){if(m.cancel||++tries>4||/Нет доступа|больше/.test(e.message))throw e;await new Promise(z=>setTimeout(z,1500*tries))}}
-      j.id=r.id;j.next=i+1;mqPut(j);m.prog=Math.round((i+1)/n*100);
-      const el=document.querySelector(`.mb[data-tmp="${m.tmp}"] .ms-prog i`);if(el)el.style.setProperty('--p',m.prog+'%')}
+      return r.id;
+    };
+    // First chunk allocates the file. Persist only contiguous, confirmed batches.
+    while(j.next<n){
+      const width=!j.id||navigator.connection?.saveData||LS.get('msPref_saveData',false)?1:3;
+      const batch=Array.from({length:Math.min(width,n-j.next)},(_,offset)=>upload(j.next+offset));
+      const results=await Promise.allSettled(batch);
+      const failed=results.find(r=>r.status==='rejected');
+      if(failed)throw failed.reason;
+      if(m.cancel)break;
+      j.id=results[0].value;j.next+=results.length;mqPut(j);m.prog=Math.round(j.next/n*100);
+      const el=document.querySelector(`.mb[data-tmp="${m.tmp}"] .ms-prog i`);
+      if(el)el.style.setProperty('--p',m.prog+'%');
+    }
     if(m.cancel)throw Object.assign(new Error('cancel'),{cancel:1});
     const {local:_l,...send}=m.fl;await msPost(m,{to:j.to,x:j.x||'',fl:{...send,id:j.id},...(j.r!=null?{r:j.r}:{})},j.c,j.to);if(!m.err){mqDel(j.tmp);MQ.m.delete(j.tmp)}}
   catch(e){const c=j.c;if(e.cancel||m.cancel){mqDel(j.tmp);MQ.m.delete(j.tmp);const L=MS.msgs[c]||[],k=L.indexOf(m);if(k>=0)L.splice(k,1);if(MS.c===c)msPaintMsgs();toast('Отправка отменена','x')}
     else{m.pend=0;m.err=1;if(MS.c===c)msPaintMsgs();toast((e.message||'Ошибка')+' — отправлю, когда появится связь','x')}}
   finally{MQ.busy.delete(j.tmp)}}
-async function msAttach(items){if(!MS.c)return;for(const it of items){
+async function msAttach(items){if(!MS.c)return;const chat=MS.c,recipient=MS.peer,reply=MS.reply;let quote=reply?.i;for(const it of items){
   const f=it.raw?it.f:await msShrink(it.f);if(f.size>12*1024*1024){toast(`«${f.name}» больше 12 МБ`,'x');continue}
   const ty=f.type||'application/octet-stream',local=URL.createObjectURL(f),isImg=ty.startsWith('image/'),isVid=ty.startsWith('video/');
   const meta=it.th||((isImg||isVid)&&!it.vo?await msThumb(local,isVid):{});
   const fl={n:f.name,ty,sz:f.size,w:meta.w||0,h:meta.h||0,th:meta.th||'',...(it.vo?{vo:1,d:it.d,wf:it.wf}:{}),...(it.rd?{rd:1,d:it.d}:{}),...(it.once?{once:1}:{}),...(it.asFile&&/^(image|video|audio)\//.test(ty)?{doc:1}:{}),...(it.a>0?{a:it.a}:{}),...(it.b>0?{b:it.b}:{})};
   const tmp='f'+Date.now()+Math.random().toString(36).slice(2,6);
-  const rr=MS.reply?MS.reply.i:null;if(MS.reply){MS.reply=null;msBar()}
-  const j={tmp,me:MS.me,to:MS.peer,c:MS.c,f,x:it.x||'',fl,id:'',...(rr!=null?{r:rr}:{}),next:0,n:Math.max(1,Math.ceil(f.size/CH_SZ)),t:Date.now()};
+  const rr=quote;quote=null;if(reply&&MS.reply===reply&&MS.c===chat){MS.reply=null;msBar()}
+  const j={tmp,me:MS.me,to:recipient,c:chat,f,x:it.x||'',fl,id:'',...(rr!=null?{r:rr}:{}),next:0,n:Math.max(1,Math.ceil(f.size/CH_SZ)),t:Date.now()};
   const m={tmp,f:+MS.me,t:j.t,x:j.x,pend:1,prog:2,fl:{...fl,local},...(j.r!=null?{r:j.r}:{})};m._j=j;MQ.m.set(tmp,m);
-  (MS.msgs[j.c]=MS.msgs[j.c]||[]).push(m);msAppend([m]);await mqPut(j);msRun(j,m)}}
+  (MS.msgs[j.c]=MS.msgs[j.c]||[]).push(m);if(MS.c===j.c)msAppend([m]);await mqPut(j);msRun(j,m)}}
 
 /* ---------- несколько файлов: превью, убрать лишнее, подпись ---------- */
 function msPreview(files){let L=files.map(f=>({f,u:/^(image|video)\//.test(f.type)?URL.createObjectURL(f):''}));const inp=$('#msIn');
@@ -4007,21 +4342,41 @@ function msPresenceList(force){const now=Date.now();if(!force&&now-(MS.plT||0)<1
   const ids=[...new Set([...(MS.found||[]),...MS.chats.filter(c=>c.p!=null&&String(c.p)!==String(MS.me)).map(c=>String(c.p))])].slice(0,30);if(!ids.length)return;
   msApi('on',null,'&ids='+ids.join(',')).then(j=>{const before=JSON.stringify(ids.map(i=>!!(MS.on2[i]&&MS.on2[i].on)));Object.assign(MS.on2,j.on||{});
     const after=JSON.stringify(ids.map(i=>!!(MS.on2[i]&&MS.on2[i].on)));if(before===after)return;if(!MS.q)msListPaint();else document.querySelectorAll('[data-onu]').forEach(e=>{const o=MS.on2[e.dataset.onu];e.classList.toggle('on',!!(o&&o.on))})}).catch(()=>{})}
-function msLoop(){clearTimeout(MS.timer);if(!USR||USR.id==null)return;MS.timer=setTimeout(msPoll,MS.on?(document.hidden?6000:1000):(document.hidden?20000:4000))}
+function msLoop(){clearTimeout(MS.timer);if(!USR||USR.id==null)return;MS.timer=setTimeout(msPoll,MS.on?(document.hidden?6000:MS.pane==='chat'&&!LS.get('msPref_power',0)?550:1000):(document.hidden?20000:4000))}
 async function msPoll(){if(MS.busy)return msLoop();MS.busy=true;
-  try{if(!MS.ok)await msInit();MS.n++;const c=MS.on&&MS.pane==='chat'?MS.c:null,L=c?MS.msgs[c]:null,last=L?[...L].reverse().find(m=>m.i!=null):null;
-    const hb=!document.hidden&&(MS.n%15===1||!MS.on); // «я в сети» — раз в 15 с, пока сайт открыт
-    const j=await msApi('poll',null,`&v=${MS.v}${hb?'&hb=1':''}${c&&L?`&c=${c}&s=${last?last.i:(MS.from[c]||0)-1}`:''}`);
+  try{if(!MS.ok)await msInit();MS.n++;const c=MS.on&&MS.pane==='chat'?MS.c:null,L=c&&MS.from[c]!=null?MS.msgs[c]:null,cursor=(MS.from[c]||0)-1;
+    // A fast send receipt may have a higher index than an incoming message still in transit.
+    let last=cursor;
+    if(L)for(const m of L){if(m.i===last+1)last++;else if(m.i!=null&&m.i>last+1)break}
+    const hb=!document.hidden&&Date.now()-(MS.heartbeatAt||0)>14000; // «я в сети» — раз в 15 с, пока сайт открыт
+    const j=await msApi('poll',null,`&v=${MS.v}${hb?'&hb=1':''}${c&&L?`&c=${c}&s=${last}`:''}`);
+    if(hb)MS.heartbeatAt=Date.now();
     if(j.call)callIncoming(j.call);
-    if(!j.same){const previous=new Map(MS.chats.map(ch=>[ch.c,ch.u||0]));MS.v=j.v;MS.chats=j.chats;await msPeers();
-      if(c&&j.msgs&&MS.c===c){const have=new Set((MS.msgs[c]||[]).map(m=>m.i));const add=j.msgs.filter(m=>!have.has(m.i));MS.read[c]=j.read;msDelFx(c,[...(j.del||[]),...(j.hid||[])]);msDel(c,j.del);msExtras(c,j);if(j.g){MS.G[c]=j.g;const cw=!!$('#msComp')&&!$('#msComp').hidden;if(cw!==msCanW())msDrawMain(),msPaintMsgs(true)}const tw=MS.typing;MS.typing=j.typing;
+    if(!j.same){const previous=new Map(MS.chats.map(ch=>[ch.c,ch.u||0]));MS.v=j.v;
+      const latest=MS.lastSent;
+      for(const row of j.chats){
+        const sent=latest?.get(row.c);
+        if(sent&&sent.n>row.n)Object.assign(row,sent);
+        else latest?.delete(row.c);
+      }
+      MS.chats=j.chats;
+      for(const [id,sent] of latest||[]){
+        if(Date.now()-sent.t>30000){latest.delete(id);continue}
+        if(!MS.chats.some(ch=>ch.c===id))MS.chats.push(sent);
+      }
+      MS.chats.sort((a,b)=>b.t-a.t);
+      const peers=msPeers();
+      if(c&&j.msgs&&MS.c===c){const have=new Set((MS.msgs[c]||[]).map(m=>m.i));const add=j.msgs.filter(m=>!have.has(m.i));
+        const repaint=MS.read[c]!==j.read||j.g||j.del?.length||j.hid?.length||
+          JSON.stringify(MS.rx[c])!==JSON.stringify(j.rx)||JSON.stringify(MS.ed[c])!==JSON.stringify(j.ed);
+        MS.read[c]=j.read;msDelFx(c,[...(j.del||[]),...(j.hid||[])]);msDel(c,j.del);msExtras(c,j);if(j.g){MS.G[c]=j.g;const cw=!!$('#msComp')&&!$('#msComp').hidden;if(cw!==msCanW())msDrawMain(),msPaintMsgs(true)}const tw=MS.typing;MS.typing=j.typing;
         clearTimeout(MS.tyT);if(MS.typing)MS.tyT=setTimeout(()=>{MS.typing=false;const st=$('#msStat');if(st)st.innerHTML=msStatus(MS.peers[MS.peer])},5500);
         if(add.length){const ml0=$('#msMsgs');if(ml0&&ml0.scrollHeight-ml0.scrollTop-ml0.clientHeight>300)MS.newBelow=(MS.newBelow||0)+add.filter(m=>String(m.f)!==String(MS.me)).length;const fresh=msSwapPend(c,add);if(fresh.length)msAppend(fresh);else msPaintMsgs();if(add.some(m=>m.fw!=null)||msIsG(c))msFwPeers(c);if(add.some(m=>String(m.f)!==String(MS.me))){msMarkRead();if(MS.on2[MS.peer])MS.on2[MS.peer].on=true}}
-        else{const ml=$('#msMsgs');const y=ml?ml.scrollTop:0;msPaintMsgs();if(ml)ml.scrollTop=y}
+        else if(repaint){const ml=$('#msMsgs');const y=ml?ml.scrollTop:0;msPaintMsgs();if(ml)ml.scrollTop=y}
         msPinBar();const st=$('#msStat');if(st)st.innerHTML=msStatus(MS.peers[MS.peer])}
       if(MS.chats.some(ch=>ch.u>(previous.get(ch.c)||0)&&(ch.c!==c||document.hidden)&&
         !LS.get('msMute_'+ch.c,false)&&LS.get('msPref_'+(!ch.g?'n_dm':ch.g.type==='channel'?'n_ch':'n_grp'),true)))msBeep();
-      if(MS.on)msListPaint();else msBadge()}
+      await peers;if(MS.on)msListPaint();else msBadge()}
     if(MS.on&&c)msPresence();if(MS.on&&!c)msPresenceList()}
   catch(e){if(/войти/.test(e.message))MS.ok=false}
   finally{MS.busy=false;msLoop()}}
@@ -4135,13 +4490,13 @@ async function msOnceDone(m){if(!m||!m.fl||!m.fl.once||String(m.f)===String(MS.m
 // контекстное меню как в iOS 26: размытие, «приподнятое» сообщение, реакции сверху, действия снизу
 function msMenu(b){const k=b.dataset.i||b.dataset.tmp;const m=msFind(k);if(!m||m.d)return;const op=$('#msSel');if(op&&!op.classList.contains('off')&&MS.sel===k)return;MS.selAt=Date.now();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}msSelClose();
   const c=MS.c,mine=String(m.f)===String(MS.me),F=m.fl&&(m.fl.id||m.fl.local)&&m.i!=null,sent=m.i!=null,x=msText(c,m);
-  const ov=document.createElement('div');ov.className='ms-ctx';ov.id='msSel';const r=b.getBoundingClientRect();
+  const ov=document.createElement('div');ov.className=msIPhone?'ms-ctx ios-menu':'ms-ctx';ov.id='msSel';const r=b.getBoundingClientRect();
   const clone=b.cloneNode(true);clone.classList.remove('new','hl');clone.classList.add('ms-ctxm');clone.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay')});
   const it=(a,i,t,cls='')=>`<button class="${cls}" data-act="${a}" data-k="${k}"><span>${t}</span>${i}</button>`;
   const my=sent&&MS.rx[c]&&MS.rx[c][m.i]&&MS.rx[c][m.i][String(MS.me)];
   const acts=(sent&&msCanW()?it('ms-reply',REPLYI,'Ответить'):'')+(mine&&sent&&!m.fl?.vo&&!m.fl?.rd&&(x||m.fl)?it('ms-edit',PENI,'Изменить'):'')+(x?it('ms-copy',ico('copy'),'Копировать'):'')+(sent?it('ms-pin',PINI,MS.pin[c]===m.i?'Открепить':'Закрепить'):'')+(sent?it('ms-fwd',FWD,'Переслать'):'')
     +(F&&m.fl.rd?it('ms-csave',ico('down'),'Сохранить в галерею'):'')+(F&&/^(image|video)\//.test(m.fl.ty)&&!m.fl.rd?it('ms-save',ico('down'),'Сохранить в галерею'):'')+(F?it('ms-dl',ico('file'),'Скачать файл'):'')+(F||x?it('ms-share',ico('ext'),'Поделиться'):'')
-    +(m.err&&m._j?it('ms-retry',ico('refresh'),'Повторить'):'')+((m.pend||m.err)&&m.i==null?it('ms-upcancel',ico('x'),'Отменить отправку','red'):'')+(sent?it('ms-del',ico('trash'),'Удалить','red'):'');
+    +(m.err?it('ms-retry',ico('refresh'),'Повторить'):'')+((m.pend||m.err)&&m.i==null?it('ms-upcancel',ico('x'),'Отменить отправку','red'):'')+(sent?it('ms-del',ico('trash'),'Удалить','red'):'');
   ov.innerHTML=`<div class="ms-ctxbg"></div>${sent?`<div class="ms-ctxr lq">${RX_SET.slice(0,7).map((e,n)=>`<button data-act="ms-react" data-k="${m.i}" data-e="${e}" class="${my===e?'on':''}" style="--n:${n}">${e}</button>`).join('')}<button class="more" data-act="ms-rxmore" data-k="${m.i}">${ico('chev','s')}</button></div>`:''}<div class="ms-ctxa lq">${acts}</div>`;
   document.body.appendChild(ov);ov.appendChild(clone);
   const W=innerWidth,H=(window.visualViewport?visualViewport.height:innerHeight),rx=ov.querySelector('.ms-ctxr'),ac=ov.querySelector('.ms-ctxa');
@@ -4353,7 +4708,7 @@ async function msAttAct(a,e){const k=a.dataset.at;
 async function msAttSendSel(){const cap=(($('#msAtCap')||{}).value||'').trim();const MDk=AT.sel.filter(k=>/^[iva]:/.test(k)),L=AT.sel.filter(k=>!/^[iva]:/.test(k));if(MDk.length&&!L.length)return mdSend(MDk,cap);const to=MS.peer;const its=MDk.map(k=>MD.items.find(x=>x.k+':'+x.id===k)).filter(Boolean);msAttClose();let ok=0;for(const id of L){const [c,i]=id.split(':');try{await msApi('fwd',{c,i:+i,to,plain:1});ok++}catch(e){toast(e.message,'x')}}if(ok){MS.v='';msPoll()}
   if(its.length){const items=[];for(const it of its){try{const b=await mdRead(it);items.push({f:new File([b],it.n||'file',{type:it.ty||b.type}),...(cap&&!items.length?{x:cap}:{})})}catch(e){toast(e.message,'x')}}if(items.length)msAttach(items)}else if(cap)msSendText(cap)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#msAtSend'))msAttSendSel()});
-async function msSendText(x){if(!MS.c)return;$('#msBotCmd')?.remove();const m={tmp:'t'+Date.now()+Math.random().toString(36).slice(2,6),f:+MS.me,t:Date.now(),x,pend:1};(MS.msgs[MS.c]=MS.msgs[MS.c]||[]).push(m);msAppend([m]);await msPost(m,{to:MS.peer,x})}
+function msSendText(x){if(!MS.c)return;$('#msBotCmd')?.remove();return msQueueText(x,null)}
 // встроенная камера: снять фото и сразу в редактор с подписью
 async function msCamera(){let st=null,face='environment';const ov=document.createElement('div');ov.className='ms-camv';ov.innerHTML=`<video playsinline autoplay muted></video><div class="ms-camtop"><button class="ib lq" data-c="x">${ico('x')}</button></div><div class="ms-cambot"><span></span><button class="ms-shut" data-c="shot" aria-label="Снять"></button><button class="ib lq" data-c="flip">${FLIPI}</button></div>`;document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
   const v=ov.querySelector('video');const start=async()=>{if(st)st.getTracks().forEach(t=>t.stop());try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1920},height:{ideal:1080}}});v.srcObject=st;v.style.transform=face==='user'?'scaleX(-1)':'';v.play().catch(()=>{})}catch(e){toast('Нет доступа к камере — разреши её в настройках','x');close()}};
@@ -4417,7 +4772,7 @@ function pinchZoom(box,el,o={}){const st={s:1,x:0,y:0},P=new Map();let g=null,la
 function bubMenu(anchor,items,o={}){bubClose(true);const r=anchor.getBoundingClientRect();
   const ov=document.createElement('div');ov.className='bub-ov';const m=document.createElement('div');m.className='bub'+(o.cls?' '+o.cls:'');
   m.innerHTML=items.map((x,k)=>x==='-'?'<i class="bub-sep"></i>':`<button type="button" class="bub-it${x.red?' red':''}" data-k="${k}" style="--k:${k}">${x.ic?ico(x.ic):''}<span>${x.t}</span></button>`).join('');
-  document.body.append(ov,m);const W=m.offsetWidth,H=m.offsetHeight,vw=innerWidth,vh=innerHeight;
+  if(anchor.closest('.msgr.ios'))m.classList.add('ios-menu');document.body.append(ov,m);const W=m.offsetWidth,H=m.offsetHeight,vw=innerWidth,vh=innerHeight;
   let x=o.left?r.left:r.right-W;x=Math.max(8,Math.min(x,vw-W-8));let y=o.up?r.top-H-8:r.bottom+8;if(y+H>vh-8)y=r.top-H-8;if(y<8)y=8;
   m.style.left=x+'px';m.style.top=y+'px';m.style.transformOrigin=`${r.left+r.width/2-x}px ${r.top+r.height/2-y}px`;
   anchor.classList.add('bub-src');BMENU={m,ov,anchor};
@@ -4760,7 +5115,9 @@ const MS_ACT={
   'ms-sel-mute'(){msChatsMute([...MS.sel])},
   'ms-sel-del'(){msChatsDel([...MS.sel])},
   'ms-sel-delok'(){const L=MS.sel&&MS.sel.size?[...MS.sel]:MS.delL||[];const H=msHid(),now=Date.now();L.forEach(id=>{const c=MS.chats.find(x=>x.c===id);H[id]=Math.max(now,(c&&c.t)||0)});msLSset('msHide',H);msLSset('msPins',msPins().filter(c=>!L.includes(c)));closeSheet();toast(L.length>1?'Чаты удалены':'Чат удалён','trash');msSelDone()},
-  'ms-folder'(el){const i=el.dataset.i,cur=LS.get('msFolderSel','');LS.set('msFolderSel',String(cur)===String(i)?'':i);msListPaint()},
+  'ms-folder'(el){const i=el.dataset.i,cur=LS.get('msFolderSel','');LS.set('msFolderSel',String(cur)===String(i)?'':i);msListPaint();
+    const list=$('#msList');if(list)list.scrollTop=0;
+    list?.querySelector('.ms-ftab.on')?.scrollIntoView({block:'nearest',inline:'nearest'})},
   'ms-sel-more'(el){const L=[...MS.sel],A=msArchL(),allA=L.every(c=>A.includes(c)),anyU=L.some(id=>(MS.chats.find(x=>x.c===id)||{}).u);
     bubMenu(el,[{t:allA?'Из архива':'В архив',ic:allA?'unarch':'archive',fn:()=>msChatsArch(L)},...(anyU?[{t:'Пометить прочитанным',ic:'checks',fn:()=>msChatsRead(L)}]:[]),{t:'Выбрать все',ic:'check',fn:()=>{const ids=[...document.querySelectorAll('#msSide .ms-it[data-c]')].map(e=>e.dataset.c);MS.sel=new Set(ids);msDrawSide()}}])},
   'ms-arch-open'(){MS.arch=true;msDrawSide()},
@@ -4799,7 +5156,9 @@ const MS_ACT={
   'ms-rec-pp'(){msRecPP()},
   'ms-csave'(el){closeSheet();msSelClose();const m=msFind(el.dataset.k);if(m)msCircleSave(m)},
   'ms-upcancel'(el,e){e&&e.stopPropagation();const m=msFind(el.dataset.k);if(!m||!(m.pend||m.err))return;m.cancel=1;if(m._j){mqDel(m.tmp);MQ.m.delete(m.tmp)}const L=MS.msgs[MS.c]||[],k=L.indexOf(m);if(k>=0)L.splice(k,1);msPaintMsgs()},
-  'ms-retry'(el){const m=msFind(el.dataset.k);if(!m||!m._j)return;m.err=0;m.pend=1;msPaintMsgs();msRun(m._j,m)},
+  'ms-retry'(el){const m=msFind(el.dataset.k);if(!m?.err||m.pend)return;m.err=0;m.pend=1;
+    if(m._j){msPaintMsgs();return msRun(m._j,m)}
+    msPost(m,{to:MS.peer,x:m.x,...(m.r!=null?{r:m.r}:{})});msPaintMsgs()},
   'ms-rplay'(el){const v=el,box=v.closest('.ms-rnd');if(!box)return;if(box._sk&&Date.now()-box._sk<500)return;$$('.ms-rnd video').forEach(o=>{if(o!==v&&!o.paused){o.pause();o.closest('.ms-rnd').classList.remove('pl')}});
     if(v.paused){v.muted=false;v.play().catch(()=>{});box.classList.add('pl','big');const ring=box.querySelector('circle');v.ontimeupdate=()=>{if(ring&&v.duration)ring.style.strokeDashoffset=String(302*(1-v.currentTime/v.duration));const sm=box.querySelector('small');if(sm)sm.textContent=fdur(v.currentTime)};v.onended=()=>{box.classList.remove('pl','big');if(ring)ring.style.strokeDashoffset='302';const cm=msFind(box.dataset.k);if(cm&&cm.fl&&cm.fl.once)msOnceDone(cm)}}
     else{v.pause();box.classList.remove('pl')}},
@@ -5871,9 +6230,9 @@ const GIFT_ACT={
     openSheet(`<h3>${ico('star')}${to?'Подарок для '+esc(tp?tp.name:'ID '+to):'Магазин подарков'}<button class="ib" data-act="close-sheet">${ico('x')}</button></h3>
       <div class="gs-bal"><img src="/img/money.webp" alt=""><div><small class="k">Доступно для подарков</small><b class="num">${av.toLocaleString('ru-RU')} XP</b></div></div>
       <div class="k" style="margin:-2px 0 12px">XP копятся за лайки, прослушивания, плейлисты, заметки и дни в Mundora. Покупка не понижает уровень.</div>
-      <div class="gs-grid">${Object.entries(GIFT_CAT).sort((x,y)=>x[1].p-y[1].p).map(([k,g])=>{const r=giftRar(k);return `<button class="gs-it r-${r.c}${av<g.p?' no':''}" data-act="gift-pick" data-k="${k}"${to?` data-to="${to}"`:''}><img src="${giftImg(k)}" alt=""><b>${g.n}</b><small>${r.n}</small><span class="gs-pr">${g.p.toLocaleString('ru-RU')} XP</span></button>`}).join('')}</div>`)},
+      <div class="gs-grid">${Object.entries(GIFT_CAT).sort((x,y)=>x[1].p-y[1].p).map(([k,g])=>{const r=giftRar(k);return `<button class="gs-it r-${r.c}${av<g.p?' no':''}" data-act="gift-pick" data-k="${k}"${to?` data-to="${to}"`:''}>${giftModel(k)}<b>${g.n}</b><small>${r.n}</small><span class="gs-pr">${g.p.toLocaleString('ru-RU')} XP</span></button>`}).join('')}</div>`)},
   'gift-pick'(el){const k=el.dataset.k,g=GIFT_CAT[k],to=el.dataset.to,tp=to&&PEOPLE.cache[to],r=giftRar(k);
-    openSheet(`<div class="gv r-${r.c}"><div class="gv-img"><img src="${giftImg(k)}" alt=""></div><h3 class="gv-n">${g.n}</h3><div class="gv-r">${r.n}</div>
+    openSheet(`<div class="gv r-${r.c}"><div class="gv-img" title="Повторить анимацию">${giftModel(k)}</div><h3 class="gv-n">${g.n}</h3><div class="gv-r">${r.n}</div>
       <div class="k" style="text-align:center;margin:8px 0 16px">${to?'Подарок появится в профиле '+esc(tp?tp.name:'ID '+to)+' с твоим именем.':'Подарок появится в твоём профиле и сразу встанет у аватарки, если есть свободное место.'}</div>
       <button class="btn" style="width:100%;justify-content:center" data-act="gift-buy" data-k="${k}"${to?` data-to="${to}"`:''}>${ico('star','s')}${to?'Подарить':'Купить'} за ${g.p.toLocaleString('ru-RU')} XP</button>
       <button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" data-act="gift-shop"${to?` data-to="${to}"`:''}>Назад</button></div>`)},
@@ -5883,7 +6242,7 @@ const GIFT_ACT={
       else{toast('Подарок в профиле','star');pfPaint(j.profile)}}
     catch(e){toast(e.message,'x');el.disabled=false}},
   'gift-view'(el){const p=PEOPLE.cache[el.dataset.u];if(!p)return;const g=(p.gifts||[]).find(x=>x.id===el.dataset.g);if(!g)return;const G=GIFT_CAT[g.k],r=giftRar(g.k);
-    openSheet(`<div class="gv r-${r.c}"><button class="ib gv-x" data-act="close-sheet">${ico('x')}</button><div class="gv-img"><img src="${giftImg(g.k)}" alt=""></div><h3 class="gv-n">${G.n}</h3><div class="gv-r">${r.n} · ${G.p.toLocaleString('ru-RU')} XP</div>
+    openSheet(`<div class="gv r-${r.c}"><button class="ib gv-x" data-act="close-sheet">${ico('x')}</button><div class="gv-img" title="Повторить анимацию">${giftModel(g.k)}</div><h3 class="gv-n">${G.n}</h3><div class="gv-r">${r.n} · ${G.p.toLocaleString('ru-RU')} XP</div>
       <div class="glass tgp-info" style="margin-top:14px"><div class="tgp-row"><small>${g.from?'от кого':'получен'}</small><b>${g.from?`<a href="#u-${g.from.id}" data-act="close-sheet">${esc(g.from.name)}</a>`:'куплен за XP'}</b></div><div class="tgp-row"><small>дата</small><b>${new Date(g.t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}</b></div></div>
       ${p.self?`<div class="row" style="margin-top:14px;flex-wrap:nowrap"><button class="btn ghost" style="flex:1;justify-content:center" data-act="gift-nick" data-g="${g.id}">${p.nick===g.id?'Убрать у ника':'Поставить у ника'}</button><button class="btn" style="flex:1;justify-content:center" data-act="gl-start">${ico('pin','s')}Расставить</button></div>`:''}</div>`)},
   'gl-start'(){const me=PEOPLE.cache[USR.id];if(!me)return;closeSheet();GL.on=true;GL.pos=(me.pos||[]).map(x=>({...x}));GL.nick=me.nick||null;
@@ -5897,7 +6256,7 @@ const GIFT_ACT={
   async 'wal-del'(el){try{const j=await peopleApi('a=wallet-del',{id:el.dataset.w});PEOPLE.cache[j.profile.id]=j.profile;delete WB[j.profile.id];glPaint()}catch(e){toast(e.message,'x')}},
   'gl-nickpick'(){const me=PEOPLE.cache[USR.id];const gs=(me&&me.gifts)||[];if(!gs.length)return ACT['gift-shop']();
     openSheet(`<h3>${ico('star')}Подарок у ника<button class="ib" data-act="close-sheet">${ico('x')}</button></h3><div class="k" style="margin-bottom:10px">Будет стоять сразу после имени, перед галочкой.</div>
-    <div class="gs-grid"><button class="gs-it${!GL.nick?' sel':''}" data-act="gl-nickset" data-g="">${ico('x')}<b>Без подарка</b></button>${gs.map(g=>`<button class="gs-it r-${giftRar(g.k).c}${GL.nick===g.id?' sel':''}" data-act="gl-nickset" data-g="${g.id}"><img src="${giftImg(g.k)}" alt=""><b>${esc(GIFT_CAT[g.k].n)}</b></button>`).join('')}</div>`)},
+    <div class="gs-grid"><button class="gs-it${!GL.nick?' sel':''}" data-act="gl-nickset" data-g="">${ico('x')}<b>Без подарка</b></button>${gs.map(g=>`<button class="gs-it r-${giftRar(g.k).c}${GL.nick===g.id?' sel':''}" data-act="gl-nickset" data-g="${g.id}">${giftModel(g.k)}<b>${esc(GIFT_CAT[g.k].n)}</b></button>`).join('')}</div>`)},
   'gl-nickset'(el){GL.nick=el.dataset.g||null;closeSheet();glPaint()},
   'gl-avapick'(){const av=pfEdit.av;openSheet(`<h3>${ico('user')}Аватарка<button class="ib" data-act="close-sheet">${ico('x')}</button></h3>
     <div class="ava-grid gl-ava"><button class="ava-up" data-act="pf-ava-up" title="Загрузить из галереи">${ico('plus')}</button>${String(av).startsWith('/')?`<button class="on" data-act="gl-avaset" data-k="${esc(av)}"><img src="${esc(av)}" alt=""></button>`:''}${AVA_LIST.map(k=>`<button class="${k===av?'on':''}" data-act="gl-avaset" data-k="${k}"><img src="${avaSrc(k)}" alt=""></button>`).join('')}</div>
@@ -5932,7 +6291,7 @@ const GIFT_ACT={
 // 3D-орбита подарков вокруг аватарки
 const ORB={raf:0};
 function orbitRun(){if(ORB.raf)return;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tick=now=>{const st=document.querySelector('#tgpStage.orbit');if(!st||!st.isConnected){ORB.raf=0;return}
+  const tick=now=>{const st=document.querySelector('#tgpStage.orbit');if(!st||!st.isConnected||giftMedia.matches){ORB.raf=0;return}
     const gs=st.querySelectorAll('.tgp-g'),n=gs.length,W=st.clientWidth,H=st.clientHeight,Rx=Math.min(W*.44,190),Ry=H*.6,t=red?0:now/1000*(Math.PI*2/16);
     gs.forEach((el,i)=>{const a=t+i*Math.PI*2/n,c=Math.cos(a),sn=Math.sin(a),dep=(sn+1)/2;
       const x=c*Rx,y=sn*Ry-6,sc=.6+dep*.8;
@@ -5952,7 +6311,7 @@ function bubRun(){const st=document.querySelector('#tgpStage.bubbles');if(!st)re
       const x=(parseFloat(el.style.left)||50)/100*W,y=(parseFloat(el.style.top)||50)/100*H,a=(h%628)/100;el.style.left='0';el.style.top='0';
       return {el,x,y,vx:Math.cos(a)*24,vy:Math.sin(a)*24,ph:(h%600)/100,egg:(h%100)/100,r:sz/2,m:dep*dep,zi:String(3+Math.round(dep*10)),th:i*Math.PI*2/Math.max(1,st.querySelectorAll('.tgp-g').length)+(h%100)/300,w:Math.PI*2/(13+(h%5)),rr:(h%5)*7,sw:(h%2?1:-1)*(8+h%7)}})}
   if(BUB.raf)return;let last=performance.now();const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tick=now=>{const st=BUB.st;if(!st||!st.isConnected){BUB.raf=0;BUB.st=null;BUB.drag=null;return}
+  const tick=now=>{const st=BUB.st;if(!st||!st.isConnected||giftMedia.matches){BUB.raf=0;BUB.st=null;BUB.drag=null;return}
     const dt=Math.min(.04,(now-last)/1000);last=now;const L=bubBounds(st),B=BUB.b,cruise=24;
     for(const p of B){if(BUB.drag&&BUB.drag.p===p)continue;
       if(!red){
@@ -6888,6 +7247,181 @@ const GIFT_CAT={usdt:{n:'Стопка USDT',p:250},btc:{n:'Золотой бит
 const GIFT_TMP={usdt:'gift_stack',btc:'money',doge:'planet',eth:'crystal',ton:'gem_orbit',ledger:'box_open',rocket:'asteroid',bull:'bar_gold',bear:'bar_silver',miner:'orbit',whale:'planet2',diamond:'gift_planet'};
 const GIFT_READY=new Set(['usdt','btc','doge','eth','ton','ledger','rocket','bull','bear','miner','whale','diamond','giftbox','heart','teddy','star','coins','headphones','phone','gamepad','console','crown','moneybag','gem','chest','cat','shuttle','car']); // ключи, для которых уже загружены настоящие картинки /img/gifts/<k>.webp
 const giftImg=k=>GIFT_READY.has(k)?`/img/gifts/${k}.webp`:`/img/${GIFT_TMP[k]||'gift_planet'}.webp`;
+const giftModel=k=>`<mu-gift aria-hidden="true" kind="${GIFT_READY.has(k)?k:'star'}"><span class="gift-object"><img src="${giftImg(k)}" alt="" draggable="false"></span></mu-gift>`;
+const giftMedia=matchMedia('(prefers-reduced-motion: reduce)');
+const giftMotion=()=>!giftMedia.matches&&!LS.get('msPref_power',0)&&!LS.get('msPref_motion',false)&&LS.get('msPref_p_anim',true)&&LS.get('msPref_giftFx',true);
+const giftWatcher=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    const scene=entry.target;
+    if(!scene.isConnected)continue;
+    scene.visible=entry.isIntersecting;
+    if(scene.visible)scene.schedule(scene.closest('.gv')?20:100+(scene.offsetLeft+scene.parentElement.offsetTop)%780);
+    else scene.stop();
+  }
+});
+class MundoraGift extends HTMLElement{
+  connectedCallback(){
+    this.kind=this.getAttribute('kind');
+    if(!GIFT_READY.has(this.kind)||this.closest('.lay'))return;
+    this.style.setProperty('--art',`url("${giftImg(this.kind)}")`);
+    giftWatcher.observe(this);
+  }
+  disconnectedCallback(){giftWatcher.unobserve(this);this.stop()}
+  stop(){
+    clearTimeout(this.timer);
+    for(const animation of this.animations||[])animation.cancel();
+    this.animations=[];
+    this.querySelectorAll('.gift-fx').forEach(el=>el.remove());
+    const img=this.querySelector('img');if(img)img.style.clipPath='';
+  }
+  schedule(ms){
+    clearTimeout(this.timer);
+    if(this.isConnected&&this.visible&&giftMotion()&&!document.hidden)
+      this.timer=setTimeout(()=>this.play(),ms);
+  }
+  play(){
+    this.stop();
+    const obj=this.querySelector('.gift-object'),img=obj?.querySelector('img');
+    if(!this.isConnected||!img||!giftMotion()||document.hidden||this.closest('.lay'))return;
+    if(!img.complete){this.schedule(200);return}
+    const k=this.kind,small=!!this.closest('.tgp-stage'),detail=!!this.closest('.gv');
+    const animate=(el,frames,duration,delay=0,easing='ease-in-out')=>{
+      const a=el.animate(frames,{duration,delay,easing});
+      this.animations.push(a);
+    };
+    const effect=(cls,x,y,w,h=w,color='#fff',parent=this)=>{
+      const el=document.createElement('span');
+      el.className='gift-fx '+cls;
+      Object.assign(el.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',color});
+      parent.appendChild(el);return el;
+    };
+    const motion=(keys,d=1250)=>animate(obj,{transform:keys},d);
+    const spark=(x,y,d=0,w=25)=>animate(effect('glint',x,y,w),{opacity:[0,1,0],transform:['scale(.1)','rotate(70deg) scale(1)','rotate(120deg) scale(0)']},720,d);
+    const shine=()=>animate(effect('shine',0,0,100,100,'white',obj),{opacity:[0,1,1,0],backgroundPosition:['100% 0','0% 0']},1000,150);
+    const wave=(x,y,color,d)=>animate(effect('ring',x,y,34,34,color),{opacity:[0,.95,0],transform:['scale(.25)','scale(1.2)','scale(2.6)']},900,d);
+    const burst=(x,y,water=false)=>{
+      const count=small?4:detail?16:9;
+      for(let i=0;i<count;i++){
+        const dx=(i/(count-1)-.5)*(water?95:115),dy=30+19*Math.sin(i*7)+15*(1-Math.abs(dx)/60);
+        const el=effect(water?'orb':'',x,y,water?7:5,water?8:11,water?'#63dcff':['#ffda78','#ed81ff','#64eeff','#ff97b1'][i%4]);
+        if(!water)el.style.background='currentColor';
+        animate(el,Array.from({length:10},(_,n)=>{
+          const u=n/9;
+          return {opacity:n===0||n===9?0:1,transform:`translate(${dx*u*100/(water?7:5)}%,${(-4*dy*u*(1-u)+18*u*u)*100/(water?8:11)}%) rotate(${water?15:620*u}deg)`};
+        }),990,230+(i%4)*64,'linear');
+      }
+    };
+    const streak=(x,y,w,color,d,angle=0)=>{
+      const el=effect('',x,y,w,4,color);
+      el.style.background='linear-gradient(90deg,transparent,currentColor)';el.style.borderRadius='50%';
+      animate(el,{opacity:[0,1,0],transform:[`rotate(${angle}deg) translateX(-45%) scaleX(.1)`,`rotate(${angle}deg) translateX(60%) scaleX(1.3)`]},640,d);
+    };
+    switch(k){
+      case 'rocket':case 'shuttle':{
+        const jet=effect('jet',0,48,50,53,'white',obj);
+        animate(jet,{opacity:[0,1,.6,1,.7,1,0],transform:['scale(.3)','scale(1.15)','scale(.8)','scale(1.3)']},950);
+        for(let i=0;i<4;i++)animate(effect('orb',26,64,16,16,i%2?'#ffcd73':'#e7ddff'),{opacity:[0,.9,0],transform:['scale(.2)',`translate(${-180-i*35}%,${90+i*44}%) scale(1.4)`]},760,100+i*115);
+        motion(['none','translate(-4%,6%)','translate(5%,-9%)','translate(29%,-40%)','translate(64%,-95%)'],1150);
+        animate(obj,{opacity:[1,1,1,1,0]},1150);
+        animate(obj,{opacity:[0,1],transform:['translate(-38%,55%)','none']},620,1150,'ease-out');
+        if(k==='shuttle')spark(69,24,1300);break;
+      }
+      case 'giftbox':{
+        // Split along the two bevels so only the bow and lid lift.
+        img.style.clipPath='polygon(0 45%,56% 65%,100% 46%,100% 100%,0 100%)';
+        const lid=img.cloneNode();lid.className='gift-fx';
+        lid.style.clipPath='polygon(0 0,100% 0,100% 47%,56% 66%,0 46%)';
+        lid.style.opacity=1;obj.appendChild(lid);
+        animate(lid,{transform:['none','translateY(3%)','translate(-7%,-28%) rotate(-12deg)','translate(-8%,-23%) rotate(-8deg)','none']},1590);
+        burst(48,43);break;
+      }
+      case 'chest':case 'moneybag':case 'coins':case 'usdt':{
+        const n=small?2:5;
+        for(let i=0;i<n;i++){
+          const coin=effect('',43,40,17,17);
+          coin.style.background='radial-gradient(circle at 40% 36%,#fff8a0,#ffa31b 68%,#af5000)';
+          coin.style.borderRadius='50%';coin.style.boxShadow='inset 0 0 0 1px #ffed8c';
+          const dx=(i-(n-1)/2)*112;
+          animate(coin,{opacity:[0,1,1,0],transform:['scale(.3)',`translate(${dx/2}%,-230%) rotateY(200deg)`,`translate(${dx}%,-120%) rotateY(410deg)`,`translate(${dx*1.25}%,140%) rotateY(610deg)`]},950,i*137);
+        }
+        if(k==='moneybag')motion(['none','scale(.89,1.08)','scale(1.12,.9)','none'],740);
+        if(k==='usdt')shine();
+        spark(60,12,270);break;
+      }
+      case 'whale':burst(41,15,true);motion(['none','translateY(6%) rotate(5deg)','translateY(-8%) rotate(-7deg)','none']);break;
+      case 'headphones':{
+        for(let i=0;i<4;i++){
+          const el=effect('note',i%2?70:5,44,23,23,i%2?'#f8aaff':'#8de6ff');
+          el.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 4 22 1v15a4 3 0 1 1-3-3V6l-8 2v11a4 3 0 1 1-3-3Z"/></svg>';
+          animate(el,{opacity:[0,1,1,0],transform:['none',`translate(${i%2?90:-90}%,-235%) rotate(${i%2?25:-25}deg)`]},940,180*i);
+        }
+        motion(['none','scale(1.1)','none','scale(1.08)','none'],930);break;
+      }
+      case 'heart':case 'phone':
+        wave(33,31,'#ff87d8',80);wave(33,31,'#ffb8ec',410);
+        if(k==='heart')motion(['none','scale(1.18)','scale(.98)','scale(1.1)','none'],860);
+        else motion(['none','rotate(5deg)','rotate(-5deg)','rotate(4deg)','rotate(-4deg)','none'],480);
+        break;
+      case 'miner':
+        [11,33,55].forEach((x,i)=>animate(effect('rotor',x,31+i*2,16+i*2,21+i*2),{opacity:[0,1,1,1,0],transform:['rotate(0deg)','rotate(1260deg)']},2000,i*50,'linear'));
+        streak(14,72,61,'#bf73ff',100);break;
+      case 'car':
+        [45,63,76].forEach((y,i)=>streak(57,y,42-i*4,'#c690ff',250+i*90));
+        motion(['none','translate(5%,0) rotate(-2deg)','translate(-20%,4%)','translate(-62%,8%)'],870);
+        animate(obj,{opacity:[1,1,1,0]},870);
+        animate(obj,{opacity:[0,1,1],transform:['translate(50%,-6%)','translate(-3%,0)','none']},770,870);break;
+      case 'bull':case 'bear':{
+        const up=k==='bull',line=effect('note',0,0,100,100,up?'#77ff94':'#ff747e');
+        line.innerHTML=`<svg viewBox="0 0 100 100"><path d="${up?'M4 75 28 48 48 59 94 9':'M6 22 29 48 49 35 93 86'}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></svg>`;
+        animate(line,{opacity:[0,1,1,0]},1350);
+        animate(line.querySelector('path'),{strokeDashoffset:[1,0]},900);
+        motion(['none',up?'translateY(-9%) rotate(-5deg)':'translateY(8%) scale(1.03,.96)','none']);break;
+      }
+      case 'gamepad':case 'console':
+        if(k==='console'){
+          const screen=effect('',36,18,37,22,'#76ffcf');
+          screen.style.cssText+=';background:repeating-linear-gradient(#63ffe7 0 10%,#3373ff 10% 20%);transform:rotate(12deg) skewX(-5deg)';
+          animate(screen,{opacity:[0,.9,.35,.8,0]},1350);
+        }
+        wave(k==='console'?56:63,k==='console'?44:26,'#d7adff',120);
+        wave(9,24,'#7bf3ff',510);break;
+      case 'teddy':case 'cat':
+        if(k==='cat'){streak(21,40,55,'white',120,-8);spark(72,20,390,32);shine()}
+        else{
+          for(let i=0;i<3;i++){
+            const h=effect('',40,47,18,17);
+            h.style.cssText+=';background:linear-gradient(#ff98ea,#f53a82);clip-path:polygon(50% 96%,2% 40%,4% 16%,24% 4%,50% 18%,76% 4%,96% 16%,98% 40%)';
+            animate(h,{opacity:[0,1,1,0],transform:['scale(.4)',`translate(${(i-1)*180}%,-310%) scale(1.25)`]},950,i*240);
+          }
+        }break;
+      case 'ledger':shine();wave(24,33,'#77e7ff',220);break;
+      case 'btc':case 'doge':
+        motion(['none','perspective(400px) rotateY(180deg)','perspective(400px) rotateY(360deg)'],1330);
+        spark(55,0,1020);break;
+      case 'crown':
+        motion(['translateY(-17%)','translateY(3%)','translateY(-4%)','none'],770);
+        [6,38,70].forEach((x,i)=>spark(x,i===1?-6:4,200+i*140));shine();break;
+      case 'star':motion(['none','rotate(72deg) scale(1.14)','rotate(144deg)'],1300);
+        [5,68,33].forEach((x,i)=>spark(x,i===2?65:10,i*230));break;
+      default: // Gemstone facets catch a narrow beam and refract it into three colours.
+        shine();spark(55,3,200);spark(8,30,640,20);
+        ['#8beeff','#edadff','#ffe38a'].forEach((col,i)=>streak(48,45,46,col,440+i*80,(i-1)*30));
+    }
+    this.timer=setTimeout(()=>{this.stop();this.schedule(detail?1700:4200+Math.random()*3500)},2180);
+  }
+}
+customElements.define('mu-gift',MundoraGift);
+function refreshGiftMotion(){
+  const enabled=giftMotion();
+  for(const scene of document.querySelectorAll('mu-gift'))enabled?scene.schedule(200):scene.stop();
+  const profile=PEOPLE.cache[MS.prof];
+  if(profile&&MS.pane==='prof'&&!GL.on)pfPaint(profile);
+}
+giftMedia.addEventListener?.('change',refreshGiftMotion);
+document.addEventListener('visibilitychange',()=>{
+  for(const g of document.querySelectorAll('mu-gift'))document.hidden?g.stop():g.schedule(240);
+});
+document.addEventListener('click',e=>e.target.closest('.gv-img')?.querySelector('mu-gift')?.play());
 const giftRar=k=>{const p=(GIFT_CAT[k]||{}).p||0;return p>=3000?{c:'leg',n:'Легендарный'}:p>=1000?{c:'epic',n:'Эпический'}:p>=450?{c:'rare',n:'Редкий'}:{c:'com',n:'Обычный'}};
 const TGP_PAT=[[4,8,-12],[16,30,8],[6,58,14],[18,84,-6],[30,6,4],[30,62,-10],[70,8,10],[84,28,-8],[94,56,6],[80,84,12],[68,62,-4],[44,90,8],[56,4,-6],[92,6,-14],[2,86,4],[96,86,-10]];
 const kXP=n=>n<1000?String(n):String(n/1000).replace('.',',')+'к';
@@ -6905,7 +7439,7 @@ function pfHTML(p,ms){
   const s=c.stats;
   const canCov=USR&&USR.admin&&p.self; // обложку админ меняет только себе
   if(p.self&&GL.on)glGrab();
-  if(p.anim&&p.anim!=='none'&&!(p.self&&GL.on))setTimeout(()=>p.anim==='bubbles'?bubRun():orbitRun(),0);
+  if(giftMotion()&&p.anim&&p.anim!=='none'&&!(p.self&&GL.on))setTimeout(()=>p.anim==='bubbles'?bubRun():orbitRun(),0);
   if((p.wallets||[]).length&&(!WB[p.id]||(!WB[p.id].p&&Date.now()-WB[p.id].t>60e3)))setTimeout(()=>walBal(p.id),0);
   const gs=p.gifts||[],gby=Object.fromEntries(gs.map(g=>[g.id,g])),lay=p.self&&GL.on;
   const pos=(lay?GL.pos:(p.pos||[])).filter(x=>gby[x.id]),nickId=lay?GL.nick:p.nick,nickG=nickId&&gby[nickId];
@@ -6914,9 +7448,9 @@ function pfHTML(p,ms){
   return `<div class="tgp${p.cover?' has-cov':''}"${p.cover?` style="--cov:url('${esc(p.cover)}')"`:''}>
     ${patK?`<div class="tgp-pat" aria-hidden="true">${TGP_PAT.map(([x,y,r])=>`<img src="${giftImg(patK)}" alt="" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">`).join('')}</div>`:''}
     ${canCov&&!lay?`<button class="pf-covbtn" data-act="pf-cover" data-id="${p.id}" title="Обложка профиля">${ico('edit','s')}<span>Обложка</span></button>`:''}
-    <div class="tgp-stage${lay?' lay':''}${!lay&&pos.length&&p.anim&&p.anim!=='none'?' '+p.anim:''}" id="tgpStage">
+    <div class="tgp-stage${lay?' lay':''}${giftMotion()&&!lay&&pos.length&&p.anim&&p.anim!=='none'?' '+p.anim:''}" id="tgpStage">
       <img class="tgp-ava" src="${avaSrc(lay&&pfEdit.av?pfEdit.av:p.avatar)}" alt="">
-      ${pos.map(x=>{const g=gby[x.id];return `<button class="tgp-g r-${giftRar(g.k).c}${lay?' drag':''}" ${lay?`data-gid="${g.id}"`:`data-act="gift-view" data-u="${p.id}" data-g="${g.id}"`} style="left:${x.x}%;top:${x.y}%" title="${esc(GIFT_CAT[g.k].n)}"><img src="${giftImg(g.k)}" alt="" draggable="false"></button>`}).join('')}
+      ${pos.map(x=>{const g=gby[x.id];return `<button class="tgp-g r-${giftRar(g.k).c}${lay?' drag':''}" ${lay?`data-gid="${g.id}"`:`data-act="gift-view" data-u="${p.id}" data-g="${g.id}"`} style="left:${x.x}%;top:${x.y}%" title="${esc(GIFT_CAT[g.k].n)}">${giftModel(g.k)}</button>`}).join('')}
     </div>
     <h1 class="tgp-name"${lay?' data-act="gl-nickpick" role="button"':''}>${esc(p.name)}${nickG?`<button class="tgp-nick" ${lay?'':`data-act="gift-view" data-u="${p.id}" data-g="${nickG.id}"`} title="${esc(GIFT_CAT[nickG.k].n)}"><img src="${giftImg(nickG.k)}" alt=""></button>`:''}${vBadge(p,true)}</h1>
     ${(p.wallets||[]).length?`<div class="tgp-sub"><button class="tgp-wal" data-act="wal-open" data-id="${p.id}"><span class="wi-st">${p.wallets.slice(0,3).map(w=>walIco(w.chain)).join('')}</span><span>${p.wallets.length===1?esc(p.wallets[0].name):p.wallets.length+' '+plural(p.wallets.length,'кошелёк','кошелька','кошельков')}</span><span class="wal-bal" data-wb="${p.id}">${walBalTxt(p.id)}</span>${ico('chev','s r')}</button></div>`:''}
@@ -6998,7 +7532,7 @@ ${ms?(p.bot?'':msPfTail(p,gs)):`
 }
 function msPfTail(p,gs){const pin=new Set([...(p.pos||[]).map(x=>x.id),p.nick].filter(Boolean)),tab=MS.pfTab||'all';
   const tile=g=>{const f=g.from,fa=f?(f.av||(MS.peers[f.id]||{}).avatar||((PEOPLE.cache[f.id]||{}).avatar)):(p.avatar);
-    return `<button class="pfg-t lq r-${giftRar(g.k).c}${pin.has(g.id)?' pin':''}" data-act="gift-view" data-u="${p.id}" data-g="${g.id}" title="${esc(GIFT_CAT[g.k].n)}${f?' · от '+esc(f.name):''}"><img class="pfg-from" src="${avaSrc(fa)}" alt=""><img class="pfg-img" src="${giftImg(g.k)}" alt="" loading="lazy"></button>`};
+    return `<button class="pfg-t lq r-${giftRar(g.k).c}${pin.has(g.id)?' pin':''}" data-act="gift-view" data-u="${p.id}" data-g="${g.id}" title="${esc(GIFT_CAT[g.k].n)}${f?' · от '+esc(f.name):''}"><img class="pfg-from" src="${avaSrc(fa)}" alt="">${giftModel(g.k)}</button>`};
   const own=!!p.self,np=gs.filter(g=>pin.has(g.id)).length;
   return `<div class="pfg${tab==='pin'?' only-pin':''}">
     <div class="pfg-tabs lq"><button class="${tab==='all'?'on':''}" data-act="pf-gtab" data-v="all">Подарки${gs.length?` <i>${gs.length}</i>`:''}</button><button class="${tab==='pin'?'on':''}" data-act="pf-gtab" data-v="pin">В шапке${np?` <i>${np}</i>`:''}</button></div>
@@ -7334,7 +7868,7 @@ const sections=[
     ['chats','chat','gr','chat','Сообщения, реакции, список'],
     ['folders','lib','or','folder','Группировка чатов']]],
   ['Оформление',[
-    ['walls','image','pink','planet2','Фон и цвет сообщений'],
+    ['walls','image','pink','planet2','Обои, фон и цвет сообщений'],
     ['power','bolt','gr','gifts/rocket','Анимации и эффекты'],
     ['lang','globe','cyan','orbit','Язык даты и времени']]],
   ['Данные и устройства',[
@@ -7353,7 +7887,7 @@ P.root={t:'Настройки',h:()=>`
   ${profileCard()}
   ${sections.map(([title,items])=>`<section class="st-group">${label(title)}${card(items.map(([id,n,c,,hint])=>{
     const key='root-'+id;
-    const value=id==='lang'?esc(LS.get('msPref_lang','Русский')):id==='walls'?msTheme()[1]:null;
+    const value=id==='lang'?esc(LS.get('msPref_lang','Русский')):id==='walls'?msThemeLabel():null;
     return row({n,c},P[key].t,null,key,value,null,hint);
   }).join(''))}</section>`).join('')}
   <div class="st-extra">
@@ -7406,7 +7940,7 @@ P['root-notify']={t:'Уведомления и звуки',h:()=>{
     (navigator.vibrate?cyc('vol','Вибрация',null,'vib_call',['По умолчанию','Сильная','Без вибрации']):''))}
   <p class="st-note">Нажми на звук, чтобы услышать следующий вариант. Звук фоновых уведомлений задаёт система.</p>`}};
 P['root-chats']={t:'Чаты',h:()=>`<p class="st-lead">Настрой вид переписок и списка чатов.</p>
-  ${card(tg('lists','Компактный список','Больше чатов на экране','compact')+row('image','Обои для чата',null,'root-walls',msTheme()[1]))}
+  ${card(tg('lists','Компактный список','Больше чатов на экране','compact')+row('image','Обои для чата',null,'root-walls',msThemeLabel()))}
   ${label('Показывать в списке')}${card(
     tg('user','Личные чаты',null,'c_dm',true)+
     tg('users','Группы',null,'c_grp',true)+
@@ -7443,7 +7977,7 @@ P['root-folders']={t:'Папки с чатами',h:()=>{
     return `<div class="st-folder"><span class="f-ic">${ico('lib')}</span>${quickFolders.includes(n)?esc(n):`<button class="st-rename" data-edit="${i}">${esc(n)} ${ico('edit','s')}</button>`}<button class="add" data-st-act="del-folder" data-i="${i}">Убрать</button></div>`;
   }).join('')}</div>
   ${card(`<button class="st-row st-add" data-edit="-1"><span class="st-ic">${ico('plus')}</span><span class="st-tx">Создать папку</span></button>`)}
-  ${presets.length?label('Быстрые фильтры')+card(presets.map(n=>`<button class="st-row" data-folder="${n}"><span class="st-ic bl">${ico('plus')}</span>${n}</button>`).join('')):''}`}};
+  ${presets.length?label('Закрепить фильтр в начале списка')+card(presets.map(n=>`<button class="st-row" data-folder="${n}"><span class="st-ic bl">${ico('plus')}</span>${n}</button>`).join('')):''}`}};
 P['root-devices']={t:'Устройства',h:()=>`<p class="st-lead">Сейчас ты используешь Mundora на этом устройстве.</p>
   ${card(info('phone','Текущее устройство',/Android/.test(navigator.userAgent)?'Android':msIsIOS()?'iOS':'Компьютер или планшет')+info('user','Аккаунт',USR.name||USR.id))}
   <button class="st-btn danger" data-act="acc-logout">Выйти на этом устройстве</button>
@@ -7452,6 +7986,7 @@ P['root-power']={t:'Энергосбережение',h:()=>`<p class="st-lead">
   ${card(tg('bolt','Энергосбережение','Отключает анимации и упрощает стекло','power'))}
   ${label('Анимации и эффекты')}${card(
     tg('spark','Анимации интерфейса','Переходы между экранами','p_anim',true)+
+    tg('gem','Живые подарки','Эффекты в профилях и коллекциях','giftFx',true)+
     tg('eye','Эффекты реакций',null,'p_react',true)+
     tg('chat','Анимация чатов','Появление новых сообщений','p_chat',true)+
     tg('phone','Анимация звонков','Экран входящего звонка','p_call',true)+
@@ -7471,11 +8006,12 @@ P['root-lang']={t:'Формат даты и времени',h:()=>{
 P['root-prem']={t:'Mundora Premium',h:()=>`<div class="st-hero">
   <span class="st-prem-name">Mundora Premium</span>
   <span class="st-prem-sub">${USR.premium?'Подписка активна':'Подключение подписки пока недоступно.'}</span></div>
-  ${label('Доступно сейчас')}${card(row('image','Обои для чата','Шесть цветовых тем','root-walls')+row('spark','Анимации','Настроить эффекты','root-power'))}`};
-P['root-walls']={t:'Обои для чата',h:()=>`<p class="st-lead">Выбери фон для списка чатов и переписок. Цвет твоих сообщений тоже изменится.</p>
+  ${label('Доступно сейчас')}${card(row('image','Обои для чата','Светлые и тёмные темы','root-walls')+row('spark','Анимации','Настроить эффекты','root-power'))}`};
+P['root-walls']={t:'Темы чатов',h:()=>`<p class="st-lead">Нажми на тему, чтобы применить её к чатам и списку.</p>
+  ${msIPhone?`<button class="st-row st-system" data-st-wall="" aria-pressed="${!LS.get('msPref_wall','')}">${ico('check','s')}Как на iPhone</button>`:''}
   <div class="st-wallgrid">${msThemes.map(theme=>{
-    const [key,name,,bubble]=theme,on=key===msTheme()[0];
-    return `<button class="st-mini${on?' on':''}" aria-pressed="${on}" aria-label="${name}" data-st-wall="${key}" style="--swatch:${msSky(theme)};--reply:${bubble}">
+    const [key,name,,bubble]=theme,on=key===msTheme()[0]&&(!msIPhone||!!LS.get('msPref_wall',''));
+    return `<button class="st-mini${theme[5]?' light':''}${on?' on':''}" aria-pressed="${on}" aria-label="${name}" data-st-wall="${key}" style="--swatch:${msSky(theme)};--reply:${bubble}">
       <span class="w"><span class="st-sample">На связи?</span><span class="st-sample me">Да, привет!</span></span><span class="nm">${name}${ico('check','s')}</span></button>`;
   }).join('')}</div>`};
 
@@ -7508,9 +8044,9 @@ function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.cr
       if(k.startsWith('vib_')&&nx!=='Без вибрации')navigator.vibrate?.(nx==='Сильная'?210:50);
       return}
     const l=ev.target.closest('[data-st-lang]');if(l){LS.set('msPref_lang',l.dataset.stLang);msListPaint();if(MS.c)msPaintMsgs();stGo('root-lang',1);return}
-    const w=ev.target.closest('[data-st-wall]');if(w){msPrefStore('wall',w.dataset.stWall);$$('.ms-set .st-mini').forEach(x=>{x.classList.toggle('on',x===w);x.setAttribute('aria-pressed',String(x===w))});toast('Обои обновлены','check');return}
+    const w=ev.target.closest('[data-st-wall]');if(w){msPrefStore('wall',w.dataset.stWall);$$('.ms-set [data-st-wall]').forEach(x=>{x.classList.toggle('on',x===w);x.setAttribute('aria-pressed',String(x===w))});toast('Обои обновлены','check');return}
     const preset=ev.target.closest('[data-folder]');
-    if(preset){const F=LS.get('msFolders',[]);F.push({n:preset.dataset.folder,c:'#6887ee'});LS.set('msFolders',F);msListPaint();stGo('root-folders',1);return}
+    if(preset){LS.set('msFolderHidden',LS.get('msFolderHidden',[]).filter(n=>n!==preset.dataset.folder));const F=LS.get('msFolders',[]);F.push({n:preset.dataset.folder,c:'#6887ee'});LS.set('msFolders',F);msListPaint();stGo('root-folders',1);return}
     const a=ev.target.closest('[data-st-act]');if(a){const act=a.dataset.stAct;
       if(act==='reset-traffic'){MS.downloaded=0;stRender('refresh');toast('Счётчик сброшен','check')}
       if(act==='clear-cache'){MS.got={};if(MS.c)msPaintMsgs();stRender('refresh');toast('Кэш файлов очищен','check')}
@@ -7520,7 +8056,9 @@ function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.cr
         try{if(await pushSub(true)){toast('Уведомления включены','check');msListPaint()}}
         finally{a.disabled=false;if(a.isConnected)stRender('refresh')}
       }
-      if(act==='del-folder'){const i=+a.dataset.i;const F=LS.get('msFolders',[]);F.splice(i,1);LS.set('msFolders',F);LS.set('msFolderSel','');msListPaint();stGo('root-folders',1)}
+      if(act==='del-folder'){const i=+a.dataset.i;const F=LS.get('msFolders',[]);const name=F[i]?.n||F[i];
+        if(quickFolders.includes(name))LS.set('msFolderHidden',[...new Set([...LS.get('msFolderHidden',[]),name])]);
+        F.splice(i,1);LS.set('msFolders',F);LS.set('msFolderSel','');msListPaint();stGo('root-folders',1)}
       if(act==='edit-profile'){pfEdit();return}
     }});
   e.addEventListener('change',async ev=>{const t=ev.target.closest('[data-st-tg]');if(!t)return;
@@ -7540,6 +8078,9 @@ function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.cr
     LS.set('msPref_'+k,t.checked);
     if(k==='power')LS.set('msPref_motion',t.checked);
     msLook($('#msgr'));
+    if(['power','giftFx','p_anim'].includes(k)){
+      refreshGiftMotion();
+    }
     if(k.startsWith('c_'))msListPaint();
     if(k==='saveData'&&MS.c)msPaintMsgs();
     if(k==='p_vid'||k==='power'||k==='saveData'){
@@ -7552,8 +8093,8 @@ function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.cr
 function stRender(dir='forward'){
   const key=ST.stack.at(-1),pg=P[key],box=$('.ms-set .st-pages'),nav=$('.ms-set .st-nav');
   const back=nav.querySelector('.st-back'),root=key==='root';
-  back.innerHTML=ico(root?'x':'left');
-  back.setAttribute('aria-label',root?'Закрыть настройки':'Назад');
+  back.innerHTML=ico(ST.stack.length===1?'x':'left');
+  back.setAttribute('aria-label',ST.stack.length===1?'Закрыть настройки':'Назад');
   nav.querySelector('.st-title').textContent=pg.t;
   const prev=box.firstElementChild;
   if(prev)ST.scroll[prev.dataset.key]=prev.scrollTop;
@@ -7608,6 +8149,7 @@ addEventListener('keydown',ev=>{
   }
 });
 Object.assign(ACT,{
+  'ms-themes'(){history.pushState({msSettings:['root-walls']},'');msSetFull(['root-walls'])},
   'ms-settings'(){history.pushState({msSettings:['root']},'');msSetFull()},
   'ms-set-close'(){stClose()}
 });
