@@ -1271,7 +1271,7 @@ body:not(.mroute) .ytfloat{right:16px!important;bottom:96px!important}
 @keyframes msIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 body.ms-open{overflow:hidden}
 body.ms-open .tabs,body.ms-open .tab-all{display:none!important}
-@media(max-width:760px){body.ms-open .player,body.ms-open .ytfloat{visibility:hidden}}
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){body.ms-open .player,body.ms-open .ytfloat{visibility:hidden}}
 .ms-panes{position:absolute;inset:0;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr)}
 .ms-side{position:relative;display:flex;flex-direction:column;min-height:0;border-right:1px solid rgba(255,255,255,.07);background:#000;padding-bottom:84px}
 .ms-main{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;
@@ -1491,7 +1491,7 @@ html.and .ms-ctx.done .ms-ctxa,html.and .ms-ctx.done .ms-ctxr,html.and .bub.done
 /* окно создания */
 .ms-ng{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#000;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
 .ms-ng.on{transform:none}.ms-ng.out{transform:translateY(100%)}
-@media(min-width:761px){.ms-ng{inset:auto;left:50%;top:50%;width:420px;height:min(680px,90vh);border-radius:26px;overflow:hidden;transform:translate(-50%,-40%) scale(.9);opacity:0;transition:transform .4s cubic-bezier(.2,1.2,.3,1),opacity .2s;box-shadow:0 30px 90px rgba(0,0,0,.6)}.ms-ng.on{transform:translate(-50%,-50%);opacity:1}.ms-ng.out{transform:translate(-50%,-44%) scale(.94);opacity:0}}
+@media(min-width:961px),(min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){.ms-ng{inset:auto;left:50%;top:50%;width:420px;height:min(680px,90vh);border-radius:26px;overflow:hidden;transform:translate(-50%,-40%) scale(.9);opacity:0;transition:transform .4s cubic-bezier(.2,1.2,.3,1),opacity .2s;box-shadow:0 30px 90px rgba(0,0,0,.6)}.ms-ng.on{transform:translate(-50%,-50%);opacity:1}.ms-ng.out{transform:translate(-50%,-44%) scale(.94);opacity:0}}
 .ms-ngh{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px}
 .ms-ngh .ib{width:44px;height:44px;border-radius:50%;flex:none}
 .ms-ngt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border-radius:22px;padding:2px 14px;margin:0 auto;max-width:240px}.ms-ngt b{font-size:16px}.ms-ngt small{font-size:12px;color:#9a9aa2}
@@ -1550,7 +1550,7 @@ html.and .ms-ctx.done .ms-ctxa,html.and .ms-ctx.done .ms-ctxr,html.and .bub.done
 .ms-viewer{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);display:grid;place-items:center;opacity:0;transition:opacity .2s}.ms-viewer.on{opacity:1}.ms-viewer.off{opacity:0}
 .ms-viewer img{max-width:100vw;max-height:100dvh;object-fit:contain;transform:scale(.94);transition:transform .25s}.ms-viewer.on img{transform:none}
 .ms-vbar{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;gap:8px}.ms-vbar .ib{background:rgba(255,255,255,.14);color:#fff}
-.ms-pc{display:none}@media(min-width:761px){.ms-pc{display:flex}}
+.ms-pc{display:none}@media(min-width:961px),(min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){.ms-pc{display:flex}}
 .ms-badge[hidden]{display:none!important}
 .tab-all.dot::after{content:'';position:absolute;top:10px;right:12px;width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(20,10,40,.9)}
 .all-rec{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:12px;min-height:0;padding:14px 16px;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(109,40,217,.15))!important;position:relative}
@@ -1558,7 +1558,7 @@ html.and .ms-ctx.done .ms-ctxa,html.and .ms-ctx.done .ms-ctxr,html.and .bub.done
 .all-rec .ms-badge{position:static;margin-left:auto}
 .all-lbl{grid-column:1/-1;font-size:12px;font-weight:700;color:#8f88ad;text-transform:uppercase;letter-spacing:.04em;padding:2px 2px 0}
 /* телефон: одна панель за раз, листается как в Telegram */
-@media(max-width:760px){
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
   .ms-panes{display:block;overflow:hidden}
   .ms-side,.ms-main{position:absolute;inset:0;transition:transform .32s cubic-bezier(.2,.9,.25,1);will-change:transform}
   .ms-side{border:0}
@@ -1568,10 +1568,10 @@ html.and .ms-ctx.done .ms-ctxa,html.and .ms-ctx.done .ms-ctxr,html.and .bub.done
   .ms-tabs{width:auto;right:12px;transition:transform .3s,opacity .2s}
   .mb{max-width:84%}
 }
-@media(min-width:761px){.ms-ch>a.ib:first-child{display:none}.ms-ch{left:16px;right:16px}}
+@media(min-width:961px),(min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){.ms-ch>a.ib:first-child{display:none}.ms-ch{left:16px;right:16px}}
 
 .all-it.lq{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.06)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
-@media(max-width:760px){button.ava[data-act=profile]{display:none!important}}
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){button.ava[data-act=profile]{display:none!important}}
 /* ===== мессенджер v2 ===== */
 .msgr.on{animation:none}.msgr.enter{animation:msIn .28s cubic-bezier(.2,.9,.25,1)}
 .msgr{top:0;bottom:auto;height:100dvh;will-change:transform}
@@ -1633,14 +1633,14 @@ html.and .ms-ctx.done .ms-ctxa,html.and .ms-ctx.done .ms-ctxr,html.and .bub.done
 .ms-pens button[data-c]{width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.35);cursor:pointer}.ms-pens button.on{border-color:#fff;transform:scale(1.15)}
 .ms-pens input{width:90px;accent-color:#6aa8ff}.ms-undo{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
 .ms-cbar{display:flex;align-items:flex-end;gap:8px;padding:8px 10px calc(12px + env(safe-area-inset-bottom))}.ms-cbar .ms-inp{flex:1}.ms-cbar .ms-send{display:grid}
-@media(max-width:760px){
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
   .ms-tabs{right:12px;width:auto}
   .msgr[data-pane=chat] .ms-tabs,.msgr[data-pane=ginfo] .ms-tabs,.msgr[data-pane=prof]:not([data-own="1"]) .ms-tabs{transform:translateY(140%);opacity:0;pointer-events:none}
   .msgr[data-pane=prof] .ms-side{transform:translateX(-28%)}
   .msgr[data-pane=prof] .ms-main{transform:none}
   .ms-cht{max-width:none}
 }
-@media(min-width:761px){.ms-back{display:none}.ms-tabs{left:12px}}
+@media(min-width:961px),(min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){.ms-back{display:none}.ms-tabs{left:12px}}
 
 /* меню вложений, превью, кружки, запись */
 .ms-attm{padding:2px 2px 6px}.ms-atth{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.ms-atth b{font-size:18px}
@@ -2028,8 +2028,8 @@ body.ms-open{position:fixed;left:0;right:0;top:0;width:100%}
 .rx-big{font-size:22px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.3))}.rx-pe{font-size:13px}.rx-pd{width:6px;height:6px;border-radius:50%}
 .ms-pfh.pfx{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;justify-content:flex-start}.ms-pfh.pfx .ms-cht{display:none}
 .ms-pfback{width:44px;height:44px;border-radius:50%}
-@media(min-width:761px){.ms-pfh.pfx{display:none}}
-@media(max-width:760px){.msgr .ms-ch .ms-callb{position:absolute;right:0;top:0}.msgr .ms-ch .ms-cht{max-width:calc(100% - 124px)!important}}
+@media(min-width:961px),(min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){.ms-pfh.pfx{display:none}}
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){.msgr .ms-ch .ms-callb{position:absolute;right:0;top:0}.msgr .ms-ch .ms-cht{max-width:calc(100% - 124px)!important}}
 html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{width:0!important;height:0!important;display:none}
 /* профиль в мессенджере: подарки как в Telegram */
 .pfg{margin-top:16px}
@@ -2050,7 +2050,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{wi
 .pfg.only-pin .pfg-t:not(.pin){display:none}
 .pfg-hint{text-align:center;color:rgba(255,255,255,.5);font-size:14px;line-height:1.4;margin:16px 12px 6px}
 .pfg-cta{position:sticky;bottom:-88px;display:flex;justify-content:center;margin-top:18px;padding-bottom:4px;z-index:3;pointer-events:none}
-@media(max-width:760px){.pfg-cta{bottom:calc(-30px + env(safe-area-inset-bottom))}}
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){.pfg-cta{bottom:calc(-30px + env(safe-area-inset-bottom))}}
 .pfg-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 20px;font:700 14.5px/1 inherit;color:#fff;background:linear-gradient(180deg,#3d97ff,#2079f0);
   box-shadow:0 0 0 4px rgba(20,24,40,.55),0 8px 20px rgba(30,110,255,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .pfg-btn:active{transform:scale(.93)}.pfg-btn svg{width:17px;height:17px}
@@ -2178,7 +2178,7 @@ html.mu .ms-home,html.mu .ms-lhead [data-act="ms-exit"],html.mu header [data-act
 .msgr .lq{-webkit-backdrop-filter:blur(14px) saturate(1.35)!important;backdrop-filter:blur(14px) saturate(1.35)!important}
 .msgr .ms-pfs.from-chat{animation:pfEnter .3s cubic-bezier(.2,.75,.3,1) both}
 @keyframes pfEnter{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
-@media(max-width:760px){
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
   .msgr .ms-lhead{min-height:62px;padding-inline:14px}
   .msgr .ms-lhead h1{font-size:20px}
   .msgr .ms-list{padding-inline:8px}
@@ -2201,12 +2201,78 @@ html.mu .ms-home,html.mu .ms-lhead [data-act="ms-exit"],html.mu header [data-act
 .msgr .ms-comp .ms-send,.msgr .ms-comp .ms-mic{box-shadow:0 5px 16px rgba(109,92,226,.24),inset 0 1px rgba(255,255,255,.22)}
 .msgr .ms-comp .ms-att,.msgr .ms-main .ib,.msgr .ms-side .ib{transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
 .msgr .ms-comp .ms-att:active,.msgr .ms-main .ib:active,.msgr .ms-side .ib:active{transform:scale(.94)}
-@media(max-width:760px){
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
   .msgr .mb{max-width:86%;padding:8px 11px 7px}
   .msgr .ms-main::after{opacity:.24}
   .msgr .ms-comp .ms-inp{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media(prefers-reduced-motion:reduce){.msgr .mb,.msgr .ms-comp .ms-att,.msgr .ms-main .ib,.msgr .ms-side .ib{transition:none!important}}
+/* Mobile messenger: keep blur on fixed surfaces, never on every chat row. */
+.msgr{--surface:rgba(26,24,46,.84);--hair:rgba(203,195,255,.13);--sky:radial-gradient(ellipse at 2% 0%,#302458,transparent 58%),linear-gradient(155deg,#151426,#0c0d19 78%)}
+.msgr .ms-side{background:var(--ms-sky,var(--sky))!important;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.msgr .ms-list{padding-bottom:calc(94px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(94px + env(safe-area-inset-bottom));scrollbar-width:none}
+.msgr .ms-list .ms-itx{padding:0;border:0}
+.msgr .ms-it+.ms-it .ms-itx{position:relative}
+.msgr .ms-it+.ms-it .ms-itx:before{content:'';position:absolute;inset:-14px 0 auto;height:1px;background:#ffffff0e}
+.msgr .ms-it .ms-r2{margin-top:4px}
+.msgr .ms-it .ms-r2 span,.msgr .ms-tm{color:#b4b2c9}
+.msgr .ms-it .ms-ava{box-shadow:inset 0 0 0 1px #ffffff16}
+.msgr .ms-it:active{background:#ffffff0e;transform:scale(.986)}
+.msgr.ms-compact .ms-side .ms-it{padding-block:4px;margin:0}
+.msgr.ms-compact .ms-side .ms-ava{width:42px;height:42px}
+.msgr.ms-compact .ms-side .ms-itx:before{top:-8px}
+.msgr .ms-lhead h1{font-size:25px;text-align:center;letter-spacing:-.03em}
+.msgr .ms-lhead .ib,.ms-set .st-back{width:44px;height:44px;border-radius:50%;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff16;color:#edeaff}
+.msgr .ms-lhead [data-act=ms-newchat]{background:linear-gradient(145deg,#a389ff,#7152e8);color:white}
+.msgr .ms-search,.ms-set .st-find{height:44px;flex:none;gap:10px;color:#beb9d2;background:#ffffff0d;border:1px solid var(--hair);border-radius:16px}
+.msgr .ms-search input,.ms-set .st-find input{font-size:16px}
+.msgr .ms-search input::placeholder,.ms-set .st-find input::placeholder{color:#aaa7c0}
+.msgr .ms-ftabs{padding:0 4px 8px}
+.msgr .ms-ftab{min-height:38px}
+.msgr .ms-tabs,.msgr .ms-set .st-nav,.msgr .ms-comp .ms-inp.lq{background:linear-gradient(160deg,#ffffff0b,transparent 65%),var(--surface)!important;border-color:var(--hair)!important;-webkit-backdrop-filter:blur(19px) saturate(145%)!important;backdrop-filter:blur(19px) saturate(145%)!important}
+.msgr .ms-tabs{box-shadow:0 9px 26px #05061955,inset 0 1px #ffffff17}
+.msgr .ms-tabs button{min-width:0;color:#c7c2d7;font-size:clamp(10px,2.95vw,12px);padding:0}
+.msgr .ms-tabs button.on{color:#d5c6ff!important}
+.msgr .ms-tabs .ms-drop{background:linear-gradient(140deg,#a181ff56,#7e6aff2b);transition:transform .28s cubic-bezier(.22,.82,.22,1),width .24s}
+.msgr .ms-tabs .ms-drop.jelly{animation:none}
+.msgr .ms-tabs button:active{transform:scale(.94)}
+.msgr .ms-main::before{opacity:.075;background-size:216px 216px}
+.msgr[data-pane=chat] .ms-main{background:var(--ms-sky,var(--sky))!important}
+.msgr[data-pane=chat] .ms-main::after{display:none}
+.msgr .ms-main .mb.me{background:var(--ms-bubble,linear-gradient(135deg,#815ce2,#5b4bc3))}
+.msgr .ms-main .mb.new{animation:msRise .23s cubic-bezier(.2,.8,.25,1)}
+@keyframes msRise{from{transform:translateY(8px) scale(.98);opacity:.28}}
+.msgr .ms-main .ms-comp{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+.msgr .ms-main .ms-ch{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+.msgr .ms-main .ms-msgs{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+@media(max-width:760px),(max-width:960px) and (max-height:500px) and (pointer:coarse){.msgr .ms-tabs{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}}
+@media(max-height:500px){.msgr .ms-lhead{padding-block:4px;min-height:52px}.msgr .ms-tabs{height:54px}.msgr .ms-tabs button .i,.msgr .ms-tabs button img{width:21px;height:21px}}
+.msgr.ms-reduced *,.msgr.ms-reduced *::before,.msgr.ms-reduced *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.msgr.ms-no-chat-fx .mb.new,.msgr.ms-no-reaction-fx .ms-rx button.pop span{animation:none!important}
+@media(prefers-reduced-motion:reduce){.msgr,.msgr *,.msgr *::before,.msgr *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body.lowfx .msgr,.msgr.ms-reduced{--surface:#201d34}
+body.lowfx .msgr :is(.ms-tabs,.ms-set .st-nav,.ms-comp .ms-inp.lq),.msgr.ms-reduced :is(.ms-tabs,.ms-set .st-nav,.ms-comp .ms-inp.lq){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.ms-quiet-calls .cl *,body.ms-quiet-calls .cl,.msgr.ms-reduced{animation:none!important;transition:none!important}
+.msgr.ms-hide-reactions .ms-rx{display:none}
+@media(prefers-reduced-motion:reduce){.cl,.cl *{animation:none!important;transition:none!important}}
+.msgr .ms-main .ms-comp .ms-send{background:var(--ms-bubble)!important}
+.msgr .ms-main .ms-comp.has .ms-send{animation:msRise .18s ease-out;width:48px}
+.msgr .ms-main .mb.bare{background:transparent;box-shadow:none;padding:3px;border:none}
+.msgr .ms-main .ms-ch a.ms-cht.lq{display:flex!important;align-items:center;text-align:left;gap:10px;padding:6px 12px 6px 7px!important;border-radius:26px;background:var(--surface)!important}
+.msgr .ms-ch .ms-cht .ms-person{display:flex;flex-direction:column;min-width:0}
+.msgr .ms-ch .ms-cht .ms-person b,.msgr .ms-ch .ms-cht .ms-person small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgr .ms-ch .ms-cht .ms-person small{color:#c3bdd5}
+.msgr .ms-ch .ms-cht .ms-ava{width:36px;height:36px}
+.msgr .ms-side .ms-it .ms-r1 b{display:block;text-overflow:ellipsis;white-space:nowrap}
+.msgr .ms-side .ms-it .ms-r1 b .i{vertical-align:middle;margin-right:4px}
+.msgr .ms-side .ms-it .ms-r1 b .ms-gic{display:inline-flex}
+.msgr .ms-side .ms-it .ms-r1 b .ms-vf{margin-left:4px}
+.msgr.ms-private-list .ms-it .ms-r2>span{display:none}
+.msgr.ms-private-list .ms-it .ms-r2{justify-content:flex-end;margin:0}
+@media(max-width:360px){.msgr .ms-ch .ms-cht .ms-ava{width:31px;height:31px}.msgr .ms-main .ms-ch a.ms-cht.lq{gap:7px}.msgr .ms-ch .ms-cht .ms-person b{font-size:14px}}
+.msgr .ms-main .ms-msgs{padding-bottom:calc(90px + env(safe-area-inset-bottom));-webkit-mask-image:linear-gradient(transparent calc(36px + env(safe-area-inset-top)),#000 calc(72px + env(safe-area-inset-top)));mask-image:linear-gradient(transparent calc(36px + env(safe-area-inset-top)),#000 calc(72px + env(safe-area-inset-top)))}
+.msgr .ms-main .ms-cht .ms-person .ms-vf{vertical-align:middle}
+@media(max-height:500px) and (pointer:coarse){.msgr .ms-main .ms-ch .ms-back{display:grid}.msgr .ms-main .ms-msgs .mb{max-width:76%}}
 </style>
 </head>
 <body>
@@ -2265,6 +2331,11 @@ html.mu .ms-home,html.mu .ms-lhead [data-act="ms-exit"],html.mu header [data-act
 <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.5 11.5 12 20a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.85 1.85 0 0 1-2.6-2.6l8-8"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11q0 7 8.5 11 8.5-4 8.5-11V5.5zM8 11.5l3 3 5-5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M13 13a5.8 5.8 0 1 0-2-2L3 19v3h4v-3h3v-3z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5 12q7-6.5 14 0M8.5 15.5q3.5-3 7 0M12 19h.1"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
@@ -3069,7 +3140,7 @@ function toast(msg,icon='check',img=''){
   const el=$('#toast');el.innerHTML=(img?`<img src="${img}" alt="">`:`<span class="ti">${ico(icon,'s')}</span>`)+`<span>${esc(msg)}</span>`;
   el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600);
 }
-function openSheet(html){$('#sheetIn').innerHTML=html;$('#sheet').classList.add('open');const f=$('#sheetIn input,#sheetIn textarea');if(f&&matchMedia('(min-width:761px)').matches)setTimeout(()=>f.focus(),50)}
+function openSheet(html){$('#sheetIn').innerHTML=html;$('#sheet').classList.add('open');const f=$('#sheetIn input,#sheetIn textarea');if(f&&matchMedia('(min-width:761px) and (pointer:fine)').matches)setTimeout(()=>f.focus(),50)}
   function closeSheet(){$('#sheet').classList.remove('open','ms-preferences')}
 
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
@@ -3299,9 +3370,11 @@ async function msPeers(extra=[],force){const ids=[...new Set([...MS.chats.flatMa
   try{const j=await msApi('peers',null,'&ids='+ids.join(','));j.peers.forEach(p=>MS.peers[p.id]=p)}catch(e){}}
 const msUnread=()=>MS.chats.reduce((n,c)=>n+(LS.get('msMute_'+c.c,false)?0:(c.u||0)),0);
 function msBadge(){const n=msUnread();$$('.ms-badge').forEach(b=>{b.textContent=n>99?'99+':n;b.hidden=!n});const t=$('#tabAll');if(t)t.classList.toggle('dot',n>0)}
-const msTime=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-function msWhen(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return msTime(t);if(d.toDateString()===new Date(n-864e5).toDateString())return 'вчера';return d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','')}
-function msDay(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return 'Сегодня';if(d.toDateString()===new Date(n-864e5).toDateString())return 'Вчера';return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',...(d.getFullYear()!==n.getFullYear()?{year:'numeric'}:{})})}
+const msLocales={'Русский':'ru-RU','English':'en-US','Українська':'uk-UA','Қазақ тілі':'kk-KZ','Deutsch':'de-DE','Español':'es-ES','Беларуская':'be-BY'};
+const msLocale=()=>{const l=LS.get('msPref_lang','Русский');return Object.hasOwn(msLocales,l)?msLocales[l]:'ru-RU'};
+const msTime=t=>new Date(t).toLocaleTimeString(msLocale(),{hour:'2-digit',minute:'2-digit'});
+function msWhen(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return msTime(t);if(d.toDateString()===new Date(n-864e5).toDateString())return 'вчера';return d.toLocaleDateString(msLocale(),{day:'numeric',month:'short'}).replace('.','')}
+function msDay(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return 'Сегодня';if(d.toDateString()===new Date(n-864e5).toDateString())return 'Вчера';return d.toLocaleDateString(msLocale(),{day:'numeric',month:'long',...(d.getFullYear()!==n.getFullYear()?{year:'numeric'}:{})})}
 // «в сети» — пока у человека открыт сайт (метка обновляется каждые 15 с, после закрытия гаснет через ~30 с)
 function msStatus(p){if(msIsG(MS.c))return msGStat();if(!p)return '';if(MS.typing)return '<span class="ms-typ">печатает<i></i><i></i><i></i></span>';if(String(p.id)===String(MS.me))return 'заметки для себя';if(p.bot)return 'бот';const on=MS.on2[p.id];if(on&&on.on)return '<span class="ms-on">в сети</span>';const ls=(on&&on.t)||p.seen;return ls?'был(а) '+msWhen(ls):'был(а) недавно'}
 const msName=p=>p?esc(p.name)+(p.verified?`<span class="ms-vf">${ico('check','s')}</span>`:''):'…';
@@ -3325,10 +3398,36 @@ const linkify=s=>s.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank"
 /* ---------- каркас + клавиатура iPhone: подгоняем высоту под видимую часть экрана ---------- */
 function msVV(){const m=$('#msgr');if(!m||!MS.on)return;const vv=window.visualViewport;if(!vv)return;m.style.height=vv.height+'px';m.style.transform=`translateY(${vv.offsetTop}px)`;const ml=$('#msMsgs');if(ml&&ml.dataset.stick!=='0')ml.scrollTop=ml.scrollHeight}
 if(window.visualViewport){visualViewport.addEventListener('resize',msVV);visualViewport.addEventListener('scroll',msVV)}
-function msShell(){let m=$('#msgr');if(m)return m;m=document.createElement('div');m.id='msgr';m.className='msgr';
+const msThemes=[
+  ['#0b1015','Сумерки','#483975','#6951ce'],
+  ['#1a1030','Сирень','#703bad','#9142c6'],
+  ['#101a2e','Океан','#175b90','#176cc1'],
+  ['#1f1424','Закат','#953f66','#bd3966'],
+  ['#12211d','Хвоя','#176458','#13806b'],
+  ['#161617','Графит','#484751','#525363']
+];
+const msTheme=()=>msThemes.find(t=>t[0]===LS.get('msPref_wall',''))||msThemes[0];
+const msSky=([base,,glow])=>`radial-gradient(ellipse at 5% 0%,${glow},transparent 70%),radial-gradient(ellipse at 100% 100%,${glow}77,transparent 58%),${base}`;
+function msLook(app){
+  const theme=msTheme(),pref=(k,d)=>LS.get('msPref_'+k,d);
+  app.style.setProperty('--ms-sky',msSky(theme));
+  app.style.setProperty('--ms-bubble',`linear-gradient(140deg,${theme[3]},${theme[3]}dc)`);
+  app.classList.toggle('ms-private-list',!pref('preview',true));
+  app.classList.toggle('ms-compact',!!pref('compact',false));
+  document.body.classList.toggle('ms-quiet-calls',!!pref('power',0)||!pref('p_call',true));
+  app.classList.toggle('ms-hide-reactions',!pref('c_re',true));
+  app.classList.toggle('ms-reduced',!!pref('motion',false)||!!pref('power',0)||!pref('p_anim',true));
+  app.classList.toggle('ms-no-chat-fx',!pref('p_chat',true));
+  app.classList.toggle('ms-no-reaction-fx',!pref('p_react',true));
+}
+function msShell(){let m=$('#msgr');if(m)return m;m=document.createElement('div');m.id='msgr';m.className='msgr';msLook(m);
   m.innerHTML=`<div class="ms-panes"><section class="ms-side" id="msSide"></section><section class="ms-main" id="msMain"></section></div>
   <nav class="ms-tabs" id="msTabs"></nav><input type="file" id="msFileIn" multiple hidden>`;
   document.body.appendChild(m);
+  if(window.ResizeObserver)new ResizeObserver(()=>{
+    const on=m.querySelector('.ms-tabs button.on'),drop=m.querySelector('.ms-drop');
+    if(on&&drop){MS.drop=[on.offsetLeft,on.offsetWidth];drop.style.transform='translateX('+on.offsetLeft+'px)';drop.style.width=on.offsetWidth+'px'}
+  }).observe($('#msTabs'));
   $('#msFileIn').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';const raw=MS.rawPick&&Date.now()-MS.rawPick<600000;MS.rawPick=0;if(!fs.length)return;
     if(!raw&&MS.toSheet&&Date.now()-MS.toSheet<600000&&$('#msAtt')){MS.toSheet=0;const big=fs.filter(f=>f.size>12*1024*1024);if(big.length)toast(`Больше 12 МБ: ${big.length}`,'x');const add=locAdd(fs.filter(f=>/^(image|video)\//.test(f.type)&&f.size<=12*1024*1024));msAttTab('gal');AT.sel=add.map(it=>it.k+':'+it.id);apvSync();setTimeout(apvSync,150);return}MS.toSheet=0;if(raw)return msAttach(fs.map(f=>({f,raw:true,asFile:true})));if(fs.length===1&&/^image\//.test(fs[0].type))msCompose(fs[0]);else msPreview(fs)});
   return m}
@@ -3363,19 +3462,22 @@ function msDrawSide(){const s=$('#msSide');if(!s)return;const ct=MS.tab==='conta
     <div class="ms-list" id="msList">${ct?msContactsHTML():msListHTML()}</div>`;
   const q=$('#msQ');let t;q.addEventListener('input',()=>{MS.q=q.value;clearTimeout(t);t=setTimeout(msSearch,250)});if(MS.q)msSearch()}
 const msPvNice=pv=>{pv=String(pv||'');if(/^📍 /.test(pv))return '📍 Геопозиция';const r=/^👤 ([^\n]+)/.exec(pv);if(r)return '👤 Контакт: '+r[1].replace(/<[^>]*>/g,'').replace(/\s+https?:.*$/,'');return pv};
-function msListHTML(){const F=LS.get('msFolders',[]),sel=LS.get('msFolderSel','');const tabs=(F.length&&MS.tab==='chats'&&!MS.q)?`<div class="ms-ftabs">${F.map((f,i)=>{const n=f.n||f;return `<button class="ms-ftab${String(sel)===String(i)?' on':''}" data-act="ms-folder" data-i="${i}">${esc(n)}</button>`}).join('')}</div>`:'';
+function msListHTML(){const F=LS.get('msFolders',[]),sel=LS.get('msFolderSel','');const tabs=(F.length&&MS.tab==='chats'&&!MS.arch&&!MS.q)?`<div class="ms-ftabs"><button class="ms-ftab${sel===''?' on':''}" data-act="ms-folder" data-i="">Все</button>${F.map((f,i)=>{const n=f.n||f;return `<button class="ms-ftab${String(sel)===String(i)?' on':''}" data-act="ms-folder" data-i="${i}">${esc(n)}</button>`}).join('')}</div>`:'';
   return (MS.q?'':pushCard())+tabs+msListHTML0()}
-function msListFiltered(L){const F=LS.get('msFolders',[]),sel=LS.get('msFolderSel','');let R=L;if(sel!==''&&F.length){const f=F[+sel],n=(f&&f.n)||f;const map={'Новые':c=>!msHid()[c.c],'Личные':c=>!c.g,'Группы':c=>c.g&&c.g.type!=='channel','Каналы':c=>c.g&&c.g.type==='channel'};R=R.filter(map[n]||(()=>true))}
+function msListFiltered(L){const F=LS.get('msFolders',[]),sel=LS.get('msFolderSel','');let R=L;if(sel!==''&&F.length){const f=F[+sel],n=(f&&f.n)||f;const map={'Новые':c=>c.u>0,'Личные':c=>!c.g,'Группы':c=>c.g&&c.g.type!=='channel','Каналы':c=>c.g&&c.g.type==='channel'};R=R.filter(Object.hasOwn(map,n)?map[n]:c=>!f?.ids||f.ids.includes(c.c))}
   if(!LS.get('msPref_c_dm',true))R=R.filter(c=>c.g);
-  if(!LS.get('msPref_c_grp',true))R=R.filter(c=>!c.g||(c.g.type!=='group'&&c.g.type!==''));
+  if(!LS.get('msPref_c_grp',true))R=R.filter(c=>!c.g||c.g.type==='channel');
   if(!LS.get('msPref_c_ch',true))R=R.filter(c=>!c.g||c.g.type!=='channel');
   return R}
-function msListHTML0(){const q=MS.q.trim().toLowerCase();const filter=msListFiltered;
-  const L0=MS.chats.filter(c=>!q||(c.g&&c.g.title.toLowerCase().includes(q))||(MS.peers[c.p]&&MS.peers[c.p].name.toLowerCase().includes(q))||(c.pv||'').toLowerCase().includes(q));
-  const L=MS.q?q:L0;
-  if(!L.length&&!q)return `<div class="ms-empty"><img src="/img/chat.webp" alt=""><b>Пока нет переписок</b><span>Найди человека по нику или ID в поиске сверху — и напиши первым.</span></div>`;
+function msListHTML0(){const q=MS.q.trim().toLowerCase();
+  const L=MS.chats.filter(c=>!q||(c.g&&c.g.title.toLowerCase().includes(q))||(MS.peers[c.p]&&MS.peers[c.p].name.toLowerCase().includes(q))||(c.pv||'').toLowerCase().includes(q));
+  if(!L.length&&!q&&!MS.arch)return `<div class="ms-empty"><img src="/img/chat.webp" alt=""><b>Пока нет переписок</b><span>Найди человека по нику или ID в поиске сверху — и напиши первым.</span></div>`;
   const H=msHid(),A=msArchL();for(let i=L.length-1;i>=0;i--){const c=L[i];if(H[c.c]&&H[c.c]>=(c.t||0))L.splice(i,1)}
-  const AL=L.filter(c=>A.includes(c.c));if(MS.arch){L.splice(0,L.length,...AL);if(!AL.length)return `<div class="ms-empty"><b>Архив пуст</b><span>Зажми чат и выбери «В архив»</span></div>`}else if(!q)L.splice(0,L.length,...msListFiltered(L));for(let i=L.length-1;i>=0;i--)if(A.includes(L[i].c))L.splice(i,1);
+  const AL=L.filter(c=>A.includes(c.c));if(MS.arch){L.splice(0,L.length,...AL);if(!AL.length)return `<div class="ms-empty"><img src="/img/box_open.webp" alt=""><b>Архив пуст</b><span>Зажми чат и выбери «В архив»</span></div>`}else if(!q){
+    const visible=msListFiltered(L).filter(c=>!A.includes(c.c));
+    L.splice(0,L.length,...visible);
+    if(!L.length&&!AL.length)return '<div class="ms-empty"><img src="/img/folder.webp" alt=""><b>Здесь пока пусто</b><span>Проверь папку и фильтры в настройках чатов.</span></div>';
+  }
   const archRow=!MS.arch&&!q&&AL.length?`<a class="ms-it ms-archr" data-act="ms-arch-open" href="#msg"><span class="ms-avw"><span class="ms-ava ms-archi">${ico('archive')}</span></span><div class="ms-itx"><div class="ms-r1"><b>Архив чатов</b></div><div class="ms-r2"><span>${esc(AL.map(c=>c.g?c.g.title:String(c.p)===String(MS.me)?'Избранное':(MS.peers[c.p]||{}).name||'').filter(Boolean).join(', '))}</span>${AL.reduce((n,c)=>n+(c.u||0),0)?`<b class="ms-ub mut">${AL.reduce((n,c)=>n+(c.u||0),0)}</b>`:''}</div></div></a>`:'';
   const P=msPins();if(P.length)L.sort((a,b)=>{const x=P.indexOf(a.c),y=P.indexOf(b.c);return (x<0?1e9:x)-(y<0?1e9:y)});
   return archRow+L.map(c=>{if(c.g){const g=c.g;MS.G[c.c]=g;const mine=String(c.f)===String(MS.me),rd=mine&&c.n&&Math.max(MS.read[c.c]??-1,c.r??-1)>=c.n-1,who=mine?'Вы':(MS.peers[c.f]||{}).name;
@@ -3387,12 +3489,15 @@ function msListHTML0(){const q=MS.q.trim().toLowerCase();const filter=msListFilt
     const p=MS.peers[c.p],mine=String(c.f)===String(MS.me),rd=mine&&c.n&&String(c.p)!==String(MS.me)&&Math.max(MS.read[c.c]??-1,c.r??-1)>=c.n-1,on=MS.on2[c.p]&&MS.on2[c.p].on;
     return `<a class="ms-it${c.c===MS.c?' on':''}${msSelOn(c.c)}" href="#msg-${c.p}" data-c="${c.c}"><span class="ms-avw">${msAva(p)}${on?'<i class="ms-dot"></i>':''}${MSCHK}</span><div class="ms-itx"><div class="ms-r1"><b>${msName(p)}${msMutI(c.c)}</b><span class="ms-tm">${mine?`<i class="ms-tk${rd?' rd':''}">${rd?TK2:TK1}</i>`:''}${msWhen(c.t)}</span></div>
       <div class="ms-r2"><span>${mine?'<em>Вы: </em>':''}${esc(msPvNice(c.pv))}</span>${c.u?`<b class="ms-ub${LS.get('msMute_'+c.c,false)?' mut':''}">${c.u}</b>`:pin}</div></div></a>`}).join('')}
-function msContactsHTML(){const ids=[...new Set(MS.chats.filter(c=>c.p!=null).map(c=>String(c.p)))].filter(id=>id!==String(MS.me));const L=ids.map(id=>MS.peers[id]).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+function msContactsHTML(){const ids=[...new Set(MS.chats.filter(c=>c.p!=null).map(c=>String(c.p)))].filter(id=>id!==String(MS.me));const L=ids.map(id=>MS.peers[id]).filter(p=>p&&(!MS.q||[p.name,p.id,p.un].join(' ').toLowerCase().includes(MS.q.trim().toLowerCase()))).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
   return `<a class="ms-it" href="#msg-${MS.me}"><span class="ms-avw"><span class="ms-ava ms-fav">${ico('notes')}</span></span><div class="ms-itx"><div class="ms-r1"><b>Избранное</b></div><div class="ms-r2"><span>заметки и файлы для себя</span></div></div></a>`
     +(L.length?`<div class="ms-sec">Мои контакты</div>`+L.map(p=>{const on=MS.on2[p.id]&&MS.on2[p.id].on;return `<a class="ms-it" href="#msgp-${p.id}"><span class="ms-avw">${msAva(p)}${on?'<i class="ms-dot"></i>':''}</span><div class="ms-itx"><div class="ms-r1"><b>${msName(p)}</b></div><div class="ms-r2"><span>${on?'<span class="ms-on">в сети</span>':p.seen?'был(а) '+msWhen(p.seen):'ID '+p.id}</span></div></div></a>`}).join(''):`<div class="ms-empty"><b>Контактов пока нет</b><span>Найди человека по нику или ID сверху</span></div>`)}
 async function msSearch(){const q=MS.q.trim(),box=$('#msList');if(!box)return;box.innerHTML=MS.tab==='contacts'?msContactsHTML():msListHTML();if(q.length<1)return;
   try{const j=await peopleApi('q='+encodeURIComponent(q));if(MS.q.trim()!==q)return;const known=new Set(MS.chats.map(c=>String(c.p)));
-    const ppl=j.people.filter(p=>!known.has(String(p.id)));if(!ppl.length)return;MS.found=ppl.map(p=>String(p.id));ppl.forEach(p=>{if(p.online!=null)MS.on2[p.id]={on:!!p.online,t:p.seen||0}});setTimeout(()=>msPresenceList(true),50);
+    const ppl=j.people.filter(p=>!known.has(String(p.id)));if(!ppl.length){
+      if(MS.tab==='chats'&&!box.querySelector('.ms-it,.ms-empty'))box.innerHTML='<div class="ms-empty"><img src="/img/orbit.webp" alt=""><b>Ничего не найдено</b><span>Проверь имя или попробуй другой запрос.</span></div>';
+      return;
+    }MS.found=ppl.map(p=>String(p.id));ppl.forEach(p=>{if(p.online!=null)MS.on2[p.id]={on:!!p.online,t:p.seen||0}});setTimeout(()=>msPresenceList(true),50);
     box.insertAdjacentHTML('beforeend',`<div class="ms-sec">Люди в Mundora</div>`+ppl.map(p=>{if(String(p.id)===String(MS.me))return `<a class="ms-it" href="#msg-${MS.me}"><span class="ms-avw"><span class="ms-ava ms-fav">${ico('notes')}</span></span><div class="ms-itx"><div class="ms-r1"><b>Избранное</b></div><div class="ms-r2"><span>заметки и файлы для себя</span></div></div></a>`;MS.peers[p.id]=MS.peers[p.id]||{id:p.id,name:p.name,avatar:p.avatar,verified:p.verified,seen:p.seen,_part:1,...(p.bot?{bot:p.bot.uname,about:p.bot.about||'',cmds:p.bot.cmds||[]}:{})};
       return `<a class="ms-it" href="#msgp-${p.id}"><span class="ms-avw ms-ondot${MS.on2[p.id]&&MS.on2[p.id].on?' on':''}" data-onu="${p.id}">${msAva(p)}<i class="ms-dot"></i></span><div class="ms-itx"><div class="ms-r1"><b>${msName(p)}</b></div><div class="ms-r2"><span>ID ${p.id}${p.bio?' · '+esc(p.bio):''}</span></div></div></a>`}).join(''))}catch(e){}}
 
@@ -3419,8 +3524,8 @@ function msDrawMain(){const box=$('#msMain');if(!box)return;
   if(!MS.c){box.innerHTML=`<div class="ms-blank"><div class="ce-orb"><img src="/img/logo-mark.webp" alt=""></div><b>Выбери чат</b><span>или найди человека в поиске слева</span></div>`;return}
   const p=MS.peers[MS.peer],G=msIsG(MS.c)?msGr(MS.c):null,hl=G?'#msgi-'+MS.c:'#msgp-'+MS.peer;
   box.innerHTML=`<header class="ms-ch"><button class="ib ms-back lq" data-act="ms-back">${ico('left')}<b class="ms-badge" hidden></b></button>
-      <a class="ms-cht lq" href="${hl}"><b>${G?esc(G.title)+msGVf(G):String(MS.peer)===String(MS.me)?'Избранное':msName(p)}</b><small id="msStat">${msStatus(p)}</small></a>
-      ${!G&&String(MS.peer)!==String(MS.me)&&!(MS.peers[MS.peer]||{}).bot?`<button class="ib lq ms-callb" data-act="ms-callmenu" title="Позвонить">${ico('phone')}</button>`:''}<a class="ms-chava" href="${hl}">${G?msGAva(G,'sm'):msAva(p,'sm')}</a></header>
+      <a class="ms-cht lq" href="${hl}">${G?msGAva(G,'sm'):msAva(p,'sm')}<span class="ms-person"><b>${G?esc(G.title)+msGVf(G):String(MS.peer)===String(MS.me)?'Избранное':msName(p)}</b><small id="msStat">${msStatus(p)}</small></span></a>
+      ${!G&&String(MS.peer)!==String(MS.me)&&!(MS.peers[MS.peer]||{}).bot?`<button class="ib lq ms-callb" data-act="ms-callmenu" title="Позвонить">${ico('phone')}</button>`:''}</header>
     <div class="ms-msgs" id="msMsgs"><div class="ms-load">${ico('loader','s ldg')}</div></div>
     <div class="ms-emo" id="msEmo" hidden></div>
     ${msCanW()?'':`<div class="ms-chbar"><button class="lq" data-act="ms-gmute">${ico(LS.get('msMute_'+MS.c,false)?'vol':'bell')}<span>${LS.get('msMute_'+MS.c,false)?'Включить звук':'Выключить звук'}</span></button></div>`}
@@ -3456,9 +3561,9 @@ function msMsgHTML(m,next,prev){const mine=String(m.f)===String(MS.me),c=MS.c,rd
     if(F){const src=F.local||(F.id?msFile(F.id):''),ar=F.w&&F.h?`aspect-ratio:${F.w}/${F.h};`:'',key=m.i??m.tmp;
       if(F.doc){}else if(F.vo){kind='voice';const VR=msVoiceRange(m),vd=VR.b?VR.b-VR.a:F.d,unh=!mine&&m.i!=null&&!msHeard().has(c+':'+m.i);const bars=msWave(F.wf).map(v=>`<i style="height:${Math.max(3,v*2.4)}px"></i>`).join('');
         media=`<div class="ms-voice" data-src="${esc(src)}" data-k="${key}"><button type="button" class="ms-vplay" data-act="ms-vplay" data-k="${key}" data-src="${esc(src)}">${m.pend?`<span class="ms-prog sm"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:PLAYI}</button><div class="ms-vw"><div class="ms-bars">${bars}</div><small>${fdur(vd)}${unh?'<i class="ms-unh"></i>':''}</small>${F.once?`<span class="ms-1">${ONEI}</span>`:''}<button type="button" class="ms-vrate" data-act="ms-vrate">${MS.rate}x</button></div></div>`}
-      else if(F.ty.startsWith('image/')){kind='img';media=`<button type="button" class="ms-img" data-act="ms-view" data-k="${key}" style="${ar}${F.th?`background-image:url('${F.th}')`:''}"><img src="${esc(src)}" alt="" decoding="async" onload="this.parentNode.classList.add('ld')">${m.pend?`<span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:''}</button>`}
+      else if(F.ty.startsWith('image/')){kind='img';media=`<button type="button" class="ms-img" data-act="ms-view" data-k="${key}" style="${ar}${F.th?`background-image:url('${F.th}')`:''}"><img src="${esc(src)}" loading="${LS.get('msPref_saveData',false)?'lazy':'eager'}" alt="" decoding="async" onload="this.parentNode.classList.add('ld')">${m.pend?`<span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:''}</button>`}
       else if(F.rd){kind='rnd';media=`<div class="ms-rnd" data-k="${key}">${m.pend?`<img src="${F.th||''}" alt=""><span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:`<video src="${esc(src)}" ${F.th?`poster="${F.th}"`:''} playsinline preload="metadata" data-act="ms-rplay" data-k="${key}" data-d="${F.d||0}"></video><svg class="ms-rnd-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg><small>${fdur(F.d)}</small>${F.once?`<span class="ms-1 rn">${ONEI}</span>`:''}`}</div>`}
-      else if(F.ty.startsWith('video/')){kind='img';media=`<div class="ms-vid" style="${ar}" ${m.pend?'':`data-act="ms-vopen" data-k="${key}"`}>${m.pend?`<img src="${F.th||''}" alt=""><span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:`<video src="${esc(src)}" ${F.th?`poster="${F.th}"`:''} muted loop playsinline preload="metadata"></video><span class="ms-vdur">${F.d?fdur(F.d):'0:00'}</span><span class="ms-vmute">${ico('vol','s')}</span>`}</div>`}
+      else if(F.ty.startsWith('video/')){kind='img';media=`<div class="ms-vid" style="${ar}" ${m.pend?'':`data-act="ms-vopen" data-k="${key}"`}>${m.pend?`<img src="${F.th||''}" alt=""><span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:`<video src="${esc(src)}" ${F.th?`poster="${F.th}"`:''} muted loop playsinline preload="${LS.get('msPref_saveData',false)?'none':'metadata'}" ></video><span class="ms-vdur">${F.d?fdur(F.d):'0:00'}</span><span class="ms-vmute">${ico('vol','s')}</span>`}</div>`}
       else if(F.ty.startsWith('audio/')){kind='aud';media=`<div class="ms-voice ms-aud" data-k="${key}"><button type="button" class="ms-vplay" data-act="ms-vplay" data-k="${key}" data-src="${esc(src)}">${m.pend?`<span class="ms-prog sm"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:PLAYI}</button><div class="ms-vw"><b>${esc(F.n.replace(/\.[a-z0-9]+$/i,''))}</b><div class="ms-abar"><i></i></div><small>${fsz(F.sz)}</small></div></div>`}
       else{const fi=msFileIcon(m,String(key));media=`<button type="button" class="ms-fl" ${m.pend?'':`data-act="ms-ftap" data-k="${key}"`}>${fi?fi:`<span class="ms-fli">${m.pend?`<span class="ms-prog sm"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:ico('down')}</span>`}<span><b>${esc(F.n)}</b><small>${MS.dl[String(key)]&&MS.dl[String(key)].tot?fsz(MS.dl[String(key)].got)+' / '+fsz(MS.dl[String(key)].tot):fsz(F.sz)}</small></span></button>`}}
     if(F&&MS.dl[String(m.i??m.tmp)]&&!(!F.vo&&!F.rd&&!/^(image|video)\//.test(F.ty)))media=media.replace(/<\/(button|div)>$/,msRing(MS.dl[String(m.i??m.tmp)].p,String(m.i??m.tmp),'ov')+'</$1>');
@@ -3838,7 +3943,7 @@ const DOTS='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill
 const FWD='<svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M13 5l8 7-8 7v-4.2c-5.6 0-8.6 1.9-10 5.2.6-5.6 3.6-10 10-10.8z"/></svg>';
 const LOOPI='<svg class="i" viewBox="0 0 24 24"><path d="M4 12a6 6 0 0 1 6-6h8m-3-3 3 3-3 3M20 12a6 6 0 0 1-6 6H6m3 3-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let MSVO=null;
-function msVidObserve(){const ml=$('#msMsgs');if(!ml)return;MSVO=MSVO||new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{root:null,threshold:.35});
+function msVidObserve(){const ml=$('#msMsgs');if(!ml)return;MSVO=MSVO||new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!LS.get('msPref_saveData',false)&&LS.get('msPref_p_vid',false)&&!LS.get('msPref_power',0)){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{root:null,threshold:.35});
   ml.querySelectorAll('.ms-vid video').forEach(v=>{if(v._o)return;v._o=1;MSVO.observe(v);const b=v.parentNode.querySelector('.ms-vdur');const upd=()=>{if(b&&v.duration)b.textContent=fdur(v.duration-v.currentTime)};v.addEventListener('loadedmetadata',upd);v.addEventListener('timeupdate',upd)})}
 function msVideo(m){const F=m.fl;if(!F)return;const src=F.local||msFile(F.id);const p=MS.peers[m.f]||{};const who=String(m.f)===String(MS.me)?(USR.name||'Вы'):p.name||'';
   const ov=document.createElement('div');ov.className='ms-vv';
@@ -3908,18 +4013,24 @@ async function msPoll(){if(MS.busy)return msLoop();MS.busy=true;
     const hb=!document.hidden&&(MS.n%15===1||!MS.on); // «я в сети» — раз в 15 с, пока сайт открыт
     const j=await msApi('poll',null,`&v=${MS.v}${hb?'&hb=1':''}${c&&L?`&c=${c}&s=${last?last.i:(MS.from[c]||0)-1}`:''}`);
     if(j.call)callIncoming(j.call);
-    if(!j.same){const before=msUnread();MS.v=j.v;MS.chats=j.chats;await msPeers();
+    if(!j.same){const previous=new Map(MS.chats.map(ch=>[ch.c,ch.u||0]));MS.v=j.v;MS.chats=j.chats;await msPeers();
       if(c&&j.msgs&&MS.c===c){const have=new Set((MS.msgs[c]||[]).map(m=>m.i));const add=j.msgs.filter(m=>!have.has(m.i));MS.read[c]=j.read;msDelFx(c,[...(j.del||[]),...(j.hid||[])]);msDel(c,j.del);msExtras(c,j);if(j.g){MS.G[c]=j.g;const cw=!!$('#msComp')&&!$('#msComp').hidden;if(cw!==msCanW())msDrawMain(),msPaintMsgs(true)}const tw=MS.typing;MS.typing=j.typing;
         clearTimeout(MS.tyT);if(MS.typing)MS.tyT=setTimeout(()=>{MS.typing=false;const st=$('#msStat');if(st)st.innerHTML=msStatus(MS.peers[MS.peer])},5500);
         if(add.length){const ml0=$('#msMsgs');if(ml0&&ml0.scrollHeight-ml0.scrollTop-ml0.clientHeight>300)MS.newBelow=(MS.newBelow||0)+add.filter(m=>String(m.f)!==String(MS.me)).length;const fresh=msSwapPend(c,add);if(fresh.length)msAppend(fresh);else msPaintMsgs();if(add.some(m=>m.fw!=null)||msIsG(c))msFwPeers(c);if(add.some(m=>String(m.f)!==String(MS.me))){msMarkRead();if(MS.on2[MS.peer])MS.on2[MS.peer].on=true}}
         else{const ml=$('#msMsgs');const y=ml?ml.scrollTop:0;msPaintMsgs();if(ml)ml.scrollTop=y}
         msPinBar();const st=$('#msStat');if(st)st.innerHTML=msStatus(MS.peers[MS.peer])}
-      if(msUnread()>before&&!(MS.on&&c&&!document.hidden))msBeep();
+      if(MS.chats.some(ch=>ch.u>(previous.get(ch.c)||0)&&(ch.c!==c||document.hidden)&&
+        !LS.get('msMute_'+ch.c,false)&&LS.get('msPref_'+(!ch.g?'n_dm':ch.g.type==='channel'?'n_ch':'n_grp'),true)))msBeep();
       if(MS.on)msListPaint();else msBadge()}
     if(MS.on&&c)msPresence();if(MS.on&&!c)msPresenceList()}
   catch(e){if(/войти/.test(e.message))MS.ok=false}
   finally{MS.busy=false;msLoop()}}
-let msBeepAC=null;function msBeep(){try{msBeepAC=msBeepAC||new AudioContext();const o=msBeepAC.createOscillator(),g=msBeepAC.createGain();o.type='sine';o.frequency.setValueAtTime(880,msBeepAC.currentTime);o.frequency.exponentialRampToValueAtTime(1320,msBeepAC.currentTime+.08);g.gain.setValueAtTime(.0001,msBeepAC.currentTime);g.gain.exponentialRampToValueAtTime(.12,msBeepAC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,msBeepAC.currentTime+.25);o.connect(g).connect(msBeepAC.destination);o.start();o.stop(msBeepAC.currentTime+.26)}catch(e){}}
+let msBeepAC=null;function msBeep(){
+  const sound=LS.get('msPref_c_snd_msg','По умолчанию'),vib=LS.get('msPref_c_vib_msg','По умолчанию');
+  if(vib!=='Без вибрации')navigator.vibrate?.(vib==='Сильная'?[100,60,100]:30);
+  if(sound==='Без звука')return;
+  const [start,end]=sound==='Волна'?[525,990]:sound==='Импульс'?[1050,440]:[880,1320];
+  try{msBeepAC=msBeepAC||new AudioContext();const o=msBeepAC.createOscillator(),g=msBeepAC.createGain();o.type='sine';o.frequency.setValueAtTime(start,msBeepAC.currentTime);o.frequency.exponentialRampToValueAtTime(end,msBeepAC.currentTime+.08);g.gain.setValueAtTime(.0001,msBeepAC.currentTime);g.gain.exponentialRampToValueAtTime(.12,msBeepAC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,msBeepAC.currentTime+.25);o.connect(g).connect(msBeepAC.destination);o.start();o.stop(msBeepAC.currentTime+.26)}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){MS.n=0;msLoop();if(MS.on)msMarkRead()}});
 addEventListener('pagehide',()=>{try{if(MS.tk)navigator.sendBeacon('/api/msg?a=off&tk='+encodeURIComponent(MS.tk))}catch(e){}});
   document.addEventListener('change',async e=>{const gv=e.target.dataset&&e.target.dataset.msGvf;if(gv){const on=e.target.checked;try{const j=await msApi('gverify',{c:gv,on:on?1:0});MS.G[gv]=j.g;MS.v='';toast(on?'Галочка выдана':'Галочка снята','check');msGInfo(gv)}catch(x){toast(x.message,'x');e.target.checked=!on}return}const o=e.target.dataset&&e.target.dataset.msOpt;if(o==='snd')LS.set('msSnd',e.target.checked);if(o==='enter')LS.set('msEnter',e.target.checked);const k=e.target.dataset&&e.target.dataset.msPref;if(k){msPrefStore(k,e.target.checked);if(k==='enter')LS.set('msEnter',e.target.checked);if(k==='snd')LS.set('msSnd',e.target.checked)}});
@@ -3997,7 +4108,7 @@ function msSnap(el){const r=el.getBoundingClientRect(),dpr=Math.min(2,devicePixe
   while((tn=tw.nextNode())){const s=tn.textContent;if(!s.trim())continue;const pe=tn.parentElement,cs=getComputedStyle(pe);if(cs.visibility==='hidden'||cs.display==='none')continue;g.fillStyle=cs.color;g.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.textBaseline='bottom';
     for(let i=0;i<s.length;){const cp=s.codePointAt(i),len=cp>0xffff?2:1,ch=s.slice(i,i+len);if(ch.trim()){rg.setStart(tn,i);rg.setEnd(tn,i+len);const b=rg.getBoundingClientRect();if(b.width)g.fillText(ch,b.left-r.left,b.bottom-r.top-b.height*.12)}i+=len}}
   return{cv,r,dpr}}
-function msDustFx(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches){if(el)el.style.visibility='hidden';return}let S;try{S=msSnap(el)}catch(e){el.style.visibility='hidden';return}
+function msDustFx(el){if(!el||$('#msgr')?.classList.contains('ms-reduced')||matchMedia('(prefers-reduced-motion: reduce)').matches){if(el)el.style.visibility='hidden';return}let S;try{S=msSnap(el)}catch(e){el.style.visibility='hidden';return}
   const {cv,r,dpr}=S;let D;try{D=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}catch(e){el.style.visibility='hidden';return}el.style.visibility='hidden';
   const area=r.width*r.height,st=Math.max(2,Math.round(Math.sqrt(area/2600)));const P=[];
   for(let y=0;y<r.height;y+=st)for(let x=0;x<r.width;x+=st){const k=(Math.floor(y*dpr)*cv.width+Math.floor(x*dpr))*4;if(D[k+3]<30)continue;
@@ -4077,7 +4188,7 @@ async function msGet(m){const k=msK(m),F=m.fl;if(!F)throw new Error('Нет фа
   st.pr=(async()=>{const r=await fetch(msFile(F.id),{signal:ctl.signal});if(!r.ok)throw new Error(r.status===409?'Файл ещё загружается':'Файл не загрузился');st.tot=+r.headers.get('content-length')||st.tot;
     const parts=[];if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);st.got+=value.length;st.p=st.tot?Math.min(1,st.got/st.tot):.5;msDlPaint(k)}}else parts.push(new Uint8Array(await r.arrayBuffer()));
     return new Blob(parts,{type:F.ty||r.headers.get('content-type')||'application/octet-stream'})})();
-  try{const b=await st.pr;MS.got[k]=b;delete MS.dl[k];msDlPaint(k,1);return b}catch(e){delete MS.dl[k];msDlPaint(k,1);if(e.name==='AbortError')throw new Error('Загрузка отменена');throw e}}
+  try{const b=await st.pr;MS.downloaded=(MS.downloaded||0)+b.size;MS.got[k]=b;delete MS.dl[k];msDlPaint(k,1);return b}catch(e){delete MS.dl[k];msDlPaint(k,1);if(e.name==='AbortError')throw new Error('Загрузка отменена');throw e}}
 // уведомление сверху, как «Сохранено в галерею» в Telegram
 function msNote(text,icon='check'){$$('.ms-note').forEach(n=>n.remove());const n=document.createElement('div');n.className='ms-note lq';n.innerHTML=`<span>${ico(icon)}</span><b>${esc(text)}</b>`;document.body.appendChild(n);requestAnimationFrame(()=>n.classList.add('on'));setTimeout(()=>{n.classList.remove('on');setTimeout(()=>n.remove(),300)},2400)}
 // на iPhone «Поделиться» можно открыть только сразу после нажатия: если файл готовился долго — просим нажать ещё раз
@@ -4417,7 +4528,12 @@ function callWaitIce(pc){return new Promise(res=>{if(pc.iceGatheringState==='com
 // звук: гудки при исходящем, мелодия при входящем (WebAudio, без файлов)
 function callTone(type){callToneStop();let ac;try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){return}
   const beep=(f,t0,d,v=.12)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime+t0);g.gain.linearRampToValueAtTime(v,ac.currentTime+t0+.02);g.gain.setValueAtTime(v,ac.currentTime+t0+d-.05);g.gain.linearRampToValueAtTime(0,ac.currentTime+t0+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+d+.05)};
-  const play=()=>{if(type==='out'){beep(425,0,1.2,.08)}else{[659,784,988,784,1319].forEach((f,i)=>beep(f,i*.16,.22,.1));[659,784,988,784,1319].forEach((f,i)=>beep(f,1+i*.16,.22,.08));try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}}};
+  const play=()=>{if(type==='out'){beep(425,0,1.2,.08)}else{
+    const tone=LS.get('msPref_c_ring_call','По умолчанию'),vib=LS.get('msPref_c_vib_call','По умолчанию');
+    const notes=tone==='Без звука'?[]:tone==='Волна'?[440,554,660,880,660]:tone==='Импульс'?[988,740,988]:[659,784,988,784,1319];
+    notes.forEach((f,i)=>{beep(f,i*.16,.22,.1);beep(f,1+i*.16,.22,.08)});
+    if(vib!=='Без вибрации')navigator.vibrate?.(vib==='Сильная'?[650,160,650]:[400,200,400]);
+  }};
   play();const iv=setInterval(play,type==='out'?4000:3000);CALL.ring={ac,iv}}
 function callToneStop(){const r=CALL.ring;if(!r)return;CALL.ring=null;clearInterval(r.iv);try{r.ac.close()}catch(e){}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
 function callBeep(f=520,d=.18){try{const ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d);setTimeout(()=>ac.close(),600)}catch(e){}}
@@ -6957,10 +7073,10 @@ document.addEventListener('contextmenu',e=>{const it=e.target.closest&&e.target.
 // кнопка «Подарить» появляется, когда видны подарки
 function pfgCta(){const s=$('#msPfs');if(!s)return;const c=s.querySelector('.pfg-cta'),g=s.querySelector('.pfg-grid')||s.querySelector('.pfg-hint')||s.querySelector('.pfg');if(!c)return;let v=false;if(g){const r=g.getBoundingClientRect();v=r.top<innerHeight-150&&r.bottom>90}c.classList.toggle('show',v)}
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='msPfs')pfgCta()},true);
-function msPrefStore(k,v){LS.set('msPref_'+k,v);const app=$('#msgr');if(!app)return;if(k==='compact')app.classList.toggle('ms-compact',!!v);if(k==='motion')app.classList.toggle('ms-reduced',!!v);if(k==='accent')app.style.setProperty('--ms-accent',v);if(k==='radius')app.style.setProperty('--ms-radius',v+'px');if(k==='wall')app.style.setProperty('--ms-wall',v)}
+function msPrefStore(k,v){LS.set('msPref_'+k,v);const app=$('#msgr');if(!app)return;if(k==='compact')app.classList.toggle('ms-compact',!!v);if(k==='motion')app.classList.toggle('ms-reduced',!!v);if(k==='accent')app.style.setProperty('--ms-accent',v);if(k==='radius')app.style.setProperty('--ms-radius',v+'px');if(k==='wall')msLook(app)}
 function msPrefPage(page='home'){
   const row=(icon,title,sub,target,value='')=>`<button class="ms-pref-row" data-act="ms-pref-page" data-page="${target}">${ico(icon)}<span>${title}${sub?`<small>${sub}</small>`:''}</span>${value?`<em>${value}</em>`:ico('chev','s r')}</button>`;
-  const toggle=(icon,title,sub,key,def=false)=>`<label class="ms-pref-row">${ico(icon)}<span>${title}${sub?`<small>${sub}</small>`:''}</span><input type="checkbox" data-ms-pref="${key}" ${LS.get('msPref_'+key,def)?'checked':''}></label>`;
+  const toggle=(icon,title,sub,key,def=false)=>`<label class="ms-pref-row">${ico(icon)}<span>${title}${sub?`<small>${sub}</small>`:''}</span><input type="checkbox" data-ms-pref="${key}" ${(key==='open'?def:LS.get('msPref_'+key,def))?'checked':''}></label>`;
   const title={home:'Настройки',account:'Аккаунт',chats:'Чаты и оформление',privacy:'Конфиденциальность',notify:'Уведомления'}[page]||'Настройки';
   let body='';
   if(page==='home')body=`<p class="ms-pref-lead">Настрой Mundora под себя. Изменения сохраняются на этом устройстве.</p><div class="ms-pref-label">Профиль</div><div class="ms-pref-group">${row('user','Аккаунт и профиль','Имя, фото, описание и открытость профиля','account')}${row('shield','Конфиденциальность','Управление видимостью профиля','privacy')}</div><div class="ms-pref-label">Приложение</div><div class="ms-pref-group">${row('chat','Чаты и оформление','Тема, список чатов и отправка','chats')}${row('bell','Уведомления','Push-уведомления и звук','notify')}</div>${USR.admin?`<div class="ms-pref-group"><button class="ms-pref-row" data-act="acc-admin"><img class="oi" src="/img/code.webp" alt="" style="width:22px;height:22px"><span>Админ-панель<small>Коды и аккаунты</small></span>${ico('chev','s r')}</button></div>`:''}${IS_MU?'':`<div class="ms-pref-group"><button class="ms-pref-row" data-act="ms-exit">${ico('home')}<span>Вернуться в Mundora</span>${ico('chev','s r')}</button></div>`}<div class="ms-pref-group"><button class="ms-pref-row" style="color:#ff8292" data-act="acc-logout">${ico('back')}<span>Выйти из аккаунта</span></button></div>`;
@@ -7038,7 +7154,7 @@ Object.assign(ACT,{
   async 'pf-save'(el){
     el.disabled=true;toast('Сохраняю — нейросеть проверяет имя…','loader');
     try{const j=await peopleApi('a=me',{name:$('#pfName').value,bio:$('#pfBio').value,avatar:pfEdit.av,open:$('#pfOpen').checked});
-      const p=j.profile;Object.assign(USR,{name:p.name,bio:p.bio,avatar:p.avatar,open:p.open,hasName:!/^Пользователь \d+$/.test(p.name)});PEOPLE.cache[p.id]=p;meHead();closeSheet();toast('Профиль сохранён','check');pfPaint(p)}
+      const p=j.profile;Object.assign(USR,{name:p.name,bio:p.bio,avatar:p.avatar,open:p.open,hasName:!/^Пользователь \d+$/.test(p.name)});PEOPLE.cache[p.id]=p;meHead();closeSheet();toast('Профиль сохранён','check');pfPaint(p);if(MS.on){msTabs();$('#msSet')?.dispatchEvent(new Event('profile-updated'))}}
     catch(e){toast(e.message,'x');el.disabled=false}
   },
   'pf-share'(el){copyText(el.dataset.id)},
@@ -7065,9 +7181,6 @@ const SET_CSS=`.msgr .ms-set{position:absolute;inset:0;z-index:40;display:none;c
 .ms-set .st-page{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 58px) 14px calc(env(safe-area-inset-bottom) + 92px);
   opacity:0;pointer-events:none;transform:translateX(24px);transition:transform .34s cubic-bezier(.3,1.1,.4,1),opacity .26s}
 .ms-set .st-page.on{opacity:1;pointer-events:auto;transform:none}
-.ms-set .st-page.st-page-from{transform:translateX(-18px);opacity:0;pointer-events:none}
-.ms-set .st-page.st-page-fromback{transform:translateX(24px);opacity:0;pointer-events:none}
-.msgr.ms-reduced .st-page{transition:none}
 .ms-set .st-lead{margin:2px 4px 14px;color:rgba(255,255,255,.55);font-size:13.5px;line-height:1.45}
 .ms-set .st-label{margin:16px 6px 8px;color:rgba(255,255,255,.45);font-size:12.5px;font-weight:650}
 .ms-set .st-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);border-radius:19px;overflow:hidden;
@@ -7098,23 +7211,14 @@ const SET_CSS=`.msgr .ms-set{position:absolute;inset:0;z-index:40;display:none;c
 .ms-set .st-radio::after{content:'';width:11px;height:11px;border-radius:50%;background:#a78bfa;transform:scale(0);transition:transform .22s cubic-bezier(.3,1.4,.4,1)}
 .ms-set .st-row.sel .st-radio{border-color:#a78bfa}
 .ms-set .st-row.sel .st-radio::after{transform:scale(1)}
-.ms-set .st-switch-wrap{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
-.ms-set .st-switch-wrap::-webkit-scrollbar{display:none}
 .ms-set .st-mini{position:relative;flex:none;width:132px;height:190px;border-radius:18px;overflow:hidden;border:2px solid transparent;padding:0;background:#151024;cursor:pointer;font:inherit;color:#fff;text-align:center;transition:border-color .25s,transform .2s}
 .ms-set .st-mini:active{transform:scale(.97)}
 .ms-set .st-mini.on{border-color:#a78bfa}
 .ms-set .st-mini .w{height:118px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px}
-.ms-set .st-mini .bub{align-self:flex-start;max-width:85%;padding:5px 9px;border-radius:12px 12px 12px 4px;font-size:10.5px;background:rgba(255,255,255,.14)}
-.ms-set .st-mini .bub.me{align-self:flex-end;border-radius:12px 12px 4px 12px;background:#8b5cf6}
+.ms-set .st-mini .st-sample{align-self:flex-start;max-width:85%;padding:5px 9px;border-radius:12px 12px 12px 4px;font-size:10.5px;background:rgba(255,255,255,.14)}
+.ms-set .st-mini .st-sample.me{align-self:flex-end;border-radius:12px 12px 4px 12px;background:#8b5cf6}
 .ms-set .st-mini .nm{display:block;padding:8px 4px 10px;font-size:12.5px;font-weight:650}
-.ms-set .st-wall{position:absolute;inset:0;opacity:0;transition:opacity .3s}
-.ms-set .st-mini.on .st-wall,.ms-set .st-mini:hover .st-wall{opacity:1}
 .ms-set .st-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 8px 10px;gap:4px}
-.ms-set .st-crown{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;
-  background:conic-gradient(from 210deg,#a78bfa,#7c3aed,#ec4899,#8b5cf6,#a78bfa);box-shadow:0 14px 40px rgba(139,92,246,.45);animation:stSpin 7s linear infinite}
-.ms-set .st-crown svg{width:42px;height:42px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
-@keyframes stSpin{to{filter:hue-rotate(360deg)}}
-.msgr.ms-reduced .st-crown{animation:none}
 .ms-set .st-prem-name{font-size:24px;font-weight:800;background:linear-gradient(90deg,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:8px}
 .ms-set .st-prem-sub{color:rgba(255,255,255,.6);font-size:13px;max-width:270px;line-height:1.45}
 .ms-set .st-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border:0;border-radius:16px;margin-top:12px;
@@ -7129,191 +7233,382 @@ const SET_CSS=`.msgr .ms-set{position:absolute;inset:0;z-index:40;display:none;c
 .ms-set .st-me b{font-size:18px}
 .ms-set .st-me small{color:rgba(255,255,255,.55);font-size:13px}
 .ms-set .st-me .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:12px;background:rgba(139,92,246,.2);color:#c4b5fd;font-size:12px;font-weight:650}
-.ms-set .st-meter{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 4px 4px}
-.ms-set .st-meter i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#8b5cf6,#c4b5fd);transition:width .6s cubic-bezier(.3,1,.4,1)}
 .ms-set .st-add{border:1.5px dashed rgba(167,139,250,.4);background:none}
 .ms-set .st-add .st-tx{color:#c4b5fd}
 .ms-set .st-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 20px;text-align:center;color:rgba(255,255,255,.6);font-size:13.5px}
-.ms-set .st-empty .big{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);color:#c4b5fd}
-.ms-set .st-empty .big svg{width:36px;height:36px}
 .ms-set .st-folders{display:flex;flex-direction:column;gap:8px}
 .ms-set .st-folder{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);font-size:14px;font-weight:600}
 .ms-set .st-folder .f-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--fc,#8b5cf6)}
 .ms-set .st-folder .f-ic svg{width:16px;height:16px}
 .ms-set .st-folder .add{margin-left:auto;color:#a78bfa;background:rgba(139,92,246,.18);border:0;border-radius:11px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.ms-set .st-bat{display:flex;align-items:center;gap:10px;margin:4px 6px 10px;color:rgba(255,255,255,.5);font-size:12.5px}
 .ms-set input.st-in{width:100%;padding:13px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:14px;outline:none;transition:border-color .2s}
-.ms-set input.st-in:focus{border-color:#8b5cf6}`;
+.msgr .ms-set{background:radial-gradient(ellipse at 88% 6%,#382962,transparent 45%),var(--sky);--gutter:max(14px,calc((100% - 580px)/2),env(safe-area-inset-left),env(safe-area-inset-right))}
+.ms-set .st-nav{align-items:center;justify-content:center;min-height:calc(60px + env(safe-area-inset-top));padding:calc(8px + env(safe-area-inset-top)) calc(var(--gutter) + 48px) 8px;border-bottom:1px solid var(--hair);pointer-events:auto}
+.ms-set .st-back{position:absolute;left:var(--gutter);width:44px;height:44px}
+.ms-set .st-title{font-size:clamp(16px,4.4vw,18px);text-align:center;overflow-wrap:anywhere;line-height:1.15}
+.ms-set .st-page{padding:calc(76px + env(safe-area-inset-top)) var(--gutter) calc(32px + env(safe-area-inset-bottom));scroll-padding-top:calc(70px + env(safe-area-inset-top));scrollbar-width:none;transform:none;transition:none}
+.ms-set .st-page.on{animation:stEnter .24s cubic-bezier(.18,.75,.3,1)}
+.ms-set .st-page.back{--start:-18px}
+.ms-set .st-page.refresh{animation:none}
+@keyframes stEnter{from{opacity:.28;transform:translateX(var(--start,24px))}}
+.ms-set .st-card{background:linear-gradient(115deg,#ffffff09,transparent),#1d1b32b8;border-color:var(--hair);box-shadow:inset 0 1px #ffffff08;border-radius:21px}
+.ms-set .st-card+.st-card,.ms-set .st-folders+.st-card{margin-top:10px}
+.ms-set .st-row{min-height:54px;padding:11px 14px;gap:11px;font-size:15px;line-height:1.25;font-weight:550;transition:background .16s}
+.ms-set .st-row:active{background:#b3a5ff20}
+.ms-set .st-row .chev{width:17px;height:17px;flex:none;opacity:.56}
+.ms-set .st-tx,.ms-set .st-me,.ms-set .st-folder{overflow-wrap:anywhere}
+.ms-set .st-tx small,.ms-set .st-note,.ms-set .st-lead,.ms-set .st-label,.ms-set .st-row em{color:#b6b3cd}
+.ms-set .st-tx small{font-size:12.5px}
+.ms-set .st-row em{max-width:45%;overflow-wrap:anywhere;text-align:right;font-size:13px;display:block}
+.ms-set .st-label{font-size:13px;margin:20px 10px 8px;letter-spacing:.01em;color:#c7b9fa}
+.ms-set .st-row .st-ic{background:linear-gradient(145deg,var(--light,#aa82ff),var(--deep,#6944dc));color:white;box-shadow:inset 0 1px #ffffff55,0 3px 8px #0001}
+.ms-set .st-ic.bl{--light:#63bdff;--deep:#3868ea}
+.ms-set .st-ic.rd{--light:#ff879b;--deep:#df3663}
+.ms-set .st-ic.gr{--light:#45dfbf;--deep:#0f946f}
+.ms-set .st-ic.or{--light:#ffc160;--deep:#eb6829}
+.ms-set .st-ic.cyan{--light:#48d6f6;--deep:#087ea9}
+.ms-set .st-ic.pink{--light:#e684fb;--deep:#a035cb}
+.ms-set .st-ic svg{stroke-width:2}
+.ms-set .st-tg input{width:100%;height:100%}
+.ms-set .st-tg input:focus-visible+i,.ms-set button:focus-visible{outline:2px solid #d2bdff;outline-offset:-2px}
+.ms-set .st-find{display:flex;align-items:center;padding:0 13px;margin-bottom:14px}
+.ms-set .st-find input{background:none;color:white;outline:none;border:0;min-width:0;flex:1;font-family:inherit}
+.ms-set .st-find:focus-within{border-color:#bca2ff}
+.ms-set [hidden]{display:none!important}
+.ms-set .st-profile{display:flex;align-items:center;gap:13px;position:relative;overflow:hidden;padding:18px 16px;width:100%;text-align:left;color:#fff;font:inherit;border-radius:24px;border:1px solid #d6c6ff36;background:radial-gradient(circle at 85% 20%,#9c84ff44,transparent 50%),linear-gradient(115deg,#46357a,#292049);box-shadow:inset 0 1px #ffffff25,0 10px 30px #08071838;cursor:pointer}
+.ms-set .st-profile .avatar{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#211938;box-shadow:0 0 0 2px #c6adff8c}
+.ms-set .st-profile b{font-size:19px;letter-spacing:-.025em}
+.ms-set .st-profile small{color:#ded6f8;font-size:13px}
+.ms-set .st-profile .st-orbit{width:88px;height:78px;object-fit:contain;transform:rotate(-12deg);margin:-12px -10px -12px 0}
+.ms-set .st-profile:active{filter:brightness(1.12)}
+.ms-set .st-illustration{height:112px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse closest-side,#9270ff33,transparent)}
+.ms-set .st-illustration img{height:100px;width:128px;object-fit:contain;filter:drop-shadow(0 10px 12px #08051f55);animation:msRise .36s ease-out}
+.ms-set .st-illustration+.st-lead{text-align:center;max-width:340px;margin:6px auto 20px;font-size:14px;text-wrap:balance}
+.ms-set .st-empty{padding:12px 16px 22px}
+.ms-set .st-wallgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,46%),1fr));gap:10px}
+.ms-set .st-mini{width:100%;height:auto;background:#201e35;border:1px solid var(--hair);text-align:left}
+.ms-set .st-mini.on{border-color:#c3abff;box-shadow:0 0 0 1px #c3abff}
+.ms-set .st-mini .w{background:var(--swatch);height:132px}
+.ms-set .st-mini .st-sample{max-width:100%;font-size:12px}
+.ms-set .st-mini .st-sample.me{background:var(--reply)}
+.ms-set .st-mini .nm{display:flex;align-items:center;justify-content:space-between;padding:11px;font-size:13px}
+.ms-set .st-mini .nm svg{color:#bda4ff;visibility:hidden}
+.ms-set .st-mini.on .nm svg{visibility:visible}
+.ms-set .st-folder .add{min-height:40px}
+@media(max-width:370px){.ms-set .st-row{gap:8px;padding-inline:10px;font-size:14px}.ms-set .st-ic{width:30px;height:30px}.ms-set .st-title{font-size:15px}.ms-set .st-profile .st-orbit{width:55px}.ms-set .st-row+.st-row:before{left:48px}}
+@media(max-height:500px){.ms-set .st-illustration{height:66px}.ms-set .st-illustration img{height:64px}}
+.ms-set .st-extra{margin-top:20px}
+.ms-set .st-tg i{pointer-events:none}
+.ms-set .st-nav{min-height:calc(61px + env(safe-area-inset-top))}
+.ms-set .st-profile .st-orbit{width:88px;height:76px;margin-right:0}
+.ms-set .st-me{padding:10px 0 20px}
+.ms-set .st-me small{color:#b6b3cd}
+.ms-set .st-illustration img{animation:none}
+.ms-set .st-me .av{background:#ffffff0b}
+.ms-set .st-profile .avatar{flex:none}
+.ms-set .st-row .st-tx{font-weight:600}
+@media(max-width:370px){.ms-set .st-profile .st-orbit{width:56px}}
+.ms-set .st-info{cursor:default}
+.ms-set .st-rename{min-width:0;flex:1;background:none;color:white;text-align:left;border:0;font:inherit;min-height:44px;overflow-wrap:anywhere}
+.ms-set .st-rename svg{vertical-align:middle;margin-left:4px;color:#c0aeff}
+.ms-set #stFolderForm .st-in{font-size:16px}
+.ms-set [name=chat]{width:22px;height:22px;accent-color:#9468fe}
+.ms-set .st-btn:disabled{opacity:.55;cursor:default}
+.ms-set .st-btn svg{margin-right:8px}
+.ms-set .st-profile small,.ms-set .st-row em{overflow-wrap:anywhere}
+@media(max-width:370px){.ms-set .st-row em{max-width:40%;font-size:12px}.ms-set .st-nav{padding-inline:56px}}
+`;
 if(!document.getElementById('msSetCss')){const s=document.createElement('style');s.id='msSetCss';s.textContent=SET_CSS;document.head.appendChild(s)}
 
 const tg=(ic,t,sub,key,def=false)=>`<label class="st-row"><span class="st-ic ${ic.c||''}">${ico(ic.n||ic)}</span><span class="st-tx">${t}${sub?`<small>${sub}</small>`:''}</span><span class="st-tg"><input type="checkbox" data-st-tg="${key}" ${LS.get('msPref_'+key,def)?'checked':''}><i></i></span></label>`;
 const cyc=(ic,t,sub,key,opts)=>`<button class="st-row" data-st-cycle="${key}" data-opts="${opts.join('|')}"><span class="st-ic ${ic.c||''}">${ico(ic.n||ic)}</span><span class="st-tx">${t}${sub?`<small>${sub}</small>`:''}</span><em>${esc(String(LS.get('msPref_c_'+key,opts[0])))}</em></button>`;
-const row=(ic,t,sub,page,val,act)=>`<button class="st-row${page?'':' st-dead'}" ${page?`data-st-page="${page}"`:act?`data-st-act="${act}"`:''}><span class="st-ic ${ic.c||''}">${ico(ic.n||ic)}</span><span class="st-tx">${t}${sub?`<small>${sub}</small>`:''}</span>${val?`<em>${val}</em>`:page?ico('chev','s chev'):''}</button>`;
+const row=(ic,t,sub,page,val,act,hint='')=>`<button class="st-row" data-hint="${esc(hint)}" ${page?`data-st-page="${page}"`:act?`data-st-act="${act}"`:''}><span class="st-ic ${ic.c||''}">${ico(ic.n||ic)}</span><span class="st-tx">${t}${sub?`<small>${sub}</small>`:''}</span>${val?`<em>${val}</em>`:page||act?ico('chev','s chev'):''}</button>`;
 const card=inner=>`<div class="st-card">${inner}</div>`;
 const label=t=>`<div class="st-label">${t}</div>`;
 const P={};
 
-P.root={t:'Настройки',h:()=>`<p class="st-lead">Аккаунт, оформление и всё остальное. Изменения сохраняются сразу.</p>
-  <div class="st-folders">${card(row({n:'user'},'Аккаунт','Профиль, почта и вход','root-acct'))}
-  ${card(row({n:'shield',c:'bl'},'Конфиденциальность','Код-пароль, чёрный список, кто что видит','root-priv'))}
-  ${card(row({n:'bell',c:'rd'},'Уведомления и звуки','Предпросмотр сообщений, звуки чатов и звонков','root-notify'))}
-  ${card(row({n:'chat',c:'gr'},'Чаты','Показ в списке, реакции, звуки сообщений','root-chats'))}
-  ${card(row({n:'table',c:'bl'},'Данные и память','Трафик, автозагрузка медиа, кэш','root-data'))}
-  ${card(row({n:'lib',c:'or'},'Папки с чатами','Группируй чаты по темам','root-folders'))}
-  ${card(row({n:'headph',c:'gr'},'Устройства','Активные сеансы входа','root-devices'))}
-  ${card(row({n:'bolt',c:'or'},'Энергосбережение','Экономия заряда и анимации','root-power'))}
-  ${card(row('moon','Хранилища','Файлы и медиа Mundora','root-store'))}
-  ${card(row('disc','Язык',null,'root-lang',String(LS.get('msPref_lang','Русский'))))}
-  ${card(row({n:'gem',c:'or'},'Mundora Premium',USR&&USR.premium?'Активен':'Возможности Premium','root-prem'))}
-  ${card(row('grid','Обои для чата','Фон списка и чатов','root-walls'))}
-  ${USR&&USR.admin?card(`<button class="st-row" data-act="acc-admin"><span class="st-ic">${ico('gear')}</span><span class="st-tx">Админ-панель<small>Коды доступа и аккаунты</small></span><em>${ico('chev','s r')}</em></button>`):''}
-  ${card(`<button class="st-row" style="color:#fb7185" data-act="acc-logout"><span class="st-ic rd">${ico('out')}</span><span class="st-tx">Выйти из аккаунта</span></button>`)}`};
-
-P['root-acct']={t:'Аккаунт',h:()=>{const nm=(USR&&USR.name)||'Пользователь';const isPrem=!!(USR&&(USR.premium||String(USR.id)==='0'||String(USR.id)==='1'||LS.get('msPref_premium',0)));return `<div class="st-me">
-    <span class="av"><img src="${avaSrc(USR.avatar)}" alt=""></span><b>${esc(nm)}</b>
-    <small>${esc((USR&&USR.bio)||'Добавь описание профиля')}</small>
-    <span class="pill">${ico('check','s')} ID ${esc(String((USR&&USR.id)||''))}${isPrem?' · Premium':''}</span></div>
-  ${card(row('edit','Изменить профиль','Фото, имя и информация о себе',null,'Изменить','edit-profile'))}
-  ${label('Связи')}${card(row('link','Почта',null,null,USR&&USR.email?esc(USR.email):'не привязана','edit-profile'))}
-  ${card(row('send','Telegram',null,null,'привязать','tg-link'))}
-  ${label('Приватность')}${card(tg('lock','Открытый профиль','Показывать подарки и плейлисты всем','open',USR&&USR.open!==false))}
-  ${card(row('spark','Реферальная программа','Скопировать ссылку приглашения',null,null,'ref'))}`}};
-P['root-prof']={t:'Профиль',h:()=>`<p class="st-lead">То, что видят другие люди в твоём профиле.</p>
-  ${card(row('edit','О себе','Пара слов на карточке профиля',null,'Изменить','edit-profile'))}
-  ${label('Связи')}${card(row('user','Имя пользователя',null,null,'@'+esc(String((USR&&USR.id)||'')),'edit-profile'))}
-  ${card(row('link','Почта','Видна только тебе',null,USR&&USR.email?esc(USR.email):'скрыта','edit-profile'))}
-  ${card(row('send','Telegram',null,null,'не привязан','tg-link'))}`};
-P['root-priv']={t:'Конфиденциальность',h:()=>`<p class="st-lead">Решай, что видно другим, а что — только тебе.</p>
-  ${label('Безопасность')}${card(
-    row('lock','Пароль аккаунта','Сменить пароль',null,null,'edit-profile')+
-    tg('key','Код-пароль','Быстрый вход в мессенджер','codepass')+
-    row('link','Почта для восстановления',null,null,USR&&USR.email?esc(USR.email):'не привязана','edit-profile')+
-    row('dislike','Чёрный список','Заблокированные люди',null,null,'bl-list')+
-    row('headph','Устройства','Активные сеансы входа','root-devices'))}
-  ${label('Кто это видит')}${card(
-    cyc('link','Почта',null,'mail',['Никто','Контакты','Все'])+
-    cyc('hist','Время захода',null,'seen',['Все','Контакты','Никто'])+
-    cyc('cam2','Фото профиля',null,'photo',['Все','Контакты','Никто'])+
-    cyc('checks','Прочитано',null,'read',['Все','Контакты','Никто']))}`};
-P['root-notify']={t:'Уведомления и звуки',h:()=>`<p class="st-lead">Уведомления о новых сообщениях, даже когда Mundora закрыта.</p>
-  ${card(tg('eye','Предпросмотр сообщений','Текст сообщения в уведомлении','n_prev',true))}
-  ${label('Чаты')}${card(
-    tg('chat','Личные чаты','Сообщения один на один','n_dm',true)+
-    tg('users','Группы','Сообщения в группах','n_grp',true)+
-    tg('mega','Каналы','Новые посты каналов','n_ch')+
-    tg('heart','Реакции','Реакции на твои сообщения','n_re'))}
-  ${label('Звонки')}${card(
-    cyc('vol','Вибрация',null,'vib_call',['По умолчанию','Сильная','Без вибрации'])+
-    cyc('wave','Рингтон',null,'ring_call',['По умолчанию','Волна','Импульс','Без звука']))}`};
-P['root-chats']={t:'Чаты',h:()=>`<p class="st-lead">Как ведут себя переписки и что показывать в списке.</p>
+const sections=[
+  ['Общение',[
+    ['notify','bell','rd','gifts/headphones','Звуки, звонки, предпросмотр'],
+    ['priv','shield','bl','gifts/ledger','Профиль, видимость, текст'],
+    ['chats','chat','gr','chat','Сообщения, реакции, список'],
+    ['folders','lib','or','folder','Группировка чатов']]],
+  ['Оформление',[
+    ['walls','image','pink','planet2','Фон и цвет сообщений'],
+    ['power','bolt','gr','gifts/rocket','Анимации и эффекты'],
+    ['lang','globe','cyan','orbit','Язык даты и времени']]],
+  ['Данные и устройства',[
+    ['data','table','bl','chart','Автозагрузка и трафик'],
+    ['store','archive','','box_open','Файлы и кэш'],
+    ['devices','phone','cyan','gifts/phone','Сеансы входа']]],
+  ['Mundora',[['prem','gem','or','gifts/crown','Возможности Premium']]]
+];
+const art=Object.fromEntries(sections.flatMap(([,items])=>items.map(([id,,,file])=>['root-'+id,file])));
+function profileCard(){
+  const name=esc(USR.name||'Мой профиль');
+  return `<button class="st-profile" data-st-page="root-acct"><img class="avatar" src="${esc(avaSrc(USR.avatar))}" alt=""><span class="st-tx"><b>${name}</b><small>${MS.un?'@'+esc(MS.un):'ID '+esc(String(USR.id))}</small><small>Мой аккаунт ›</small></span><img class="st-orbit" src="/img/orbit.webp" alt=""></button>`;
+}
+P.root={t:'Настройки',h:()=>`
+  <label class="st-find">${ico('search','s')}<input type="search" placeholder="Поиск по настройкам" aria-label="Поиск по настройкам" autocomplete="off"></label>
+  ${profileCard()}
+  ${sections.map(([title,items])=>`<section class="st-group">${label(title)}${card(items.map(([id,n,c,,hint])=>{
+    const key='root-'+id;
+    const value=id==='lang'?esc(LS.get('msPref_lang','Русский')):id==='walls'?msTheme()[1]:null;
+    return row({n,c},P[key].t,null,key,value,null,hint);
+  }).join(''))}</section>`).join('')}
+  <div class="st-extra">
+  ${USR.admin?card(`<button class="st-row" data-act="acc-admin"><span class="st-ic">${ico('gear')}</span>Админ-панель</button>`):''}
+  ${card(`<button class="st-row" style="color:#ff95ad" data-act="acc-logout"><span class="st-ic rd">${ico('out')}</span>Выйти из аккаунта</button>`)}
+  </div>
+  <div class="st-empty" hidden role="status"><b>Раздел не найден</b>Попробуй другое название</div>`};
+function filterSettings(input){
+  const q=input.value.trim().toLowerCase().replaceAll('ё','е'),page=input.closest('.st-page');
+  const matches=value=>value.toLowerCase().replaceAll('ё','е').includes(q);
+  const profile=page.querySelector('.st-profile');
+  profile.hidden=!matches(profile.textContent+' профиль имя почта telegram');
+  page.querySelectorAll('.st-group').forEach(group=>{
+    group.querySelectorAll('.st-row').forEach(item=>item.hidden=!matches(item.textContent+' '+item.dataset.hint));
+    group.hidden=!group.querySelector('.st-row:not([hidden])');
+  });
+  page.querySelector('.st-extra').hidden=!!q;
+  page.querySelector('.st-empty').hidden=!profile.hidden||!!page.querySelector('.st-group:not([hidden])');
+}
+const openProfile=()=>tg('lock','Открытый профиль','Показывать другим мои плейлисты и интересы','open',USR.open!==false);
+const info=(icon,name,value)=>`<div class="st-row st-info"><span class="st-ic">${ico(icon)}</span><span class="st-tx">${name}<small>${esc(String(value))}</small></span></div>`;
+P['root-acct']={t:'Аккаунт',h:()=>`<div class="st-me">
+  <span class="av"><img src="${esc(avaSrc(USR.avatar))}" alt=""></span><b>${esc(USR.name||'Мой профиль')}</b>
+  <small>${esc(USR.bio||'Добавь описание профиля')}</small>
+  <span class="pill">ID ${esc(String(USR.id))}</span></div>
+  ${card(row('edit','Изменить профиль','Фото, имя и описание',null,null,'edit-profile')+
+    row('copy','Скопировать мой ID',null,null,null,'copy-id'))}
+  ${label('Связи')}${card(info('link','Почта',USR.email||'Не привязана')+
+    row('send','Telegram',USR.tg?esc(tgLabel(USR.tg)):'Привязать через профиль',null,null,'edit-profile'))}
+  ${label('Приватность')}${card(openProfile())}`};
+P['root-priv']={t:'Конфиденциальность',h:()=>`<p class="st-lead">Управляй видимостью профиля и содержимым списка чатов.</p>
+  ${label('Для других людей')}${card(openProfile())}
+  ${label('На этом устройстве')}${card(
+    tg('eye','Текст в списке чатов','Показывать последнее сообщение под именем','preview',true)+
+    row('phone','Устройства','Текущий сеанс','root-devices'))}
+  <p class="st-note">Настройка текста не меняет уведомления на экране блокировки.</p>`};
+P['root-notify']={t:'Уведомления и звуки',h:()=>{
+  const supported=PUSH.ok&&!IS_APP;
+  const perm=supported?Notification.permission:'unsupported';
+  return `<p class="st-lead">Настрой звуки, которые слышишь в открытой Mundora.</p>
+  ${label('Системные уведомления')}${card(!supported?info('bell','Уведомления','Недоступны в этом режиме. На iPhone открой сайт с домашнего экрана.'):
+    perm==='denied'?info('bell','Уведомления выключены','Разреши уведомления в настройках браузера.'):
+    row('bell',perm==='granted'?'Обновить подписку':'Включить уведомления','Сообщения и звонки в фоне',null,null,'subscribe'))}
+  ${label('Звуки сообщений в приложении')}${card(
+    tg('chat','Личные чаты',null,'n_dm',true)+tg('users','Группы',null,'n_grp',true)+tg('mega','Каналы',null,'n_ch',true)+
+    cyc('wave','Звук',null,'snd_msg',['По умолчанию','Волна','Импульс','Без звука'])+
+    (navigator.vibrate?cyc('vol','Вибрация',null,'vib_msg',['По умолчанию','Сильная','Без вибрации']):''))}
+  ${label('Входящие звонки')}${card(
+    cyc('wave','Рингтон',null,'ring_call',['По умолчанию','Волна','Импульс','Без звука'])+
+    (navigator.vibrate?cyc('vol','Вибрация',null,'vib_call',['По умолчанию','Сильная','Без вибрации']):''))}
+  <p class="st-note">Нажми на звук, чтобы услышать следующий вариант. Звук фоновых уведомлений задаёт система.</p>`}};
+P['root-chats']={t:'Чаты',h:()=>`<p class="st-lead">Настрой вид переписок и списка чатов.</p>
+  ${card(tg('lists','Компактный список','Больше чатов на экране','compact')+row('image','Обои для чата',null,'root-walls',msTheme()[1]))}
   ${label('Показывать в списке')}${card(
     tg('user','Личные чаты',null,'c_dm',true)+
     tg('users','Группы',null,'c_grp',true)+
     tg('mega','Каналы',null,'c_ch',true)+
     tg('heart','Реакции',null,'c_re',true))}
-  ${label('Сообщения')}${card(
-    cyc('bolt','Вибрация',null,'vib_msg',['По умолчанию','Сильная','Без вибрации'])+
-    cyc('wave','Звук',null,'snd_msg',['По умолчанию','Волна','Импульс','Без звука']))}`};
-P['root-data']={t:'Данные и память',h:()=>{const kb=MS.traffic||0;const val=kb>1024?(kb/1024).toFixed(1).replace('.',',')+' МБ':kb+' КБ';return `<p class="st-lead">Сколько места и трафика использует Mundora.</p>
-  ${card(row('table','Кэш и медиа','Занимают память устройства',null,'~'+val))}
-  ${card(row('flow','Трафик за этот месяц','Загрузка и отправка',null,'~1,3 МБ'))}
-  ${label('Автозагрузка медиа')}${card(
-    tg('phone','Через мобильную сеть','Фото и видео в чатах','dl_mob')+
-    tg('wifi','Через Wi-Fi','Загружать всё автоматически','dl_wifi',true)+
-    tg('disc','В роуминге','Тариф оператора может списать деньги','dl_rom'))}
-  ${card(`<button class="st-row" data-st-act="reset-traffic"><span class="st-ic rd">${ico('refresh')}</span><span class="st-tx" style="color:#fb7185">Сбросить счётчики трафика</span></button>`)}
-  ${label('Сохранять в галерею')}${card(
-    tg('cam2','Фото из личных чатов',null,'g_dm')+
-    tg('users','Фото из групп',null,'g_grp'))}`}};
-P['root-folders']={t:'Папки с чатами',h:()=>{const F=LS.get('msFolders',[{n:'Новые',c:'#38bdf8'},{n:'Личные',c:'#34d399'},{n:'Группы',c:'#a78bfa'},{n:'Каналы',c:'#fbbf24'}]);
-  return `<p class="st-lead">Группируй чаты по темам и переключайся между ними над списком — одним тапом.</p>
-  <div class="st-folders">${F.map((f,i)=>{const n=f.n||f,c=f.c||'#8b5cf6';return `<div class="st-folder"><span class="f-ic" style="--fc:${c}">${ico('lib')}</span>${esc(n)}<button class="add" data-st-act="del-folder" data-i="${i}">Убрать</button></div>`}).join('')}</div>
-  ${card(`<button class="st-row st-add" data-st-act="add-folder"><span class="st-ic">${ico('plus')}</span><span class="st-tx">Создать папку</span></button>`)}
-  <p class="st-note">Вкладки папок появятся над списком чатов.</p>`}};
-P['root-devices']={t:'Устройства',h:()=>`<p class="st-lead">Список устройств, с которых выполнен вход в твой аккаунт.</p>
-  <div class="st-empty"><span class="big">${ico('headph')}</span><b>Это устройство</b><span>Других сеансов входа пока нет</span></div>
-  ${card(row('refresh','Завершить остальные сеансы','Выйти на всех других устройствах',null,'Выйти','st-confirm-sessions'))}`};
-P['root-power']={t:'Энергосбережение',h:()=>{const lvl=LS.get('msPref_power',0);return `<p class="st-lead">Режим экономит заряд: отключает анимации и фоновую активность.</p>
-  ${card(`<label class="st-row"><span class="st-ic or">${ico('bolt')}</span><span class="st-tx">Режим энергосбережения<small>Отключить анимации и автоигру видео</small></span><span class="st-tg"><input type="checkbox" data-st-tg="power" ${lvl?'checked':''}><i></i></span></label>
-  <div class="st-meter"><i style="width:${lvl}%"></i></div>
-  <div class="st-bat"><svg class="i s" viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 10.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>При полной зарядке можно выключить</div>`)}
+  ${label('Уведомления')}${card(row('bell','Звуки сообщений',null,'root-notify'))}`};
+const sizeLabel=n=>n<1024?n+' Б':n<1048576?Math.ceil(n/1024)+' КБ':(n/1048576).toFixed(1).replace('.',',')+' МБ';
+const cached=()=>Object.values(MS.got).reduce((sum,file)=>sum+file.size,0);
+P['root-data']={t:'Данные и память',h:()=>`<p class="st-lead">Сократи расход трафика при просмотре переписок.</p>
+  ${card(tg('flow','Экономия трафика','Загружать фото при приближении к экрану, видео по нажатию','saveData')+
+    tg('video','Автозапуск видео','Только без экономии трафика и заряда','p_vid'))}
+  ${label('Загрузки за этот сеанс')}${card(info('down','Получено через «Скачать»',sizeLabel(MS.downloaded||0))+
+    row('refresh','Сбросить счётчик',null,null,null,'reset-traffic'))}
+  ${label('Память')}${card(row('archive','Хранилище','Временные файлы','root-store',sizeLabel(cached())))}`};
+const quickFolders=['Новые','Личные','Группы','Каналы'];
+P['folder-edit']={t:'Моя папка',h:()=>{
+  const folder=LS.get('msFolders',[])[ST.index],hidden=msHid();
+  const chats=MS.chats.filter(c=>!(hidden[c.c]>=c.t));
+  return `<form id="stFolderForm">
+    <input class="st-in" name="title" required maxlength="24" placeholder="Название папки" aria-label="Название папки" value="${esc(folder?.n||'')}">
+    ${label('Чаты в папке')}
+    ${chats.length?card(chats.map(c=>{
+      const peer=MS.peers[c.p],name=c.g?.title||(String(c.p)===String(MS.me)?'Избранное':peer?.name||'ID '+c.p);
+      return `<label class="st-row">${c.g?msGAva(c.g,'sm'):msAva(peer,'sm')}<span class="st-tx">${esc(name)}</span><input type="checkbox" name="chat" value="${esc(c.c)}" ${folder?.ids?.includes(c.c)?'checked':''}></label>`;
+    }).join('')):'<p class="st-note">Сначала начни переписку.</p>'}
+    <button class="st-btn" type="submit" ${chats.length?'':'disabled'}>Сохранить папку</button>
+  </form>`;
+}};
+P['root-folders']={t:'Папки с чатами',h:()=>{
+  const folders=LS.get('msFolders',[]),presets=quickFolders.filter(n=>!folders.some(f=>(f.n||f)===n));
+  return `<p class="st-lead">Объедини нужные чаты в папку или добавь быстрый фильтр над списком.</p>
+  <div class="st-folders">${folders.map((f,i)=>{
+    const n=f.n||f;
+    return `<div class="st-folder"><span class="f-ic">${ico('lib')}</span>${quickFolders.includes(n)?esc(n):`<button class="st-rename" data-edit="${i}">${esc(n)} ${ico('edit','s')}</button>`}<button class="add" data-st-act="del-folder" data-i="${i}">Убрать</button></div>`;
+  }).join('')}</div>
+  ${card(`<button class="st-row st-add" data-edit="-1"><span class="st-ic">${ico('plus')}</span><span class="st-tx">Создать папку</span></button>`)}
+  ${presets.length?label('Быстрые фильтры')+card(presets.map(n=>`<button class="st-row" data-folder="${n}"><span class="st-ic bl">${ico('plus')}</span>${n}</button>`).join('')):''}`}};
+P['root-devices']={t:'Устройства',h:()=>`<p class="st-lead">Сейчас ты используешь Mundora на этом устройстве.</p>
+  ${card(info('phone','Текущее устройство',/Android/.test(navigator.userAgent)?'Android':msIsIOS()?'iOS':'Компьютер или планшет')+info('user','Аккаунт',USR.name||USR.id))}
+  <button class="st-btn danger" data-act="acc-logout">Выйти на этом устройстве</button>
+  <p class="st-note">Список других сеансов пока недоступен.</p>`};
+P['root-power']={t:'Энергосбережение',h:()=>`<p class="st-lead">Уменьши нагрузку на телефон во время переписки.</p>
+  ${card(tg('bolt','Энергосбережение','Отключает анимации и упрощает стекло','power'))}
   ${label('Анимации и эффекты')}${card(
-    tg('spark','Анимации интерфейса','Плавные переходы и жесты','p_anim',true)+
-    tg('eye','Эффекты сообщений','Реакции и всплывающие подсказки','p_react',true)+
-    tg('chat','Анимация чатов','Появление пузырей сообщений','p_chat',true)+
+    tg('spark','Анимации интерфейса','Переходы между экранами','p_anim',true)+
+    tg('eye','Эффекты реакций',null,'p_react',true)+
+    tg('chat','Анимация чатов','Появление новых сообщений','p_chat',true)+
     tg('phone','Анимация звонков','Экран входящего звонка','p_call',true)+
-    tg('vol','Автозапуск видео','Видео играет само при прокрутке','p_vid'))}`}};
-P['root-store']={t:'Хранилища',h:()=>`<p class="st-lead">Фото и видео из чатов занимают место — чисти то, что больше не нужно.</p>
-  <div class="st-empty"><span class="big">${ico('grid')}</span><b>Место в Mundora</b><span>Файлы мессенджера хранятся здесь</span></div>
-  ${card(tg('cam2','Автосохранение фото и видео','Скачивать медиа на устройство','st_auto',true))}
-  ${label('Это устройство')}${card(row('headph','Кэш браузера','Временные файлы страниц',null,'0 Б'))}
-  ${label('Кэш')}${card(`<button class="st-row" data-st-act="clear-cache"><span class="st-ic rd">${ico('trash')}</span><span class="st-tx" style="color:#fb7185">Очистить кэш</span><em>Удалить временные файлы</em></button>`)}`};
-P['root-lang']={t:'Язык',h:()=>{const langs=['Русский','English','Українська','Қазақ тілі','Deutsch','Español','Беларуская'];const cur=LS.get('msPref_lang','Русский');
-  return `<p class="st-lead">Язык интерфейса мессенджера. Имена людей и названия чатов остаются как есть.</p>
-  ${card(langs.map(l=>`<button class="st-row${l===cur?' sel':''}" data-st-lang="${l}"><span class="st-tx">${l}</span><span class="st-radio"></span></button>`).join(''))}
-  <p class="st-note">Ещё языки добавим в следующем обновлении.</p>`}};
-P['root-prem']={t:'Mundora Premium',h:()=>{const has=!!(USR&&(USR.premium||String(USR.id)==='0'||String(USR.id)==='1'||USR.id===0||USR.id===1))||LS.get('msPref_premium',0);
-  return `<div class="st-hero"><span class="st-crown">${ico('gem')}</span>
-    <span class="st-prem-name">Mundora Premium</span>
-    <span class="st-prem-sub">${has?'Premium активен — спасибо, что поддерживаешь Mundora!':'Ежемесячная подписка. Отменяй в любое время — работает на всех устройствах.'}</span></div>
-  ${label('Возможности Premium')}${card(
-    row({n:'spark',c:'or'},'Больше анимаций','Плавные эффекты и переходы')+
-    row({n:'user',c:'bl'},'Пауза чата','Замороженный статус «в сети»')+
-    row({n:'grid',c:'gr'},'Премиальные обои','Эксклюзивные фоны чатов')+
-    row({n:'gem',c:'or'},'Значок в профиле','Уникальный значок рядом с именем')+
-    row({n:'chat',c:'bl'},'Анимированные аватары','Живые аватары в чатах')+
-    row({n:'lock',c:'gr'},'Конфиденциальные чаты','Чаты с автозащитой'))}
-  ${has?`<button class="st-btn ghost" data-st-act="premium-on">${ico('check','s')}Активен</button>`:`<button class="st-btn" data-st-act="premium">${ico('gem','s')}Подключить</button>`}
-  <p class="st-note">Для ID 0 и 1 Premium бесплатный.</p>`}};
-P['root-walls']={t:'Обои для чата',h:()=>{const W=[['#0b1015','Стандарт'],['#1a1030','Абрикос','#7c3aed'],['#101a2e','Аура','#38bdf8'],['#1f1424','Туманность','#ec4899'],['#12211d','Хвоя','#34d399']];
-  const cur=LS.get('msPref_wall','#0b1015');
-  return `<p class="st-lead">Фон списка чатов и разговоров — выбери то, что приятно глазу.</p>
-  <div class="st-switch-wrap">${W.map(([c,n])=>`<button class="st-mini${c===cur?' on':''}" data-st-wall="${c}"><span class="w"><span class="bub">Привет!</span><span class="bub me">Привет!</span></span><span class="nm">${n}</span></button>`).join('')}</div>
-  <p class="st-note">Ещё обои — в Mundora Premium.</p>`}};
+    tg('vol','Автозапуск видео','Видео играет само при прокрутке','p_vid'))}
+  <p class="st-note">Системный режим уменьшения движения имеет приоритет.</p>`};
+P['root-store']={t:'Хранилище',h:()=>`<p class="st-lead">Временные копии скачанных файлов хранятся в памяти открытой страницы.</p>
+  ${card(info('archive','Занято в этом сеансе',sizeLabel(cached()))+
+    info('file','Файлов в памяти',Object.keys(MS.got).length))}
+  <button class="st-btn danger" data-st-act="clear-cache" ${cached()?'':'disabled'}>${ico('trash','s')}Очистить кэш файлов</button>
+  <p class="st-note">Сообщения, оригиналы в чатах и файлы на устройстве сохранятся.</p>`};
 
-const ST={stack:['root']};
-function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.createElement('div');e.id='msSet';e.className='ms-set';
-  e.innerHTML=`<div class="st-nav"><button class="st-back" data-st-back>${ico('left')}</button><span class="st-title"></span></div><div class="st-pages"></div>`;
+
+P['root-lang']={t:'Формат даты и времени',h:()=>{
+  const cur=LS.get('msPref_lang','Русский');
+  return `<p class="st-lead">Выбери формат дат и времени в переписках. Интерфейс останется на русском.</p>
+  ${card(Object.entries(msLocales).map(([l,locale])=>`<button class="st-row${l===cur?' sel':''}" aria-pressed="${l===cur}" data-st-lang="${l}"><span class="st-tx">${l}<small>${new Date().toLocaleString(locale,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</small></span><span class="st-radio"></span></button>`).join(''))}`}};
+P['root-prem']={t:'Mundora Premium',h:()=>`<div class="st-hero">
+  <span class="st-prem-name">Mundora Premium</span>
+  <span class="st-prem-sub">${USR.premium?'Подписка активна':'Подключение подписки пока недоступно.'}</span></div>
+  ${label('Доступно сейчас')}${card(row('image','Обои для чата','Шесть цветовых тем','root-walls')+row('spark','Анимации','Настроить эффекты','root-power'))}`};
+P['root-walls']={t:'Обои для чата',h:()=>`<p class="st-lead">Выбери фон для списка чатов и переписок. Цвет твоих сообщений тоже изменится.</p>
+  <div class="st-wallgrid">${msThemes.map(theme=>{
+    const [key,name,,bubble]=theme,on=key===msTheme()[0];
+    return `<button class="st-mini${on?' on':''}" aria-pressed="${on}" aria-label="${name}" data-st-wall="${key}" style="--swatch:${msSky(theme)};--reply:${bubble}">
+      <span class="w"><span class="st-sample">На связи?</span><span class="st-sample me">Да, привет!</span></span><span class="nm">${name}${ico('check','s')}</span></button>`;
+  }).join('')}</div>`};
+
+const ST={stack:['root'],index:-1};
+function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.createElement('div');e.id='msSet';e.className='ms-set';e.setAttribute('role','dialog');e.setAttribute('aria-labelledby','stTitle');
+  e.innerHTML=`<div class="st-nav"><button class="st-back" data-st-back>${ico('left')}</button><span id="stTitle" class="st-title" aria-live="polite"></span></div><div class="st-pages"></div>`;
   m.appendChild(e);
-  e.addEventListener('click',ev=>{
+  e.addEventListener('profile-updated',()=>{if(e.classList.contains('on'))stRender('refresh')});
+  e.addEventListener('submit',ev=>{
+    if(ev.target.id!=='stFolderForm')return;
+    ev.preventDefault();
+    const form=new FormData(ev.target),n=form.get('title').trim(),ids=form.getAll('chat');
+    const folders=LS.get('msFolders',[]);
+    if(!n||quickFolders.includes(n)||n==='Все'||folders.some((f,i)=>i!==ST.index&&(f.n||f)===n))return toast('Выбери другое название','x');
+    if(!ids.length)return toast('Выбери хотя бы один чат','x');
+    const item={n,ids,c:'#8b5cf6'};
+    if(ST.index>=0)folders[ST.index]=item;else folders.push(item);
+    LS.set('msFolders',folders);msListPaint();stBack();
+  });
+  e.addEventListener('click',async ev=>{
+    const edit=ev.target.closest('[data-edit]');
+    if(edit){ST.index=+edit.dataset.edit;stGo('folder-edit');return}
     const b=ev.target.closest('[data-st-back]');if(b){stBack();return}
     const p=ev.target.closest('[data-st-page]');if(p){stGo(p.dataset.stPage);return}
-    const cy=ev.target.closest('[data-st-cycle]');if(cy){const k=cy.dataset.stCycle,opts=cy.dataset.opts.split('|');const cur=String(LS.get('msPref_c_'+k,opts[0]));const nx=opts[(opts.indexOf(cur)+1)%opts.length];LS.set('msPref_c_'+k,nx);const em=cy.querySelector('em');if(em)em.textContent=nx;toast(k==='vib'?(nx==='Без вибрации'?'Вибрация выключена':'Вибрация: '+nx):nx,'check');return}
-    if(ev.target.closest('[data-st-bl]')){const n=LS.get('msPref_blacklist',[]).length;toast(n?('В чёрном списке: '+n+' чел.'):'Чёрный список пуст','dislike');return}
-    if(ev.target.closest('[data-st-act=bl-list]')){const L=LS.get('msPref_blacklist',[]);toast(L.length?('В чёрном списке: '+L.length+' чел.'):'Чёрный список пуст','dislike');return}
-    if(ev.target.closest('[data-st-ref]')){copyText(location.origin+'/?ref='+USR.id);toast('Ссылка приглашения скопирована','copy');return}
-    const l=ev.target.closest('[data-st-lang]');if(l){LS.set('msPref_lang',l.dataset.stLang);stGo('root-lang',1);return}
-    const w=ev.target.closest('[data-st-wall]');if(w){msPrefStore('wall',w.dataset.stWall);$$('.ms-set .st-mini').forEach(x=>x.classList.toggle('on',x===w));toast('Обои обновлены','check');return}
+    const cy=ev.target.closest('[data-st-cycle]');if(cy){const k=cy.dataset.stCycle,opts=cy.dataset.opts.split('|');const cur=String(LS.get('msPref_c_'+k,opts[0]));const nx=opts[(opts.indexOf(cur)+1)%opts.length];LS.set('msPref_c_'+k,nx);const em=cy.querySelector('em');if(em)em.textContent=nx;if(k==='snd_msg')msBeep();
+      if(k==='ring_call'&&nx!=='Без звука'){
+        const notes=nx==='Волна'?[440,554,660,880,660]:nx==='Импульс'?[988,740,988]:[659,784,988,784,1319];
+        notes.forEach((f,i)=>setTimeout(()=>callBeep(f),i*160));
+      }
+      if(k.startsWith('vib_')&&nx!=='Без вибрации')navigator.vibrate?.(nx==='Сильная'?210:50);
+      return}
+    const l=ev.target.closest('[data-st-lang]');if(l){LS.set('msPref_lang',l.dataset.stLang);msListPaint();if(MS.c)msPaintMsgs();stGo('root-lang',1);return}
+    const w=ev.target.closest('[data-st-wall]');if(w){msPrefStore('wall',w.dataset.stWall);$$('.ms-set .st-mini').forEach(x=>{x.classList.toggle('on',x===w);x.setAttribute('aria-pressed',String(x===w))});toast('Обои обновлены','check');return}
+    const preset=ev.target.closest('[data-folder]');
+    if(preset){const F=LS.get('msFolders',[]);F.push({n:preset.dataset.folder,c:'#6887ee'});LS.set('msFolders',F);msListPaint();stGo('root-folders',1);return}
     const a=ev.target.closest('[data-st-act]');if(a){const act=a.dataset.stAct;
-      if(act==='reset-traffic'){MS.dl={};toast('Счётчики трафика сброшены','check')}
-      if(act==='clear-cache'){try{caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}catch(e){}toast('Кэш очищен','check')}
-      if(act==='add-folder'){const nm=prompt('Название папки');if(nm&&nm.trim()){const F=LS.get('msFolders',[]);F.push({n:nm.trim().slice(0,24),c:'#8b5cf6'});LS.set('msFolders',F);stGo('root-folders',1)}}
-      if(act==='del-folder'){const i=+a.dataset.i;const F=LS.get('msFolders',[]);F.splice(i,1);LS.set('msFolders',F);stGo('root-folders',1)}
-      if(act==='edit-profile'){stClose();closeSheet();pfEdit();return}
-      if(act==='tg-link'){stClose();ACT['tg-link']();return}
-      if(act==='st-confirm-sessions'){toast('Другие сеансы завершены','check');return}
-      if(act==='premium'){LS.set('msPref_premium',1);toast('Premium подключён','gem');stGo('root-prem',1)}
-      if(act==='premium-on')toast('Premium уже активен','gem');return}});
-  e.addEventListener('change',ev=>{const t=ev.target.closest('[data-st-tg]');if(!t)return;
-    const k=t.dataset.stTg;LS.set('msPref_'+k,t.checked);
-    if(k==='motion'||k==='power'){msPrefStore('motion',t.checked);msPrefStore('power',t.checked?60:0);const m=$('.ms-set .st-meter i'),v=$('#stPow');if(v)v.textContent=(t.checked?60:0)+'%';if(m)m.style.width=(t.checked?60:0)+'%'}
-    if(k==='compact')msPrefStore('compact',t.checked);
+      if(act==='reset-traffic'){MS.downloaded=0;stRender('refresh');toast('Счётчик сброшен','check')}
+      if(act==='clear-cache'){MS.got={};if(MS.c)msPaintMsgs();stRender('refresh');toast('Кэш файлов очищен','check')}
+      if(act==='copy-id')return copyText(String(USR.id));
+      if(act==='subscribe'){
+        a.disabled=true;
+        try{if(await pushSub(true)){toast('Уведомления включены','check');msListPaint()}}
+        finally{a.disabled=false;if(a.isConnected)stRender('refresh')}
+      }
+      if(act==='del-folder'){const i=+a.dataset.i;const F=LS.get('msFolders',[]);F.splice(i,1);LS.set('msFolders',F);LS.set('msFolderSel','');msListPaint();stGo('root-folders',1)}
+      if(act==='edit-profile'){pfEdit();return}
+    }});
+  e.addEventListener('change',async ev=>{const t=ev.target.closest('[data-st-tg]');if(!t)return;
+    const k=t.dataset.stTg;
+    if(k==='open'){
+      const value=t.checked;
+      t.disabled=true;
+      try{
+        const {profile}=await peopleApi('a=me',{open:value});
+        if(profile?.open!==value)throw new Error('Сервер не подтвердил изменение');
+        USR.open=value;PEOPLE.cache[profile.id]=profile;pfPaint(profile);
+        toast(value?'Профиль открыт':'Профиль закрыт','check');
+      }catch(err){toast(err.message,'x')}
+      finally{t.disabled=false;const current=e.querySelector('[data-st-tg=open]');if(current)current.checked=USR.open!==false}
+      return;
+    }
+    LS.set('msPref_'+k,t.checked);
+    if(k==='power')LS.set('msPref_motion',t.checked);
+    msLook($('#msgr'));
+    if(k.startsWith('c_'))msListPaint();
+    if(k==='saveData'&&MS.c)msPaintMsgs();
+    if(k==='p_vid'||k==='power'||k==='saveData'){
+      if(MSVO)MSVO.disconnect();
+      for(const v of $$('.ms-vid video')){v.pause();v._o=0}
+      msVidObserve();
+    }
     toast(t.checked?'Включено':'Выключено',t.checked?'check':'x')},{passive:true});
   return e}
-function stRender(){const key=ST.stack[ST.stack.length-1],pg=P[key],box=$('.ms-set .st-pages'),nav=$('.ms-set .st-nav');
-  nav.querySelector('.st-back').style.visibility=ST.stack.length>1?'visible':'hidden';
+function stRender(dir='forward'){
+  const key=ST.stack.at(-1),pg=P[key],box=$('.ms-set .st-pages'),nav=$('.ms-set .st-nav');
+  const back=nav.querySelector('.st-back'),root=key==='root';
+  back.innerHTML=ico(root?'x':'left');
+  back.setAttribute('aria-label',root?'Закрыть настройки':'Назад');
   nav.querySelector('.st-title').textContent=pg.t;
-  const prev=box.querySelector('.st-page.on');const page=document.createElement('div');page.className='st-page';page.innerHTML=pg.h();box.appendChild(page);
-  void page.offsetWidth;
-  if(prev){prev.remove()}
-  page.classList.add('on')}
-function stGo(key,rep){ST.dir='fwd';if(rep)ST.stack[ST.stack.length-1]=key;else ST.stack.push(key);stRender()}
-function stBack(){if(ST.stack.length<2){stClose();return}ST.dir='back';ST.stack.pop();stRender()}
-function stClose(){const e=$('#msSet');if(!e)return;e.classList.remove('on');ST.stack=['root']}
-function msSetFull(){const m=$('#msgr');if(!m)return;const e=stEl();e.classList.add('on');ST.stack=['root'];stRender()}
-
+  const prev=box.firstElementChild;
+  if(prev)ST.scroll[prev.dataset.key]=prev.scrollTop;
+  const page=document.createElement('div');
+  page.dataset.key=key;
+  page.className='st-page on '+dir;
+  const pic=art[key];
+  page.innerHTML=(pic?`<div class="st-illustration"><img src="/img/${pic}.webp" alt=""></div>`:'')+pg.h();
+  box.replaceChildren(page);
+  if(root){
+    const find=page.querySelector('input');
+    find.value=ST.query;
+    filterSettings(find);
+    find.oninput=()=>{ST.query=find.value;filterSettings(find)};
+  }
+  page.scrollTop=ST.scroll[key]||0;
+  if(dir!=='refresh')back.focus({preventScroll:true});
+}
+function stGo(key,rep){
+  if(rep){stRender('refresh');return}
+  ST.stack.push(key);
+  history.pushState({msSettings:[...ST.stack],index:ST.index},'');
+  stRender();
+}
+function stBack(){if(history.state?.msSettings)history.back();else stClose()}
+function stClose(){
+  const e=$('#msSet');if(!e?.classList.contains('on'))return;
+  e.classList.remove('on');
+  $('#msTabs').inert=$('#msgr .ms-panes').inert=false;
+  ST.stack=['root'];e.querySelector('.st-pages').replaceChildren();
+  ST.trigger?.focus({preventScroll:true});
+}
+function msSetFull(stack=['root']){
+  if(!$('#msgr'))return;
+  ST.trigger=document.activeElement;ST.query='';ST.scroll={};ST.stack=stack;
+  const e=stEl();e.classList.add('on');
+  $('#msTabs').inert=$('#msgr .ms-panes').inert=true;
+  stRender();
+}
+addEventListener('popstate',ev=>{
+  if(!MS.on)return;
+  const stack=ev.state?.msSettings;
+  if(!Array.isArray(stack)||!stack.every(k=>Object.hasOwn(P,k))){stClose();return}
+  ST.index=ev.state.index;
+  if(!$('#msSet')?.classList.contains('on'))return msSetFull(stack);
+  const dir=stack.length<ST.stack.length?'back':'forward';
+  ST.stack=stack;stRender(dir);
+});
+addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&!$('#sheet.open')&&$('#msSet')?.classList.contains('on')){
+    ev.preventDefault();stBack();
+  }
+});
 Object.assign(ACT,{
-  'ms-settings'(){msSetFull()},
+  'ms-settings'(){history.pushState({msSettings:['root']},'');msSetFull()},
   'ms-set-close'(){stClose()}
 });
 const _msHide=msHide;msHide=function(){stClose();_msHide()};
