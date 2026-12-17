@@ -2474,6 +2474,205 @@ body:has(.msgr.ios.day.on) .sheet:has(#pfName) .in::placeholder{color:#767683}
 body:has(.msgr.ios.on) [data-act=pf-save]{background:#0877eb;color:white;min-height:48px;border-radius:25px}
 @media(prefers-reduced-motion:reduce){.msgr.ios *,.ios-menu,.ios-menu *{transition:none!important;animation:none!important}}
 
+/* Mundora • shared messenger surfaces */
+#msgr.studio{
+ --paper:color-mix(in srgb,var(--base) 64%,#08080d);--group:color-mix(in srgb,var(--paper) 82%,#686886);
+ --muted:#a5a6b8;--line:#c5c6e021;--subtle:#ffffff10;--chrome:#1c1c2abf;
+ --mist:color-mix(in srgb,var(--tone) 11%,transparent);--floor:linear-gradient(180deg,var(--mist),transparent 275px),var(--paper);
+ --tile:color-mix(in srgb,var(--group) 85%,transparent);--edge:#ffffff26;--gleam:#ffffff17;
+ --frost:var(--chrome);--ink:#f7f7ff;--secondary:var(--muted);
+ font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+#msgr.studio.day{--paper:color-mix(in srgb,var(--base) 29%,white);--ink:#191a2d;--group:#fff;--line:#24244c17;--muted:#63667a;--subtle:#2824580b;--chrome:#ffffffe0;--edge:#ffffffdf;--gleam:#ffffff9a;--tile:#fff}
+#msgr.studio.automatic{--paper:#09090e;--group:#1b1b24;--tone:#bda9ff!important;--ms-bubble:linear-gradient(130deg,#8559ec,#5141ce)!important;--ms-sky:radial-gradient(ellipse at 2% 5%,#332552,transparent 58%),radial-gradient(ellipse at 98% 90%,#162d46,transparent 58%),#0c0d1a!important}
+#msgr.studio.automatic.day{--paper:#f5f5fb;--group:white;--tone:#6341c6!important;--ms-sky:radial-gradient(ellipse at 5% 8%,#dfd2fc,transparent 60%),radial-gradient(ellipse at 93% 89%,#b4e6f4,transparent 62%),#edf0ff!important}
+#msgr.studio .ms-side,#msgr.studio .ms-set,#msgr.studio .ms-ng,#msgr.studio:is([data-pane=prof],[data-pane=ginfo]) .ms-main{background:var(--floor)!important;color:var(--ink)}
+#msgr.studio .ms-side .ms-lhead{padding-inline:16px;gap:8px;min-height:64px}
+#msgr.studio .ms-lhead:not(.ms-lsel) h1{font-size:27px;font-weight:730;text-align:left;letter-spacing:-.043em;order:1;padding:0;flex:1}
+#msgr.studio .ms-side .ms-home{order:0}
+#msgr.studio .ms-side .ms-palette{order:2}
+#msgr.studio .ms-side [data-act=ms-newchat]{order:3;background:var(--ms-bubble);box-shadow:inset 0 1px #ffffff57,0 5px 13px var(--mist)}
+#msgr.studio .ms-side .ms-search,#msgr.studio .st-find{background:var(--subtle);box-shadow:inset 0 0 0 1px var(--line);border:0;height:43px;border-radius:20px;color:var(--muted)}
+#msgr.studio .ms-side .ms-search{margin:4px 16px 8px}
+#msgr.studio .ms-side .ms-search:focus-within,#msgr.studio .st-find:focus-within{box-shadow:inset 0 0 0 1.5px var(--tone)}
+#msgr.studio .ms-list{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
+.ms-shortcuts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 12px 12px;scroll-snap-type:x proximity;scroll-padding:12px}
+.ms-shortcuts a{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;flex:none;color:var(--ink);font-size:12px;font-weight:510;transition:transform .19s}
+.ms-shortcuts a:active{transform:scale(.91)}
+.ms-shortcuts a>span+span{max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.ms-orbit{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--line)}
+.ms-orbit.fresh{background:linear-gradient(140deg,#49e1cb 10%,#7861ff 60%,#ff87d8)}
+.ms-orbit.self{background:var(--ms-bubble);color:white;box-shadow:inset 0 1px 2px #ffffff66}
+.ms-orbit.self svg{width:26px;height:26px}
+#msgr .ms-orbit .ms-ava{width:51px;height:51px;border-radius:50%;background-color:var(--group);border:2px solid var(--paper);object-fit:cover}
+.ms-orbit i{position:absolute;bottom:0;right:-2px;border-radius:50%;padding:3px;background:var(--group);display:grid;color:var(--tone)}
+#msgr.studio .ms-ftabs{padding:4px;margin:2px 15px 7px;gap:4px;border-radius:23px;background:var(--subtle);box-shadow:inset 0 0 0 1px var(--line)}
+#msgr.studio .ms-ftab{display:flex;align-items:center;justify-content:center;gap:5px;flex:1 0 auto;font-size:14px;font-weight:550;min-height:35px;background:none;border:0;border-radius:19px;color:var(--muted);padding:4px 12px}
+#msgr.studio .ms-ftab.on{background:var(--group);color:var(--tone);box-shadow:0 1px 5px #0e0e2621,inset 0 1px #ffffff16}
+#msgr.studio .ms-ftab b{background:var(--ms-bubble);color:white;min-width:18px;border-radius:14px;padding:2px 5px;font-size:11px;margin:0}
+#msgr.studio .ms-list .ms-it{padding-inline:16px;color:var(--ink);margin:0;border:0}
+#msgr.studio .ms-list .ms-itx:before{display:none}
+#msgr.studio .ms-list .ms-it+.ms-it:after{content:'';position:absolute;top:0;left:88px;right:16px;height:.5px;background:var(--line)}
+#msgr.studio .ms-list .ms-it:active,#msgr.studio .ms-list .ms-it:is(.on,.sel){background:var(--mist)}
+#msgr.studio .ms-list .ms-it .ms-r1 b{font-weight:640;letter-spacing:-.02em}
+#msgr.studio .ms-list .ms-it .ms-r2>span,#msgr.studio .ms-list .ms-tm{color:var(--muted)}
+#msgr.studio .ms-list .ms-it:has(.ms-ub:not(.mut)) .ms-tm,#msgr.studio .ms-list .ms-on{color:var(--tone)}
+#msgr.studio .ms-list .ms-it .ms-ub:not(.mut),#msgr.studio .ms-fav{background:var(--ms-bubble)!important}
+#msgr.studio .ms-list .ms-it .ms-ub{min-width:23px;height:23px;display:grid;place-items:center;font-size:13px;font-weight:650}
+#msgr.studio .ms-list .ms-ava{background-color:var(--mist)}
+#msgr.studio .ms-list .ms-archi{background:linear-gradient(145deg,#77bcfa,#4671d9);color:white}
+#msgr.studio .ms-tabs{background:linear-gradient(165deg,var(--gleam),transparent 60%),var(--chrome)!important;border:0;box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px #fff3,0 8px 26px #0c0c201f!important}
+#msgr.studio .ms-tabs button{color:var(--ink);font-weight:550}
+#msgr.studio .ms-tabs button.on{color:var(--tone)!important}
+#msgr.studio .ms-tabs .ms-drop{background:var(--tint)}
+#msgr.studio .ms-tabs .ms-badge{background:#e53e64;color:white}
+@media(max-height:540px){.ms-shortcuts{display:none}#msgr.studio .ms-side .ms-lhead{min-height:47px}#msgr.studio .ms-side .ms-search{height:36px;margin-block:1px}}
+@media(max-width:370px){#msgr.studio .ms-lhead:not(.ms-lsel) h1{font-size:21px}#msgr.studio .ms-side .ms-lhead{padding-inline:10px;gap:5px}#msgr.studio .ms-ftab{padding-inline:8px;font-size:13px}}
+/* Appearance preview uses the same wallpaper and message metrics as chat. */
+#msgr.studio{--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='180' viewBox='0 0 196 180'%3E%3Cg fill='none' stroke='white' stroke-width='1.3' stroke-linejoin='round'%3E%3Cg transform='translate(43 37) rotate(-30)'%3E%3Ccircle r='13'/%3E%3Cellipse rx='24' ry='5'/%3E%3C/g%3E%3Cpath d='M128 49q-1 13-13 14 12 1 13 14 2-13 14-14-12-2-14-14ZM155 133l9-10 9 10-9 12ZM83 103q-1 7-8 8 7 0 8 8 1-8 8-8-7-1-8-8ZM26 135a12 12 0 1 0 17 16 15 15 0 0 1-17-16Z'/%3E%3Ccircle cx='167' cy='17' r='3'/%3E%3Ccircle cx='20' cy='89' r='2'/%3E%3Ccircle cx='98' cy='19' r='1'/%3E%3Ccircle cx='109' cy='158' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+#msgr.studio[data-pattern=stars]{--pattern:radial-gradient(circle at 30% 16%,white 1px,transparent 1.6px),radial-gradient(circle at 80% 73%,white 1.5px,transparent 2px)}
+#msgr.studio[data-pattern=plain]{--pattern:none}
+#msgr.studio[data-pane=chat] .ms-main:before,#msgr.studio .st-demo:before{content:'';position:absolute;inset:0;pointer-events:none;background:var(--pattern);opacity:.12}
+#msgr.studio[data-pattern=stars] :is(.ms-main,.st-demo):before{background-size:39px 47px,87px 73px;opacity:.24}
+#msgr.studio.day :is(.ms-main,.st-demo):before{filter:invert(1);opacity:.08}
+#msgr.studio .ms-msgs .mb:not(.bare,.rd),#msgr.studio .st-demo>div{font-size:var(--reading);border-radius:var(--corner);line-height:1.32;box-shadow:0 1px 3px #09092510;border:none}
+#msgr.studio .ms-msgs .mb.me:not(.bare,.rd),#msgr.studio .st-demo>div+div{background:var(--ms-bubble);border-bottom-right-radius:6px;color:white}
+#msgr.studio .ms-msgs .mb.th:not(.bare,.rd),#msgr.studio .st-demo>div:first-child{background:var(--group);border-bottom-left-radius:6px;color:var(--ink)}
+#msgr.studio .ms-msgs .mb.th .ms-rq{background:var(--mist);border-left-color:var(--tone);color:var(--ink)}
+#msgr.studio .ms-msgs .mb.th :is(.ms-rq b,.ms-fw,.ms-vplay,.ms-name){color:var(--tone)}
+#msgr.studio .ms-msgs .mb.th:not(.bare,.rd) :is(.ms-mt,.ms-vw small){color:var(--muted)}
+#msgr.studio .ms-main .ms-msgs{gap:4px}
+#msgr.studio .ms-main .ms-ch .ms-cht{border-radius:27px}
+#msgr.studio .ms-main .ms-comp .ms-send{background:var(--ms-bubble)!important}
+#msgr.studio .ms-day span{font-size:12px;font-weight:580;border-radius:20px;padding:5px 12px;background:#1a193a88}
+#msgr.studio .ms-main :is(.ms-rbar,.ms-pin,.ms-bcmds){background:var(--chrome)!important;border-radius:19px;color:var(--ink)}
+#msgr.studio .ms-main :is(.ms-rbar,.ms-pin) :is(button,b,span){color:var(--ink)}
+#msgr.studio .ms-main :is(.ms-rbar,.ms-pin) small{color:var(--tone)}
+/* Settings, profile and shared controls */
+#msgr.studio .ms-set .st-nav{background:color-mix(in srgb,var(--paper) 76%,transparent)!important;color:var(--ink);box-shadow:none;border:0}
+#msgr.studio .ms-set .st-title{font-weight:660;letter-spacing:-.02em;color:var(--ink)}
+#msgr.studio .ms-set :is(.st-back,.st-find input,.st-row,.st-me,.st-mini .nm){color:var(--ink)}
+#msgr.studio .ms-set :is(.st-find input,.ms-search input)::placeholder{color:var(--muted)}
+#msgr.studio .ms-set :is(.st-card,.st-mini,.st-folder){background:var(--group);border-radius:24px;border:0;box-shadow:0 2px 6px #10102a05,inset 0 0 0 1px var(--line)}
+#msgr.studio .ms-set .st-row{min-height:54px;font-size:16px;font-weight:475;padding:10px 15px;position:relative;gap:12px}
+#msgr.studio .ms-set .st-card .st-row+.st-row{border:0}
+#msgr.studio .ms-set .st-card .st-row+.st-row:before{display:block;position:absolute;content:'';inset:0 14px auto 58px;height:.5px;background:var(--line)}
+#msgr.studio .ms-set .st-label{font-size:13px;font-weight:600;letter-spacing:.015em;margin:19px 14px 8px}
+#msgr.studio .ms-set :is(.st-profile small,.st-label,.st-row em,.st-note,.st-tx small,.st-lead,.st-me small){color:var(--muted)}
+#msgr.studio .ms-set .st-row .st-ic{width:32px;height:32px;flex:none;border-radius:10px}
+#msgr.studio .ms-set .st-row:active{background:var(--mist)}
+#msgr.studio .ms-set .st-tg input:checked+i{background:#27b876}
+#msgr.studio .ms-set .st-tg i{background:#83819860}
+#msgr.studio .ms-set .st-profile:not([hidden]){display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:8px 0 1px;border:0;color:var(--ink);background:none;box-shadow:none;isolation:isolate;border-radius:0}
+#msgr.studio .ms-set .st-profile .avatar{width:91px;height:91px;background:var(--group);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--tone),0 9px 24px var(--tint)}
+#msgr.studio .ms-set .st-profile .st-orbit{position:absolute;width:250px;height:158px;object-fit:contain;opacity:.34;transform:rotate(-13deg);top:-10px;left:50%;margin:0 0 0 -125px;z-index:-1}
+#msgr.studio .ms-set .st-profile .st-tx{align-items:center;gap:2px;max-width:95%}
+#msgr.studio .ms-set .st-profile b{font-size:23px;letter-spacing:-.035em;font-weight:690}
+#msgr.studio .st-account-link{background:var(--mist);padding:7px 12px 7px 17px;border-radius:20px;font-size:14px;font-weight:550;display:flex;align-items:center;gap:3px;color:var(--tone);margin-top:7px}
+#msgr.studio .ms-set .st-illustration{background:radial-gradient(ellipse closest-side,var(--tint),transparent)}
+#msgr.studio .ms-set [data-key=root-power] .st-card:last-of-type .st-row{min-height:66px}
+#msgr.studio .ms-set [data-key=root-power] .st-row:nth-child(2) .st-ic{--light:#ff91b5;--deep:#cc3671}
+#msgr.studio .ms-set [data-key=root-power] .st-row:nth-child(3) .st-ic{--light:#f5c158;--deep:#ec7c27}
+#msgr.studio .ms-set [data-key=root-power] .st-row:nth-child(4) .st-ic{--light:#60baff;--deep:#2174d1}
+#msgr.studio .ms-set [data-key=root-power] .st-row:nth-child(5) .st-ic{--light:#43dec1;--deep:#03956a}
+#msgr.studio .ms-set [data-key=root-power] .st-row:nth-child(6) .st-ic{--light:#ff817a;--deep:#e5393a}
+#msgr.studio .st-demo{display:flex;flex-direction:column;position:relative;overflow:hidden;padding:22px 13px;background:var(--ms-sky);border-radius:26px;gap:10px;box-shadow:inset 0 0 0 1px var(--line)}
+#msgr.studio .st-demo>div{align-self:flex-start;max-width:96%;padding:9px 12px;position:relative}
+#msgr.studio .st-demo>div+div{align-self:flex-end}
+#msgr.studio .st-demo small{opacity:.79;font-size:11px;white-space:nowrap;display:inline-flex;align-items:center;vertical-align:bottom;gap:2px}
+#msgr.studio .st-demo small svg{width:14px;height:14px}
+#msgr.studio .ms-set .st-system{margin:0 0 5px;min-height:44px;background:var(--group);border-radius:25px;padding:9px 12px;font-size:15px}
+#msgr.studio .ms-set .st-system[aria-pressed=true]{color:var(--tone);background:var(--tint)}
+#msgr.studio .ms-set .st-wallgrid{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:6px 4px;scroll-padding:4px;position:relative}
+#msgr.studio .ms-set .st-mini{flex:0 0 116px;scroll-snap-align:start;border-radius:19px;overflow:hidden;padding:0}
+#msgr.studio .ms-set .st-mini.on{box-shadow:0 0 0 2px var(--tone)}
+#msgr.studio .ms-set .st-mini .w{height:85px;padding:8px}
+#msgr.studio .ms-set .st-mini .nm{font-size:13px;padding:9px;white-space:nowrap}
+#msgr.studio .ms-set .st-mini .st-sample{font-size:10px;white-space:nowrap;color:white}
+#msgr.studio .ms-set .st-mini.light .st-sample:not(.me){color:#23263a}
+#msgr.studio .ms-set .st-mini .nm svg{color:var(--tone)}
+.st-colors,.st-patterns{display:flex;align-items:center;justify-content:space-between;border-radius:25px;padding:6px 8px;background:var(--group)}
+.st-colors button,.st-patterns button,.st-reset{position:relative;cursor:pointer;background:none;border:0;color:var(--ink);font:inherit;font-weight:550;min-height:44px;flex:1;padding:0}
+.st-colors button{display:grid;place-items:center}
+.st-colors button:before{content:'';background:var(--chip);width:min(7.7vw,34px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 1px #ffffff42}
+.st-colors button[aria-pressed=true]:before{box-shadow:0 0 0 2px var(--group),0 0 0 4px var(--tone)}
+.st-colors button svg{position:absolute;color:white}
+.st-colors button[aria-pressed=false] svg{visibility:hidden}
+.st-patterns{padding:4px}
+.st-patterns button{min-height:38px;font-size:14px;border-radius:21px}
+.st-patterns button[aria-pressed=true]{color:var(--tone);background:var(--mist)}
+.st-slider{display:block;padding:14px 17px 6px;font-size:15px}
+.st-slider span{display:flex;justify-content:space-between}
+.st-slider output{color:var(--tone);font-variant-numeric:tabular-nums}
+.st-slider input{display:block;width:100%;margin:0;height:36px;accent-color:var(--tone)}
+.st-reset{display:block;width:100%;margin-top:12px;color:var(--tone);font-size:15px}
+#msgr.studio .ms-pfs :is(.tgp-a,.tgp-info,.pfg-tabs,.ms-grp){background:var(--tile)!important;color:var(--ink);border-radius:20px;border:1px solid var(--line);box-shadow:none}
+#msgr.studio .ms-pfs .tgp:not(.has-cov){background:radial-gradient(ellipse at 30% 0%,#846dc7,transparent 71%),linear-gradient(145deg,#394577,#201b40);border-radius:30px}
+#msgr.studio .ms-pfs :is(.tgp-row b,.ms-row,.pfg-tabs button){color:var(--ink)}
+#msgr.studio .ms-pfs :is(.tgp-row small,.pfg-hint,.ms-row small){color:var(--muted)}
+#msgr.studio .ms-pfs :is(.tgp-a .i,.pfg-tabs button.on){color:var(--tone)}
+#msgr.studio .ms-pfs .pfg-t{background:radial-gradient(ellipse at 50% 40%,var(--gl,var(--tint)),transparent 75%),var(--group);border:1px solid var(--line);color:var(--ink)}
+#msgr.studio .ms-pfs .pfg-grid{gap:12px}
+#msgr.studio .ms-ng :is(.ms-ngt,.ms-grp,.ms-ngchips,.ms-ngh .ib){color:var(--ink);background:var(--group)!important;border-color:var(--line);box-shadow:none}
+#msgr.studio .ms-ng :is(input,textarea,.ms-r1 b,.ms-ngi){color:var(--ink)}
+#msgr.studio .ms-ng :is(input,textarea)::placeholder{color:var(--muted)}
+#msgr.studio .ms-ng .ms-ngnext{background:var(--ms-bubble)}
+#msgr.studio .ms-ng :is(.ms-r2 span,.ms-nghint,.ms-sec){color:var(--muted)}
+#msgr.studio .ms-ng .ms-ngck{border-color:var(--muted)}
+#msgr.studio .ms-ng .sel .ms-ngck{background:var(--ms-bubble);border-color:transparent}
+body:has(.msgr.studio.on) :is(#msAtt .ms-a2s,.sheet:has(.gs-grid,.gv)){background:linear-gradient(160deg,#2c2744,#131421 55%)!important;border-radius:32px 32px 0 0;box-shadow:inset 0 1px #fff3}
+#msAtt .ms-a2l{background:#ffffff0d;border-radius:22px}
+#msAtt .ms-a2t{background:#262438cc!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+body:has(.msgr.studio.on) .gs-grid .gs-it{border-radius:21px;background:linear-gradient(150deg,#ffffff14,#ffffff06);box-shadow:inset 0 1px #fff1}
+#cl .cl-bg i:nth-child(1){background:#392984}
+#cl .cl-bg i:nth-child(2){background:#6534ae}
+#cl .cl-bg i:nth-child(3){background:#15566f}
+@media(max-width:360px){#msgr.studio .ms-set .st-row{font-size:15px;padding-inline:11px;gap:9px}#msgr.studio .ms-set .st-row em{font-size:12px}.st-patterns button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ms-shortcuts a{transition:none}}
+#msgr .ms-contact{display:flex;align-items:center;padding-right:14px}
+#msgr .ms-contact+.ms-contact{border-top:.5px solid var(--line)}
+#msgr .ms-contact .ms-it{flex:1;min-width:0}
+#msgr .ms-direct,#msgr .st-edit-now:not([hidden]){display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--mist);color:var(--tone);border:0}
+#msgr .st-edit-now{position:absolute;right:var(--gutter)}
+#msgr .st-account-link svg{transform:rotate(-90deg)}
+#msgr.studio .ms-set .st-slider input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:38px;border:0;background:linear-gradient(to right,var(--tone) var(--fill),var(--line) var(--fill)) center / 100% 5px no-repeat}
+#msgr .st-slider input::-webkit-slider-thumb{height:25px;width:25px;border:1px solid #9992;background:white;box-shadow:0 2px 6px #10102538}
+#msgr .st-slider input::-moz-range-thumb{height:24px;width:24px;background:white;box-shadow:0 2px 6px #10102538}
+#msgr .st-slider input:focus-visible{outline:2px solid var(--tone)}
+#msgr.studio #stFolderForm [name=title]{background:var(--group);border:1px solid var(--line);border-radius:18px;color:var(--ink);font-size:16px}
+#msgr.studio #stFolderForm [name=title]::placeholder{color:var(--muted)}
+#msgr.studio .ms-set .st-rename{color:var(--ink)}
+#msgr.studio .ms-set .st-folder .add{color:var(--tone);background:var(--mist)}
+#msgr.studio .ms-pfs .tgp :is(.tgp-name,.tgp-name b){color:white}
+#msgr.studio .ms-pfs .pfg-t.lq{background:radial-gradient(ellipse at 50% 40%,var(--gl,var(--tint)),transparent 75%),var(--group)!important;box-shadow:inset 0 0 0 1px var(--line)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#msgr.studio .ms-pfs .pfg-t .pfg-n{color:var(--ink)}
+#msgr.studio .ms-ng .ms-ngnext{background:var(--ms-bubble)!important}
+#msgr.studio .ms-ng :is(.ms-empty,.ms-empty b,.ms-ngt b){color:var(--ink)}
+#msgr.studio .ms-ng .ms-ngt small{color:var(--muted)}
+#msgr.studio .ms-side .ms-it{position:relative}
+#msgr.studio .ms-side .ms-sec{color:var(--muted);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+#msgr.studio.ms-compact .ms-list .ms-it+.ms-it:after{left:72px}
+#msAtt .ms-a2g{gap:7px;margin:6px 9px}
+#msAtt .ms-a2g>button{border-radius:16px!important}
+#msAtt .ms-a2g:has(>button:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+#msAtt .ms-a2g:has(>button:nth-child(2):last-child)>button{aspect-ratio:1.28}
+#msAtt .ms-a2cam:not(.oncam),#msAtt .ms-a2tile{background:linear-gradient(135deg,#474063,#302c4a)!important}
+#msAtt .ms-a2tile .i{color:#c8b7ff}
+#msAtt .ms-a2tile b{font-size:16px}
+#msAtt .ms-a2tile small{font-size:13px}
+#msAtt .ms-a2e{font-size:14px;line-height:1.4;opacity:.76}
+#msgr.studio.ios.ms-reduced{--chrome:var(--group)}
+@media(min-height:660px){#msgr .st-demo{position:sticky;top:0;z-index:3}}
+@media(prefers-reduced-transparency:reduce){#msgr.studio{--chrome:var(--group)}}
+@media(min-height:660px){#msgr .st-page[data-key=root-walls]{scroll-padding-top:calc(228px + env(safe-area-inset-top))}}
+#msgr.studio .ms-set .st-demo{isolation:isolate}
+#msgr.studio .ms-set .st-demo:before{z-index:-1}
+#msgr.studio .ms-set .st-mini .w{position:relative}
+#msgr.studio .ms-set .st-profile .st-orbit{top:-18px}
+#msgr.studio .ms-set .st-profile .st-tx{padding-top:4px}
+#msgr.studio .ms-set .st-row[hidden],#msgr .ms-set .st-edit-now[hidden]{display:none}
+#msgr.studio .ms-side .ms-it:focus-visible,#msgr .ms-shortcuts a:focus-visible{outline:2px solid var(--tone);outline-offset:-2px}
+
 </style>
 </head>
 <body>
@@ -3628,7 +3827,14 @@ msDark.addEventListener?.('change',()=>{
 const msTheme=()=>{const saved=LS.get('msPref_wall','');return msThemes.find(t=>t[0]===saved)||msThemes[msIPhone?(msDark.matches?1:2):0]};
 const msThemeLabel=()=>msIPhone&&!LS.get('msPref_wall','')?'Как на iPhone':msTheme()[1];
 const msSky=([base,,glow])=>`radial-gradient(ellipse at 5% 0%,${glow},transparent 70%),radial-gradient(ellipse at 100% 100%,${glow}77,transparent 58%),${base}`;
+const msAccents=['','#6750d4','#126ac8','#06796b','#b53267','#b44b18','#404656'];
+const msAccentNames=['По теме','Ирис','Синий','Малахит','Ягода','Терракота','Графит'];
 function msLook(app){
+  app.classList.add('studio');
+  const bounded=(key,lo,hi,d)=>Math.min(hi,Math.max(lo,Number(LS.get('msPref_'+key,d))||d));
+  app.style.setProperty('--reading',bounded('reading',14,22,17)+'px');
+  app.style.setProperty('--corner',bounded('corner',8,26,20)+'px');
+  app.dataset.pattern=['orbit','stars','plain'].includes(LS.get('msPref_pattern',''))?LS.get('msPref_pattern',''):'orbit';
   app.classList.toggle('ios',msIPhone);
   app.classList.toggle('automatic',msIPhone&&!LS.get('msPref_wall',''));
   const theme=msTheme(),pref=(k,d)=>LS.get('msPref_'+k,d);
@@ -3639,6 +3845,12 @@ function msLook(app){
   app.style.setProperty('--tint',theme[4]+'23');
   app.classList.toggle('day',!!theme[5]);
   app.style.setProperty('--ms-bubble',`linear-gradient(140deg,${theme[3]},${theme[3]}dc)`);
+  const accent=msAccents[pref('hue',0)]||'';
+  if(accent)app.style.setProperty('--ms-bubble',`linear-gradient(145deg,${accent},color-mix(in srgb,${accent},#120e42 18%))`,'important');
+  if(msIPhone&&!pref('wall','')){
+    app.style.setProperty('--tone',theme[5]?'#6341c6':'#bca7ff');
+    app.style.setProperty('--tint',theme[5]?'#7552cc19':'#a788ff29');
+  }
   app.classList.toggle('ms-private-list',!pref('preview',true));
   app.classList.toggle('ms-compact',!!pref('compact',false));
   document.body.classList.toggle('ms-quiet-calls',!!pref('power',0)||!pref('p_call',true));
@@ -3685,7 +3897,7 @@ function msHide(){const m=$('#msgr');MS.on=false;document.body.classList.remove(
 function msDrawSide(){const s=$('#msSide');if(!s)return;const ct=MS.tab==='contacts';
   if(MS.sel&&MS.sel.size&&ct)MS.sel.clear();const sel=MS.sel&&MS.sel.size;
   s.innerHTML=`${sel?msSelBar():MS.arch&&!ct?`<div class="ms-lhead"><button class="ib lq" data-act="ms-arch-x" title="Назад">${ico('left')}</button><h1>Архив</h1></div>`:`<div class="ms-lhead"><button class="ib ms-home" data-act="ms-exit" title="На сайт Mundora">${ico('home')}</button><h1>${ct?'Контакты':'Чаты'}</h1>${ct?'':`<button class="ib ms-palette" title="Темы чатов" data-act="ms-themes">${ico('palette')}</button>`}<button class="ib" data-act="ms-newchat" title="Новый чат">${ico('edit')}</button></div>`}
-    <label class="ms-search">${ico('search','s')}<input id="msQ" type="search" aria-label="Поиск" placeholder="${ct?'Ник или ID человека':'Поиск людей и чатов'}" value="${esc(MS.q)}" autocomplete="off"></label>
+    <label class="ms-search">${ico('search','s')}<input id="msQ" enterkeyhint="search" type="search" aria-label="Поиск" placeholder="${ct?'Ник или ID человека':'Поиск людей и чатов'}" value="${esc(MS.q)}" autocomplete="off"></label>
     <div class="ms-list" id="msList">${ct?msContactsHTML():msListHTML()}</div>`;
   const q=$('#msQ');let t;q.addEventListener('input',()=>{MS.q=q.value;clearTimeout(t);t=setTimeout(msSearch,250)});if(MS.q)msSearch()}
 const msPvNice=pv=>{pv=String(pv||'');if(/^📍 /.test(pv))return '📍 Геопозиция';const r=/^👤 ([^\n]+)/.exec(pv);if(r)return '👤 Контакт: '+r[1].replace(/<[^>]*>/g,'').replace(/\s+https?:.*$/,'');return pv};
@@ -3705,6 +3917,21 @@ function msFolders(){
 function msInFolder(c,f){
   return !f|| (Object.hasOwn(msFolderRules,f.name)?msFolderRules[f.name](c):!f.ids||f.ids.includes(c.c));
 }
+function msShortcuts(){
+  if(MS.q||MS.arch||MS.sel?.size||!MS.me||!LS.get('msPref_shortcuts',true))return '';
+  const archive=new Set(msArchL()),hidden=msHid(),pins=new Set(msPins());
+  const shown=msVisibleChats(MS.chats).filter(c=>!archive.has(c.c)&&!(hidden[c.c]>=(c.t||0))&&(c.g||MS.peers[c.p])&&String(c.p)!==String(MS.me));
+  if(!shown.length||msFolders().some(f=>f.id===String(LS.get('msFolderSel',''))))return '';
+  const saved=MS.chats.find(c=>String(c.p)===String(MS.me));
+  const allowSaved=LS.get('msPref_c_dm',true)&&(!saved||!archive.has(saved.c)&&!(hidden[saved.c]>=(saved.t||0)));
+  const recent=shown.filter(c=>pins.has(c.c)).concat(shown.filter(c=>!pins.has(c.c))).slice(0,9);
+  return `<nav class="ms-shortcuts" aria-label="Быстрый доступ">
+    ${allowSaved?`<a href="#msg-${MS.me}"><span class="ms-orbit self">${ico('notes')}</span>Избранное</a>`:''}
+    ${recent.map(c=>{
+      const p=MS.peers[c.p],name=esc(c.g?.title||p?.name||'Чат');
+      return `<a href="#msg-${c.g?c.c:c.p}" aria-label="${name}"><span class="ms-orbit${c.u?' fresh':''}">${c.g?msGAva(c.g):msAva(p)}${pins.has(c.c)?'<i>'+ico('pin','s')+'</i>':''}</span><span>${name}</span></a>`;
+    }).join('')}</nav>`;
+}
 function msListHTML(){
   let tabs='';
   if(MS.tab==='chats'&&!MS.arch&&!MS.q&&MS.chats.length){
@@ -3713,10 +3940,10 @@ function msListHTML(){
     const unread=msVisibleChats(MS.chats).filter(c=>c.u&&!A.has(c.c)&&!(H[c.c]>=c.t));
     tabs='<div class="ms-ftabs">'+[{name:'Все',id:''},...F].map(f=>{
       const count=f.name==='Новые'?unread.length:0;
-      return `<button class="ms-ftab${sel===f.id?' on':''}" aria-pressed="${sel===f.id}" data-act="ms-folder" data-i="${esc(f.id)}">${esc(f.name==='Новые'?'Непрочитанные':f.name)}${count?`<b>${count}</b>`:''}</button>`;
+      return `<button class="ms-ftab${sel===f.id?' on':''}" aria-pressed="${sel===f.id}" data-act="ms-folder" data-i="${esc(f.id)}">${esc(f.name)}${count?`<b>${count}</b>`:''}</button>`;
     }).join('')+'</div>';
   }
-  return (MS.q?'':pushCard())+tabs+msListHTML0();
+  return (MS.q?'':pushCard())+msShortcuts()+tabs+msListHTML0();
 }
 function msListFiltered(L){
   const folder=msFolders().find(f=>f.id===String(LS.get('msFolderSel','')));
@@ -3744,7 +3971,7 @@ function msListHTML0(){const q=MS.q.trim().toLowerCase();
       <div class="ms-r2"><span>${mine?'<em>Вы: </em>':''}${esc(msPvNice(c.pv))}</span>${c.u?`<b class="ms-ub${LS.get('msMute_'+c.c,false)?' mut':''}">${c.u}</b>`:pin}</div></div></a>`}).join('')}
 function msContactsHTML(){const ids=[...new Set(MS.chats.filter(c=>c.p!=null).map(c=>String(c.p)))].filter(id=>id!==String(MS.me));const L=ids.map(id=>MS.peers[id]).filter(p=>p&&(!MS.q||[p.name,p.id,p.un].join(' ').toLowerCase().includes(MS.q.trim().toLowerCase()))).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
   return `<a class="ms-it" href="#msg-${MS.me}"><span class="ms-avw"><span class="ms-ava ms-fav">${ico('notes')}</span></span><div class="ms-itx"><div class="ms-r1"><b>Избранное</b></div><div class="ms-r2"><span>заметки и файлы для себя</span></div></div></a>`
-    +(L.length?`<div class="ms-sec">Мои контакты</div>`+L.map(p=>{const on=MS.on2[p.id]&&MS.on2[p.id].on;return `<a class="ms-it" href="#msgp-${p.id}"><span class="ms-avw">${msAva(p)}${on?'<i class="ms-dot"></i>':''}</span><div class="ms-itx"><div class="ms-r1"><b>${msName(p)}</b></div><div class="ms-r2"><span>${on?'<span class="ms-on">в сети</span>':p.seen?'был(а) '+msWhen(p.seen):'ID '+p.id}</span></div></div></a>`}).join(''):`<div class="ms-empty"><b>Контактов пока нет</b><span>Найди человека по нику или ID сверху</span></div>`)}
+    +(L.length?`<div class="ms-sec">Мои контакты</div>`+L.map(p=>{const on=MS.on2[p.id]&&MS.on2[p.id].on;return `<div class="ms-contact"><a class="ms-it" href="#msgp-${p.id}"><span class="ms-avw">${msAva(p)}${on?'<i class="ms-dot"></i>':''}</span><div class="ms-itx"><div class="ms-r1"><b>${msName(p)}</b></div><div class="ms-r2"><span>${on?'<span class="ms-on">в сети</span>':p.seen?'был(а) '+msWhen(p.seen):'ID '+p.id}</span></div></div></a><a class="ms-direct" href="#msg-${p.id}" aria-label="Написать · ${esc(p.name)}">${ico('chat')}</a></div>`}).join(''):`<div class="ms-empty"><b>Контактов пока нет</b><span>Найди человека по нику или ID сверху</span></div>`)}
 async function msSearch(){const q=MS.q.trim(),box=$('#msList');if(!box)return;box.innerHTML=MS.tab==='contacts'?msContactsHTML():msListHTML();if(q.length<1)return;
   try{const j=await peopleApi('q='+encodeURIComponent(q));if(MS.q.trim()!==q)return;const known=new Set(MS.chats.map(c=>String(c.p)));
     const ppl=j.people.filter(p=>!known.has(String(p.id)));if(!ppl.length){
@@ -3924,9 +4151,9 @@ async function msPost(m,body,c=MS.c,peer=MS.peer){
   msListPaint();
 }
 function msListPaint(){const l=$('#msList');if(l&&!MS.q){
-    const x=l.querySelector('.ms-ftabs')?.scrollLeft||0;
+    const x=l.querySelector('.ms-ftabs')?.scrollLeft||0,rail=l.querySelector('.ms-shortcuts')?.scrollLeft||0;
     l.innerHTML=MS.tab==='contacts'?msContactsHTML():msListHTML();
-    const tabs=l.querySelector('.ms-ftabs');if(tabs)tabs.scrollLeft=x;
+    const tabs=l.querySelector('.ms-ftabs');if(tabs)tabs.scrollLeft=x;const strip=l.querySelector('.ms-shortcuts');if(strip)strip.scrollLeft=rail;
   }msBadge()}
 function msTyping(){const now=Date.now();if(now-MS.lastTy<3000||!MS.c||MS.peer===String(MS.me)||!msCanW()||(msGr(MS.c)||{}).type==='channel')return;MS.lastTy=now;msApi('typing',{c:MS.c}).catch(()=>{})}
 async function msMarkRead(){const c=MS.c,L=MS.msgs[c]||[];if(!c||document.hidden)return;const last=[...L].reverse().find(m=>m.i!=null);if(!last)return;
@@ -4640,7 +4867,7 @@ function msAttTab0(t,B){
   if(t==='gal'&&MD.on()){mdGallery(B);return}
   if(t==='music'&&MD.on()){mdMusic(B);return}
   B.onscroll=null;
-  if(t==='gal'){const R=msRecentMedia('media');MD.items=LOC.slice();B.innerHTML=`<div class="ms-a2g"><button type="button" class="ms-a2cam" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button><button type="button" class="ms-a2tile" data-at="pick" data-k="media">${ico('grid')}<b>Выбрать</b><small>Фото и видео</small></button>${LOC.map(mdTile).join('')}${R.map(({c,m})=>{const v=m.fl.ty.startsWith('video/'),t=TC.get(m.fl.id);return `<button type="button" class="ms-a2it ld${t?'':' blur'}" data-at="sel" data-c="${c}" data-i="${m.i}" data-f="${m.fl.id}" data-v="${v?1:''}" style="background-image:url('${t||m.fl.th||''}')">${v?`<small>${m.fl.d?fdur(m.fl.d):''}</small>`:''}<i></i></button>`}).join('')}</div>${R.length||LOC.length?'':'<p class="ms-a2e">Нажми «Выбрать», чтобы добавить фото и видео с устройства</p>'}`;tcQueue();setTimeout(msAttCam,450)}
+  if(t==='gal'){const R=msRecentMedia('media');MD.items=LOC.slice();B.innerHTML=`<div class="ms-a2g"><button type="button" class="ms-a2cam" aria-label="Камера" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button><button type="button" class="ms-a2tile" data-at="pick" data-k="media">${ico('grid')}<b>Выбрать</b><small>Фото и видео</small></button>${LOC.map(mdTile).join('')}${R.map(({c,m})=>{const v=m.fl.ty.startsWith('video/'),t=TC.get(m.fl.id);return `<button type="button" class="ms-a2it ld${t?'':' blur'}" data-at="sel" data-c="${c}" data-i="${m.i}" data-f="${m.fl.id}" data-v="${v?1:''}" style="background-image:url('${t||m.fl.th||''}')">${v?`<small>${m.fl.d?fdur(m.fl.d):''}</small>`:''}<i></i></button>`}).join('')}</div>${R.length||LOC.length?'':'<p class="ms-a2e">Нажми «Выбрать», чтобы добавить фото и видео с устройства</p>'}`;tcQueue();setTimeout(msAttCam,450)}
   else if(t==='file'){const R=msRecentMedia('doc');B.innerHTML=`<div class="ms-a2l"><button type="button" data-at="pick" data-k="file"><span style="--c:#3e88f7">${ico('file')}</span><div><b>Выбрать файл</b><small>Любой файл до 12 МБ</small></div></button><button type="button" data-at="pick" data-k="raw"><span style="--c:#3e88f7">${ico('grid')}</span><div><b>Фото или видео без сжатия</b><small>Отправить как файл в исходном качестве</small></div></button></div>${R.length?`<div class="ms-a2cap">Недавние файлы</div><div class="ms-a2l">${R.map(({c,m})=>{const ext=((m.fl.n||'').match(/\.([a-z0-9]{1,5})$/i)||[])[1]||'';return `<button type="button" data-at="fwd" data-c="${c}" data-i="${m.i}"><span class="ms-fext" style="--c:${EXTC[ext.toLowerCase()]||'#3e88f7'}">${esc(ext.toUpperCase().slice(0,4)||'FILE')}</span><div><b>${esc(m.fl.n)}</b><small>${fsz(m.fl.sz)} · ${msWhen(m.t)}</small></div></button>`}).join('')}</div>`:''}`}
   else if(t==='music'){const R=msRecentMedia('audio');B.innerHTML=`<div class="ms-a2l"><button type="button" data-at="pick" data-k="audio"><span style="--c:#e93d82">${AT_TABS[4][3]}</span><div><b>Выбрать аудиофайл</b><small>MP3, M4A, WAV, OGG</small></div></button></div>${R.length?`<div class="ms-a2cap">Недавняя музыка</div><div class="ms-a2l">${R.map(({c,m})=>`<button type="button" data-at="fwd" data-c="${c}" data-i="${m.i}"><span class="ms-mpv" role="button" data-at="mprev" data-k="${c}:${m.i}" style="--c:#e93d82">${PLAYI}</span><div><b>${esc(m.fl.n.replace(/\.[a-z0-9]+$/i,''))}</b><small>${fsz(m.fl.sz)}</small></div></button>`).join('')}</div>`:''}`}
   else if(t==='contact'){const ids=[...new Set(MS.chats.map(c=>String(c.p)))].filter(id=>id!==String(MS.me)&&MS.peers[id]&&!MS.peers[id].gone);B.innerHTML=`<label class="ms-a2q lq">${ico('search','s')}<input id="msAtQ" placeholder="Поиск контактов"></label><div class="ms-a2l" id="msAtCt">${ids.map(id=>{const p=MS.peers[id];return `<button type="button" data-at="contact" data-id="${id}">${msAva(p,'sm')}<div><b>${msName(p)}</b><small>ID ${id}</small></div></button>`}).join('')||'<p class="ms-a2e">Пока нет контактов</p>'}</div>`;
@@ -4738,8 +4965,8 @@ function mdAskHTML(what){return `<div class="ms-a2ask"><div class="ce-orb">${wha
 function mdLoad(kind,more){if(!more){MD.items=[];MD.off=0;MD.done=false}if(MD.done)return[];let L=[];try{L=JSON.parse(MundoraMedia.list(kind,MD.off,90))}catch(e){}MD.off+=L.length;if(L.length<90)MD.done=true;MD.items=MD.items.concat(L);return L}
 function mdTile(it){const k=it.k+':'+it.id,t=MD.thumbs[k];return `<button type="button" class="ms-a2it${t?' ld':''}" data-at="mdsel" data-md="${k}" ${t?`style="background-image:url('${t}')"`:''}>${it.k==='v'?`<small>${ico('play','s')}</small>`:''}<i></i></button>`}
 function mdThumbs(L){const need=L.map(it=>it.k+':'+it.id).filter(k=>!MD.thumbs[k]);for(let i=0;i<need.length;i+=24)MundoraMedia.thumbs(need.slice(i,i+24).join(','))}
-function mdGallery(B){const P=mdPerm();if(P.media==='no'){B.innerHTML=`<div class="ms-a2g"><button type="button" class="ms-a2cam" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button><button type="button" class="ms-a2tile" data-at="pick" data-k="media">${ico('grid')}<b>Выбрать</b><small>Фото и видео</small></button></div>${mdAskHTML('media')}`;setTimeout(msAttCam,450);return}
-  const L=mdLoad('media');B.innerHTML=`${P.media==='some'?`<div class="ms-a2part">Открыт доступ только к выбранным фото. <button type="button" data-at="mdask">Изменить</button></div>`:''}<div class="ms-a2g" id="mdGrid"><button type="button" class="ms-a2cam" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button>${L.map(mdTile).join('')}</div>${L.length?'':'<p class="ms-a2e">В галерее пока пусто</p>'}`;mdThumbs(L);setTimeout(msAttCam,450);
+function mdGallery(B){const P=mdPerm();if(P.media==='no'){B.innerHTML=`<div class="ms-a2g"><button type="button" class="ms-a2cam" aria-label="Камера" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button><button type="button" class="ms-a2tile" data-at="pick" data-k="media">${ico('grid')}<b>Выбрать</b><small>Фото и видео</small></button></div>${mdAskHTML('media')}`;setTimeout(msAttCam,450);return}
+  const L=mdLoad('media');B.innerHTML=`${P.media==='some'?`<div class="ms-a2part">Открыт доступ только к выбранным фото. <button type="button" data-at="mdask">Изменить</button></div>`:''}<div class="ms-a2g" id="mdGrid"><button type="button" class="ms-a2cam" aria-label="Камера" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button>${L.map(mdTile).join('')}</div>${L.length?'':'<p class="ms-a2e">В галерее пока пусто</p>'}`;mdThumbs(L);setTimeout(msAttCam,450);
   B.onscroll=()=>{if(AT.tab!=='gal'||MD.done||B.scrollTop+B.clientHeight<B.scrollHeight-400)return;const N=mdLoad('media',1);$('#mdGrid')?.insertAdjacentHTML('beforeend',N.map(mdTile).join(''));mdThumbs(N)}}
 function mdMusic(B){const P=mdPerm();if(!P.audio){B.innerHTML=`<div class="ms-a2l"><button type="button" data-at="pick" data-k="audio"><span style="--c:#e93d82">${AT_TABS[4][3]}</span><div><b>Выбрать аудиофайл</b><small>MP3, M4A, WAV, OGG</small></div></button></div>${mdAskHTML('audio')}`;return}
   const L=mdLoad('audio');B.innerHTML=`<label class="ms-a2q lq">${ico('search','s')}<input id="mdQ" placeholder="Поиск музыки"></label><div class="ms-a2l" id="mdAud">${L.map(it=>`<button type="button" data-at="mdsend" data-md="a:${it.id}"><span class="ms-mpv" role="button" data-at="mprev" data-k="a:${it.id}" style="--c:#e93d82">${PLAYI}</span><div><b>${esc(it.title||it.n)}</b><small>${esc(it.artist&&it.artist!=='<unknown>'?it.artist+' · ':'')}${fdur(it.d||0)} · ${fsz(it.sz)}</small></div></button>`).join('')||'<p class="ms-a2e">Музыки на телефоне не нашлось</p>'}</div>`;
@@ -7880,14 +8107,14 @@ const sections=[
 const art=Object.fromEntries(sections.flatMap(([,items])=>items.map(([id,,,file])=>['root-'+id,file])));
 function profileCard(){
   const name=esc(USR.name||'Мой профиль');
-  return `<button class="st-profile" data-st-page="root-acct"><img class="avatar" src="${esc(avaSrc(USR.avatar))}" alt=""><span class="st-tx"><b>${name}</b><small>${MS.un?'@'+esc(MS.un):'ID '+esc(String(USR.id))}</small><small>Мой аккаунт ›</small></span><img class="st-orbit" src="/img/orbit.webp" alt=""></button>`;
+  return `<button class="st-profile" data-st-page="root-acct"><img class="avatar" src="${esc(avaSrc(USR.avatar))}" alt=""><span class="st-tx"><b>${name}</b><small>${MS.un?'@'+esc(MS.un):'ID '+esc(String(USR.id))}</small><span class="st-account-link">Мой аккаунт ${ico('chev','s')}</span></span><img class="st-orbit" src="/img/orbit.webp" alt=""></button>`;
 }
 P.root={t:'Настройки',h:()=>`
   <label class="st-find">${ico('search','s')}<input type="search" placeholder="Поиск по настройкам" aria-label="Поиск по настройкам" autocomplete="off"></label>
   ${profileCard()}
   ${sections.map(([title,items])=>`<section class="st-group">${label(title)}${card(items.map(([id,n,c,,hint])=>{
     const key='root-'+id;
-    const value=id==='lang'?esc(LS.get('msPref_lang','Русский')):id==='walls'?msThemeLabel():null;
+    const value=id==='lang'?esc(LS.get('msPref_lang','Русский')):id==='walls'?msThemeLabel():id==='power'?(LS.get('msPref_power',false)?'Вкл.':'Выкл.'):null;
     return row({n,c},P[key].t,null,key,value,null,hint);
   }).join(''))}</section>`).join('')}
   <div class="st-extra">
@@ -7940,7 +8167,7 @@ P['root-notify']={t:'Уведомления и звуки',h:()=>{
     (navigator.vibrate?cyc('vol','Вибрация',null,'vib_call',['По умолчанию','Сильная','Без вибрации']):''))}
   <p class="st-note">Нажми на звук, чтобы услышать следующий вариант. Звук фоновых уведомлений задаёт система.</p>`}};
 P['root-chats']={t:'Чаты',h:()=>`<p class="st-lead">Настрой вид переписок и списка чатов.</p>
-  ${card(tg('lists','Компактный список','Больше чатов на экране','compact')+row('image','Обои для чата',null,'root-walls',msThemeLabel()))}
+  ${card(tg('star','Быстрый доступ','Избранное и недавние диалоги','shortcuts',true)+tg('lists','Компактный список','Больше чатов на экране','compact')+row('image','Обои для чата',null,'root-walls',msThemeLabel()))}
   ${label('Показывать в списке')}${card(
     tg('user','Личные чаты',null,'c_dm',true)+
     tg('users','Группы',null,'c_grp',true)+
@@ -8007,18 +8234,40 @@ P['root-prem']={t:'Mundora Premium',h:()=>`<div class="st-hero">
   <span class="st-prem-name">Mundora Premium</span>
   <span class="st-prem-sub">${USR.premium?'Подписка активна':'Подключение подписки пока недоступно.'}</span></div>
   ${label('Доступно сейчас')}${card(row('image','Обои для чата','Светлые и тёмные темы','root-walls')+row('spark','Анимации','Настроить эффекты','root-power'))}`};
-P['root-walls']={t:'Темы чатов',h:()=>`<p class="st-lead">Нажми на тему, чтобы применить её к чатам и списку.</p>
+function msSlider(key,title,min,max,fallback){
+  const value=Math.min(max,Math.max(min,+LS.get('msPref_'+key,fallback)||fallback));
+  return `<label class="st-slider"><span>${title}<output>${value} px</output></span><input aria-label="${title}" type="range" min="${min}" max="${max}" value="${value}" data-style="${key}" style="--fill:${100*(value-min)/(max-min)}%"></label>`;
+}
+P['root-walls']={t:'Оформление',h:()=>`
+  <div class="st-demo" aria-label="Пример переписки"><div>Уже на месте? <small>18:04</small></div><div>Да, жду у входа ✨ <small>18:05 ${ico('checks','s')}</small></div></div>
+  ${label('Тема')}
+
   ${msIPhone?`<button class="st-row st-system" data-st-wall="" aria-pressed="${!LS.get('msPref_wall','')}">${ico('check','s')}Как на iPhone</button>`:''}
   <div class="st-wallgrid">${msThemes.map(theme=>{
     const [key,name,,bubble]=theme,on=key===msTheme()[0]&&(!msIPhone||!!LS.get('msPref_wall',''));
     return `<button class="st-mini${theme[5]?' light':''}${on?' on':''}" aria-pressed="${on}" aria-label="${name}" data-st-wall="${key}" style="--swatch:${msSky(theme)};--reply:${bubble}">
       <span class="w"><span class="st-sample">На связи?</span><span class="st-sample me">Да, привет!</span></span><span class="nm">${name}${ico('check','s')}</span></button>`;
-  }).join('')}</div>`};
+  }).join('')}</div>
+  ${label('Цвет моих сообщений')}
+  <div class="st-colors">${msAccents.map((color,i)=>`<button data-hue="${i}" title="${msAccentNames[i]}" aria-label="${msAccentNames[i]}" aria-pressed="${i===LS.get('msPref_hue',0)}" style="--chip:${color||'conic-gradient(#6574ff,#fb638d,#f9c462,#46cbbe,#6574ff)'}">${ico('check','s')}</button>`).join('')}</div>
+  ${label('Узор фона')}
+  <div class="st-patterns">${['orbit','stars','plain'].map((k,i)=>`<button data-wallpaper="${k}" aria-pressed="${k===LS.get('msPref_pattern','orbit')}">${['Орбиты','Звёзды','Без узора'][i]}</button>`).join('')}</div>
+  ${label('Сообщения')}
+  ${card(msSlider('reading','Размер текста',14,22,17)+msSlider('corner','Скругление',8,26,20))}
+  <button class="st-reset" data-reset-design>Вернуть исходное оформление</button>`};
 
 const ST={stack:['root'],index:-1};
 function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.createElement('div');e.id='msSet';e.className='ms-set';e.setAttribute('role','dialog');e.setAttribute('aria-labelledby','stTitle');
-  e.innerHTML=`<div class="st-nav"><button class="st-back" data-st-back>${ico('left')}</button><span id="stTitle" class="st-title" aria-live="polite"></span></div><div class="st-pages"></div>`;
+  e.innerHTML=`<div class="st-nav"><button class="st-back" data-st-back>${ico('left')}</button><span id="stTitle" class="st-title" aria-live="polite"></span><button class="st-edit-now" aria-label="Изменить профиль" data-st-act="edit-now" hidden>${ico('edit')}</button></div><div class="st-pages"></div>`;
   m.appendChild(e);
+  e.addEventListener('input',ev=>{
+    const t=ev.target;
+    if(!['reading','corner'].includes(t.dataset.style))return;
+    LS.set('msPref_'+t.dataset.style,+t.value);
+    t.closest('label').querySelector('output').textContent=t.value+' px';
+    t.style.setProperty('--fill',100*(+t.value-t.min)/(t.max-t.min)+'%');
+    msLook(m);
+  });
   e.addEventListener('profile-updated',()=>{if(e.classList.contains('on'))stRender('refresh')});
   e.addEventListener('submit',ev=>{
     if(ev.target.id!=='stFolderForm')return;
@@ -8044,7 +8293,18 @@ function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.cr
       if(k.startsWith('vib_')&&nx!=='Без вибрации')navigator.vibrate?.(nx==='Сильная'?210:50);
       return}
     const l=ev.target.closest('[data-st-lang]');if(l){LS.set('msPref_lang',l.dataset.stLang);msListPaint();if(MS.c)msPaintMsgs();stGo('root-lang',1);return}
-    const w=ev.target.closest('[data-st-wall]');if(w){msPrefStore('wall',w.dataset.stWall);$$('.ms-set [data-st-wall]').forEach(x=>{x.classList.toggle('on',x===w);x.setAttribute('aria-pressed',String(x===w))});toast('Обои обновлены','check');return}
+    if(ev.target.closest('[data-reset-design]')){
+      for(const [k,v] of Object.entries({hue:0,wall:'',reading:17,corner:20,pattern:'orbit'}))LS.set('msPref_'+k,v);
+      msLook(m);stRender('refresh');toast('Оформление восстановлено','check');return;
+    }
+    const choice=ev.target.closest('[data-hue],[data-wallpaper]');
+    if(choice){
+      if(choice.hasAttribute('data-hue'))LS.set('msPref_hue',+choice.dataset.hue);
+      else LS.set('msPref_pattern',choice.dataset.wallpaper);
+      for(const button of choice.parentElement.children)button.setAttribute('aria-pressed',String(button===choice));
+      msLook(m);return;
+    }
+    const w=ev.target.closest('[data-st-wall]');if(w){msPrefStore('wall',w.dataset.stWall);$$('.ms-set [data-st-wall]').forEach(x=>{x.classList.toggle('on',x===w);x.setAttribute('aria-pressed',String(x===w))});return}
     const preset=ev.target.closest('[data-folder]');
     if(preset){LS.set('msFolderHidden',LS.get('msFolderHidden',[]).filter(n=>n!==preset.dataset.folder));const F=LS.get('msFolders',[]);F.push({n:preset.dataset.folder,c:'#6887ee'});LS.set('msFolders',F);msListPaint();stGo('root-folders',1);return}
     const a=ev.target.closest('[data-st-act]');if(a){const act=a.dataset.stAct;
@@ -8059,7 +8319,7 @@ function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.cr
       if(act==='del-folder'){const i=+a.dataset.i;const F=LS.get('msFolders',[]);const name=F[i]?.n||F[i];
         if(quickFolders.includes(name))LS.set('msFolderHidden',[...new Set([...LS.get('msFolderHidden',[]),name])]);
         F.splice(i,1);LS.set('msFolders',F);LS.set('msFolderSel','');msListPaint();stGo('root-folders',1)}
-      if(act==='edit-profile'){pfEdit();return}
+      if(act==='edit-profile'||act==='edit-now'){pfEdit();return}
     }});
   e.addEventListener('change',async ev=>{const t=ev.target.closest('[data-st-tg]');if(!t)return;
     const k=t.dataset.stTg;
@@ -8081,7 +8341,7 @@ function stEl(){let e=$('#msSet');if(e)return e;const m=$('#msgr');e=document.cr
     if(['power','giftFx','p_anim'].includes(k)){
       refreshGiftMotion();
     }
-    if(k.startsWith('c_'))msListPaint();
+    if(k.startsWith('c_')||k==='shortcuts')msListPaint();
     if(k==='saveData'&&MS.c)msPaintMsgs();
     if(k==='p_vid'||k==='power'||k==='saveData'){
       if(MSVO)MSVO.disconnect();
@@ -8096,6 +8356,7 @@ function stRender(dir='forward'){
   back.innerHTML=ico(ST.stack.length===1?'x':'left');
   back.setAttribute('aria-label',ST.stack.length===1?'Закрыть настройки':'Назад');
   nav.querySelector('.st-title').textContent=pg.t;
+  nav.querySelector('.st-edit-now').hidden=!root;
   const prev=box.firstElementChild;
   if(prev)ST.scroll[prev.dataset.key]=prev.scrollTop;
   const page=document.createElement('div');
@@ -8110,6 +8371,8 @@ function stRender(dir='forward'){
     filterSettings(find);
     find.oninput=()=>{ST.query=find.value;filterSettings(find)};
   }
+  const selected=page.querySelector('.st-mini.on');
+  if(selected)selected.parentElement.scrollLeft=selected.offsetLeft-selected.parentElement.offsetLeft-6;
   page.scrollTop=ST.scroll[key]||0;
   if(dir!=='refresh')back.focus({preventScroll:true});
 }
