@@ -2539,7 +2539,7 @@ body:has(.msgr.ios.on) [data-act=pf-save]{background:#0877eb;color:white;min-hei
 #msgr.studio .ms-msgs .mb.me:not(.bare,.rd),#msgr.studio .st-demo>div+div{background:var(--ms-bubble);border-bottom-right-radius:6px;color:white}
 #msgr.studio .ms-msgs .mb.th:not(.bare,.rd),#msgr.studio .st-demo>div:first-child{background:var(--group);border-bottom-left-radius:6px;color:var(--ink)}
 #msgr.studio .ms-msgs .mb.th .ms-rq{background:var(--mist);border-left-color:var(--tone);color:var(--ink)}
-#msgr.studio .ms-msgs .mb.th :is(.ms-rq b,.ms-fw,.ms-vplay,.ms-name){color:var(--tone)}
+#msgr.studio .ms-msgs .mb.th :is(.ms-rq b,.ms-fw,.ms-name){color:var(--tone)}
 #msgr.studio .ms-msgs .mb.th:not(.bare,.rd) :is(.ms-mt,.ms-vw small){color:var(--muted)}
 #msgr.studio .ms-main .ms-msgs{gap:4px}
 #msgr.studio .ms-main .ms-ch .ms-cht{border-radius:27px}
@@ -2672,6 +2672,165 @@ body:has(.msgr.studio.on) .gs-grid .gs-it{border-radius:21px;background:linear-g
 #msgr.studio .ms-set .st-profile .st-tx{padding-top:4px}
 #msgr.studio .ms-set .st-row[hidden],#msgr .ms-set .st-edit-now[hidden]{display:none}
 #msgr.studio .ms-side .ms-it:focus-visible,#msgr .ms-shortcuts a:focus-visible{outline:2px solid var(--tone);outline-offset:-2px}
+
+/* Attachments: content-sized sheet, fixed touch controls, scrollable gallery */
+#msAtt{
+ --sheet:#181724;--card:#262536;--dock:#302e43ef;--txt:#f8f7ff;--note:#bbb9cf;--purple:#c3b0ff;--rim:#ffffff15;
+ --cam:linear-gradient(140deg,#49357f,#2e234d);--lib:linear-gradient(135deg,#224768,#1d304d);
+ color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif
+}
+body:has(#msgr.day) #msAtt{
+ --sheet:#f6f5fd;--card:#fff;--dock:#fffffff2;--txt:#202035;--note:#65647a;--purple:#6441cd;--rim:#2c255214;
+ --cam:linear-gradient(145deg,#edddff,#e1daff);--lib:linear-gradient(135deg,#dcf4ff,#d9e7ff)
+}
+body:has(#msgr.studio.on) #msAtt .ms-a2s{height:auto;max-height:min(81dvh,740px);background:var(--sheet)!important;box-shadow:0 -16px 70px #0807182b,inset 0 1px var(--rim);width:min(100%,560px);margin:auto;transition:transform .32s cubic-bezier(.2,.8,.24,1);padding:0 max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left))}
+#msAtt .ms-a2bg{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#msAtt .ms-a2grab{background:var(--note);opacity:.45;width:40px;height:5px;flex:none;margin:9px auto 0}
+#msAtt .ms-a2h{padding:7px 15px 12px;flex:none}
+#msAtt .ms-a2h b{font-size:18px;letter-spacing:-.03em}
+#msAtt .ms-a2h .ib{background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--rim)!important;color:var(--txt)}
+#msAtt .ms-a2b{flex:0 1 auto;padding:0 14px calc(99px + env(safe-area-inset-bottom));min-height:0;scrollbar-width:none;scroll-padding-bottom:100px}
+#msAtt .ms-a2b[data-tab=geo]{min-height:min(57dvh,490px)}
+#msAtt .ma-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#msAtt .ma-choices button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;height:clamp(115px,16dvh,152px);border:0;border-radius:24px;color:var(--txt);background:var(--cam);font:inherit;cursor:pointer;box-shadow:inset 0 1px #ffffff38;transition:transform .18s}
+#msAtt .ma-choices button+button{background:var(--lib)}
+#msAtt .ma-choices button:active,#msAtt .ms-a2g>button:active{transform:scale(.955)}
+#msAtt .ma-choices svg{width:63px;height:53px;filter:drop-shadow(0 5px 5px #22165626);margin-bottom:4px;transition:transform .32s cubic-bezier(.2,.85,.3,1.32)}
+#msAtt .ma-choices button:active svg{transform:translateY(-3px) rotate(-8deg)}
+#msAtt .ma-choices b{font-size:16px;letter-spacing:-.025em;font-weight:650}
+#msAtt .ma-choices small{font-size:12px;opacity:.76}
+#msAtt .ms-a2cap{color:var(--note);text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;margin:16px 5px 9px}
+#msAtt .ms-a2g{gap:5px;margin:9px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+#msAtt .ms-a2g:empty{display:none}
+#msAtt .ms-a2g:has(>button:nth-child(2):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+#msAtt .ms-a2g:has(>button:nth-child(2):last-child)>button{aspect-ratio:1}
+#msAtt .ms-a2g button{transition:transform .18s}
+#msAtt .ms-a2it i{width:26px;height:26px;box-shadow:0 2px 6px #03021830}
+#msAtt .ms-a2it.on i{background:#7050df;border-color:white;animation:ma-pop .24s ease-out}
+#msAtt .ms-a2it.on{box-shadow:inset 0 0 0 3px #8964fa}
+#msAtt .ms-a2l{background:var(--card);border-radius:21px;margin:10px 0 0;box-shadow:inset 0 0 0 1px var(--rim)}
+#msAtt .ms-a2l>button{color:var(--txt);padding:13px;gap:12px;min-height:64px;border-color:var(--rim)}
+#msAtt .ms-a2l button[hidden]{display:none}
+#msAtt .ms-a2l>button:active{background:var(--rim)}
+#msAtt .ms-a2l>button div{flex:1}
+#msAtt .ms-a2l>button>svg:last-child{transform:rotate(-90deg);color:var(--note)}
+#msAtt .ms-a2l b{font-weight:600;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.02em}
+#msAtt .ms-a2l small,#msAtt .ms-a2e{font-size:13px;color:var(--note);line-height:1.35;white-space:normal}
+#msAtt :is(.ms-a2q,.ms-a2bar .ms-inp){background:var(--card)!important;color:var(--note);border-radius:24px;margin-inline:0;box-shadow:inset 0 0 0 1px var(--rim)!important}
+#msAtt :is(.ms-a2q input,.ms-a2bar textarea){color:var(--txt);font-size:16px;min-width:0}
+#msAtt :is(.ms-a2q input,.ms-a2bar textarea)::placeholder{color:var(--note)}
+#msAtt .ms-a2t{background:var(--dock)!important;box-shadow:0 6px 21px #0f10321c,inset 0 0 0 1px var(--rim)!important;height:68px;border-radius:34px;border:0}
+#msAtt .ms-a2t button{min-width:0;font-size:clamp(9px,2.7vw,12px);color:var(--note);gap:4px;font-weight:560}
+#msAtt .ms-a2t button.on{color:var(--purple)}
+#msAtt .ms-a2t .ms-drop{background:#885bff20;box-shadow:none;border-radius:30px}
+#msAtt .ms-a2t .ms-drop.jelly{animation:none}
+#msAtt .ms-a2sb{background:linear-gradient(130deg,#9167fe,#5436c5)}
+/* In-chat media and the audio timeline */
+#msgr .ms-msgs .mb.vo{width:min(292px,78%);min-width:0;padding:9px 12px}
+#msgr .ms-msgs .mb.vo .ms-voice{gap:11px;align-items:center;padding:0}
+#msgr .ms-msgs .mb.vo:not(:has(.ms-tx,.ms-rx)) .ms-mt{margin:-16px 0 0;position:relative;line-height:16px}
+#msgr .ms-msgs .ms-vplay{height:46px;width:46px;background:#fff;color:#5d3ec7;box-shadow:0 3px 10px #14143115;transition:transform .18s,box-shadow .3s}
+#msgr.studio .ms-msgs .mb.th .ms-vplay{color:white;background:var(--ms-bubble)}
+#msgr .ms-msgs .ms-vplay .i{height:26px;width:26px}
+#msgr .ms-vplay:active{transform:scale(.91)}
+#msgr .ms-msgs .playing .ms-vplay{box-shadow:0 0 0 4px #ffffff36}
+#msgr .ms-msgs .mb.th .playing .ms-vplay{box-shadow:0 0 0 4px var(--tint)}
+#msgr .ms-voice .ms-bars{gap:2px;height:31px;cursor:pointer}
+#msgr .ms-voice .ms-bars i{flex:1;min-width:1px;max-width:5px;border-radius:6px;transition:background .12s,transform .15s;background:#ffffff75}
+#msgr .ms-voice .ms-bars i.on{background:white}
+#msgr .mb.th .ms-voice .ms-bars i{background:color-mix(in srgb,var(--tone) 48%,var(--group))}
+#msgr .mb.th .ms-voice .ms-bars i.on{background:var(--tone)}
+#msgr .ms-voice.playing .ms-bars i.on:not(:has(+i.on)){transform:scaleY(1.2)}
+#msgr .ms-voice .ms-vw small{font-size:12px;line-height:18px;font-weight:520;opacity:.92}
+#msgr .ms-voice .ms-vrate{position:relative;z-index:1;line-height:20px;vertical-align:middle}
+#msgr .mb.th .ms-vrate{color:var(--tone);background:var(--mist)}
+#msgr .ms-vrate:before{content:'';position:absolute;inset:-10px -6px}
+#msgr .mb.th .ms-unh{background:var(--tone)}
+#msgr .ms-msgs .ms-voice.ms-aud{max-width:100%}
+#msgr .ms-msgs .mb:has(.ms-voice.ms-aud){min-width:0;width:min(78%,320px)}
+#msgr .ms-msgs .ms-img,#msgr .ms-msgs .ms-vid{width:min(70vw,330px);max-width:100%;border-radius:20px;box-shadow:0 3px 12px #08071d19}
+#msgr .ms-msgs .ms-img img,#msgr .ms-msgs .ms-vid video{transition:opacity .25s,transform .32s}
+#msgr .ms-msgs .ms-img:active img,#msgr .ms-vid:active video{transform:scale(1.04)}
+#msgr .ms-msgs .ms-img.ld img{animation:ma-reveal .28s ease-out}
+#msgr .ms-msgs .mb.cap{padding:4px 4px 8px;border-radius:23px}
+#msgr .ms-msgs .mb.cap .ms-tx{font-size:var(--reading);padding:3px 2px 0}
+#msgr .ms-msgs .ms-rnd{box-shadow:0 0 0 2px var(--group),0 0 0 4px var(--tone),0 7px 22px #0c102332;margin:5px;max-width:100%;transition:width .34s cubic-bezier(.18,.9,.25,1),box-shadow .3s}
+#msgr .ms-msgs .ms-rnd.big{box-shadow:0 0 0 3px var(--group),0 9px 26px #0c102344}
+#msgr .ms-msgs .ms-rnd video{display:block}
+#msgr .ms-rnd-ring circle{stroke:#f6f2ff;filter:drop-shadow(0 1px 2px #15102088);transition:stroke-dashoffset .23s linear}
+#msgr .ma-play{position:absolute;z-index:1;inset:0;margin:auto;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;pointer-events:none;color:white;background:#12102b77;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px #ffffff57,0 4px 16px #0b092833;transition:transform .24s,opacity .18s}
+#msgr .ma-play svg{width:32px;height:32px}
+#msgr :is(.ms-rnd.pl,.ms-vid.running) .ma-play{transform:scale(1.35);opacity:0}
+#msgr .ms-vid:not(.running) .ms-vmute{display:none}
+#msgr .ms-vid .ms-vmute{left:auto;top:10px;right:10px;width:28px;height:28px}
+#msgr .ms-msgs :is(.mb.bare .ms-mt,.ms-vdur,.ms-rnd small,.ms-vmute){color:white;background:#0e1028a6;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border-radius:20px;pointer-events:none}
+#msgr .ms-msgs :is(.mb.bare .ms-mt,.ms-vdur,.ms-rnd small){padding:4px 9px;font-size:12px;font-weight:540;line-height:15px}
+#msgr .ms-msgs .mb.bare .ms-mt .er{pointer-events:auto}
+#msgr .ms-msgs .ms-rnd small{bottom:15px}
+#msgr .ms-msgs .ms-vdur{top:10px;left:10px}
+#msgr .ms-recbar.lq{background:linear-gradient(120deg,#302752ee,#17182bf5)!important;color:#fff;box-shadow:0 4px 20px #0808212b,inset 0 1px #ffffff30!important;gap:7px;animation:ma-pop .23s ease-out}
+#msgr .ms-rechint{color:#dcd8f7}
+#msgr .ms-comp.rec .ms-mic{background:var(--ms-bubble)!important}
+#msgr .ms-reccan{min-height:44px;font-size:14px}
+#msRnd.ms-rnd-rec{background:#1b162b;box-shadow:0 0 0 4px #ffffff55,0 15px 70px #09071f88}
+.ms-vv .ms-vvpan,.ms-apv .ms-apvbot .ms-inp{background:#211e36bf!important;box-shadow:inset 0 1px #ffffff1f}
+.ms-vv .ms-vvc{background:#11102773;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ms-prev .ms-pi{border-radius:22px}
+.ms-prev .ms-pi:only-child{grid-column:1/-1;aspect-ratio:auto}
+.ms-prev .ms-pi:only-child :is(img,video){object-fit:contain}
+@keyframes ma-pop{from{opacity:.55;scale:.94}to{opacity:1;scale:1}}
+@keyframes ma-reveal{from{transform:scale(1.035);opacity:.36}to{transform:scale(1);opacity:1}}
+@media(max-width:370px){
+ #msgr .ms-msgs .mb.vo{width:83%;max-width:83%;padding-inline:9px}
+ #msAtt .ms-a2t{left:6px;right:6px}
+ #msAtt .ma-choices b{font-size:15px}
+}
+@media(max-height:500px){
+ body:has(#msgr.studio.on) #msAtt .ms-a2s{max-height:96dvh}
+ #msAtt .ma-choices button{height:85px}
+ #msAtt .ma-choices svg{width:39px;height:32px;margin:0}
+ #msAtt .ms-a2t{height:55px;bottom:5px}
+ #msAtt .ms-a2b{padding-bottom:72px}
+}
+body:has(#msgr.ms-reduced) #msAtt *,body.lowfx #msAtt *{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){#msAtt *,#msgr .ms-msgs :is(.ms-img img,.ms-vid video,.ma-play,.ms-rnd,.ms-rnd-ring circle,.ms-bars i),#msgr .ms-recbar{animation:none!important;transition:none!important}}
+#msgr .ms-msgs .mb.th .ms-fl{color:var(--ink)}
+#msgr .ms-msgs .ms-fl{min-width:0;width:100%;max-width:100%}
+#msgr .ms-msgs .ms-fl span:last-child{min-width:0}
+#msgr .ms-msgs .ms-fl b{max-width:min(53vw,210px)}
+#msgr .ms-msgs .mb.th .ms-fl .ms-fli{color:var(--tone);background:var(--mist)}
+#msgr .ms-msgs .ms-voice .ms-vrate{font-variant-numeric:tabular-nums}
+#msgr .ms-msgs .mb.th .ms-1{color:var(--tone)}
+#msgr .ms-msgs .ms-voice.pl .ms-bars{touch-action:pan-y}
+#msgr.studio .ms-recbar .ms-rpp{background:var(--ms-bubble)}
+#msgr.studio .ms-recbar #msRecT{font-size:13px;white-space:nowrap;letter-spacing:-.02em}
+#msgr.studio .ms-comp.paused .ms-recbar{gap:4px;padding-right:6px}
+#msgr.studio .ms-comp.rec .ms-mic{color:#fff!important}
+#msgr.studio .ms-comp.rec .ms-mic svg{color:inherit}
+#msgr.studio .ms-msgs .ms-rnd.big{max-width:calc(79vw - 24px)}
+#msgr.studio .ms-msgs .ms-rnd-ring circle{stroke-width:2}
+.ms-apv .ms-apvck.on i,.ms-apv .ms-a2sb,.ms-prev .ms-send{background:#734add!important}
+.ms-apv .ms-apvn,.ms-vv .ms-vsp,.ms-viewer .ms-gbtn{background:#25243dcf!important;color:#fff;box-shadow:inset 0 0 0 1px #ffffff21!important;border-radius:26px}
+.ms-apv .ms-apvn{padding:9px 16px;font-weight:600;font-size:14px}
+.ms-vv .ms-vvpan.lq{background:#211e36d9!important}
+.ms-vv .ms-vvsk input{min-width:0}
+.ms-vv .ms-vvsk input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ba9bff var(--p),#ffffff48 var(--p))}
+.ms-viewer .ms-gbtn{height:45px;padding-inline:15px;font-size:15px}
+.ms-viewer.ms-prev{background:linear-gradient(155deg,#272242,#0c0b16)}
+.ms-prev .ms-pi:only-child{min-height:145px;max-height:62dvh}
+.ms-prev .ms-send[data-send]{display:grid;width:48px;opacity:1;transform:none;margin:0}
+.ms-prev .ms-pg{padding-top:calc(78px + env(safe-area-inset-top))}
+#msRnd{width:min(72vw,300px,54dvh);border:2px solid #fff9}
+#msRnd .ms-rnd-ring circle{transition:stroke-dashoffset .08s linear}
+.ms-flip{top:calc(42% + min(36vw,150px,27dvh) + 10px)}
+body:has(#msRnd.pv) .ms-flip{display:none}
+@media(max-width:370px){
+ #msgr .ms-msgs .mb.vo:has(.ms-voice.pl) .ms-mt{margin-top:0}
+ #msgr .ms-msgs .ms-voice .ms-vw small{font-size:11px}
+ #msgr.studio .ms-comp.paused .ms-recbar :is(.ms-rpp,.ms-rtrash,.ms-rone){width:32px;height:32px}
+ #msgr.studio .ms-comp.paused .ms-recbar #msRecT{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.ms-apv,.ms-vv,.ms-viewer,.ms-viewer img,#msRnd,#msRnd *{animation:none!important;transition:none!important}}
 
 </style>
 </head>
@@ -3868,7 +4027,7 @@ function msShell(){let m=$('#msgr');if(m)return m;m=document.createElement('div'
     if(on&&drop){MS.drop=[on.offsetLeft,on.offsetWidth];drop.style.transform='translateX('+on.offsetLeft+'px)';drop.style.width=on.offsetWidth+'px'}
   }).observe($('#msTabs'));
   $('#msFileIn').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';const raw=MS.rawPick&&Date.now()-MS.rawPick<600000;MS.rawPick=0;if(!fs.length)return;
-    if(!raw&&MS.toSheet&&Date.now()-MS.toSheet<600000&&$('#msAtt')){MS.toSheet=0;const big=fs.filter(f=>f.size>12*1024*1024);if(big.length)toast(`Больше 12 МБ: ${big.length}`,'x');const add=locAdd(fs.filter(f=>/^(image|video)\//.test(f.type)&&f.size<=12*1024*1024));msAttTab('gal');AT.sel=add.map(it=>it.k+':'+it.id);apvSync();setTimeout(apvSync,150);return}MS.toSheet=0;if(raw)return msAttach(fs.map(f=>({f,raw:true,asFile:true})));if(fs.length===1&&/^image\//.test(fs[0].type))msCompose(fs[0]);else msPreview(fs)});
+    if(!raw&&MS.toSheet&&Date.now()-MS.toSheet<600000&&$('#msAtt')){MS.toSheet=0;const big=fs.filter(f=>f.size>12*1024*1024);if(big.length)toast(`Больше 12 МБ: ${big.length}`,'x');const add=locAdd(fs.filter(f=>/^(image|video)\//.test(f.type)&&f.size<=12*1024*1024));msAttTab('gal');AT.sel=add.map(it=>it.k+':'+it.id);apvSync();setTimeout(apvSync,150);return}MS.toSheet=0;if(raw)return msPreview(fs,true);if(fs.length===1&&/^image\//.test(fs[0].type))msCompose(fs[0]);else msPreview(fs)});
   return m}
 function msTabs(){const t=$('#msTabs');if(!t)return;const own=MS.pane==='prof'&&String(MS.prof)===String(MS.me);
   t.innerHTML=`<button class="${MS.tab==='contacts'&&MS.pane==='list'?'on':''}" data-act="ms-go" data-h="#msgc"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".9"/><circle cx="12" cy="9.5" r="3.3" fill="#000"/><path d="M5.8 18.2c1.4-2.5 3.6-3.7 6.2-3.7s4.8 1.2 6.2 3.7" fill="#000"/></svg><span>Контакты</span></button>
@@ -3879,7 +4038,7 @@ function msTabs(){const t=$('#msTabs');if(!t)return;const own=MS.pane==='prof'&&
   if(on&&d){const to=[on.offsetLeft,on.offsetWidth];if(MS.drop){d.style.transition='none';d.style.transform=`translateX(${MS.drop[0]}px)`;d.style.width=MS.drop[1]+'px';void d.offsetWidth;d.style.transition=''}
     requestAnimationFrame(()=>{d.style.transform=`translateX(${to[0]}px)`;d.style.width=to[1]+'px';if(MS.drop&&MS.drop[0]!==to[0]){d.classList.remove('jelly');void d.offsetWidth;d.classList.add('jelly')}MS.drop=to})}else if(d)d.hidden=true;
   const m=$('#msgr');if(m){m.dataset.pane=MS.pane;m.dataset.own=own?'1':''}msBadge()}
-async function msShow(r){const m=msShell();const first=!MS.on;MS.on=true;document.body.classList.add('ms-open');m.classList.add('on');if(first){m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),350);const pb=$('#view #pfBox');if(pb)pb.remove()}
+async function msShow(r){if(r!==MS.lastR){msAudioClear();if(MS.rec)msRecStop(true)}const m=msShell();const first=!MS.on;MS.on=true;document.body.classList.add('ms-open');m.classList.add('on');if(first){m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),350);const pb=$('#view #pfBox');if(pb)pb.remove()}
   msVV();
   try{await msInit()}catch(e){$('#msSide').innerHTML=`<div class="ms-empty">${esc(e.message)}</div>`;return}
   if(!MS.pfL){MS.pfL=1;msPfLoad();setTimeout(msUnAsk,600)}
@@ -3891,7 +4050,7 @@ async function msShow(r){const m=msShell();const first=!MS.on;MS.on=true;documen
   else if((x=r.match(/^msgp-(\d+)$/))){if(!/^msgp-/.test(MS.lastR||''))MS.profBack=/^msgi?-g?\d+$/.test(MS.lastR||'')?'#'+MS.lastR:null;MS.prof=x[1];MS.pane='prof';if(String(x[1])===String(MS.me)){MS.c=null}msDrawSide();msDrawProf()}
   else{MS.tab=r==='msgc'?'contacts':'chats';MS.c=null;MS.peer=null;MS.prof=null;MS.pane='list';msDrawSide();msDrawMain()}
   MS.lastR=r;msTabs();msLoop()}
-function msHide(){const m=$('#msgr');MS.on=false;document.body.classList.remove('ms-open');if(m){m.classList.remove('on');m.style.height='';m.style.transform=''}MS.c=null;MS.prof=null;msRecStop(true);msLoop()}
+function msHide(){msAudioClear();const m=$('#msgr');MS.on=false;document.body.classList.remove('ms-open');if(m){m.classList.remove('on');m.style.height='';m.style.transform=''}MS.c=null;MS.prof=null;msRecStop(true);msLoop()}
 
 /* ---------- списки: чаты и контакты ---------- */
 function msDrawSide(){const s=$('#msSide');if(!s)return;const ct=MS.tab==='contacts';
@@ -4040,12 +4199,12 @@ function msMsgHTML(m,next,prev){const mine=String(m.f)===String(MS.me),c=MS.c,rd
   else if(m.d)body=`<span class="ms-delm">${m.o1?ONEI:ico('trash','s')}${m.o1?'Одноразовое сообщение просмотрено':'Сообщение удалено'}</span>${meta}`;
   else{const F=m.fl;let media='';
     if(F){const src=F.local||(F.id?msFile(F.id):''),ar=F.w&&F.h?`aspect-ratio:${F.w}/${F.h};`:'',key=m.i??m.tmp;
-      if(F.doc){}else if(F.vo){kind='voice';const VR=msVoiceRange(m),vd=VR.b?VR.b-VR.a:F.d,unh=!mine&&m.i!=null&&!msHeard().has(c+':'+m.i);const bars=msWave(F.wf).map(v=>`<i style="height:${Math.max(3,v*2.4)}px"></i>`).join('');
-        media=`<div class="ms-voice" data-src="${esc(src)}" data-k="${key}"><button type="button" class="ms-vplay" data-act="ms-vplay" data-k="${key}" data-src="${esc(src)}">${m.pend?`<span class="ms-prog sm"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:PLAYI}</button><div class="ms-vw"><div class="ms-bars">${bars}</div><small>${fdur(vd)}${unh?'<i class="ms-unh"></i>':''}</small>${F.once?`<span class="ms-1">${ONEI}</span>`:''}<button type="button" class="ms-vrate" data-act="ms-vrate">${MS.rate}x</button></div></div>`}
-      else if(F.ty.startsWith('image/')){kind='img';media=`<button type="button" class="ms-img" data-act="ms-view" data-k="${key}" style="${ar}${F.th?`background-image:url('${F.th}')`:''}"><img src="${esc(src)}" loading="${LS.get('msPref_saveData',false)?'lazy':'eager'}" alt="" decoding="async" onload="this.parentNode.classList.add('ld')">${m.pend?`<span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:''}</button>`}
-      else if(F.rd){kind='rnd';media=`<div class="ms-rnd" data-k="${key}">${m.pend?`<img src="${F.th||''}" alt=""><span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:`<video src="${esc(src)}" ${F.th?`poster="${F.th}"`:''} playsinline preload="metadata" data-act="ms-rplay" data-k="${key}" data-d="${F.d||0}"></video><svg class="ms-rnd-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg><small>${fdur(F.d)}</small>${F.once?`<span class="ms-1 rn">${ONEI}</span>`:''}`}</div>`}
-      else if(F.ty.startsWith('video/')){kind='img';media=`<div class="ms-vid" style="${ar}" ${m.pend?'':`data-act="ms-vopen" data-k="${key}"`}>${m.pend?`<img src="${F.th||''}" alt=""><span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:`<video src="${esc(src)}" ${F.th?`poster="${F.th}"`:''} muted loop playsinline preload="${LS.get('msPref_saveData',false)?'none':'metadata'}" ></video><span class="ms-vdur">${F.d?fdur(F.d):'0:00'}</span><span class="ms-vmute">${ico('vol','s')}</span>`}</div>`}
-      else if(F.ty.startsWith('audio/')){kind='aud';media=`<div class="ms-voice ms-aud" data-k="${key}"><button type="button" class="ms-vplay" data-act="ms-vplay" data-k="${key}" data-src="${esc(src)}">${m.pend?`<span class="ms-prog sm"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:PLAYI}</button><div class="ms-vw"><b>${esc(F.n.replace(/\.[a-z0-9]+$/i,''))}</b><div class="ms-abar"><i></i></div><small>${fsz(F.sz)}</small></div></div>`}
+      if(!F.doc&&F.vo){kind='voice';const VR=msVoiceRange(m),vd=VR.b?VR.b-VR.a:F.d,unh=!mine&&m.i!=null&&!msHeard().has(c+':'+m.i);const bars=msWave(F.wf).map(v=>`<i style="height:${Math.min(28,Math.max(4,v*2.4))}px"></i>`).join('');
+        media=`<div class="ms-voice" data-src="${esc(src)}" data-k="${key}"><button type="button" class="ms-vplay" aria-label="Воспроизвести" data-act="ms-vplay" data-k="${key}" data-src="${esc(src)}">${m.pend?`<span class="ms-prog sm"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:PLAYI}</button><div class="ms-vw"><div class="ms-bars">${bars}</div><small data-duration="${fdur(vd)}">${fdur(vd)}${unh?'<i class="ms-unh"></i>':''}</small>${F.once?`<span class="ms-1">${ONEI}</span>`:''}<button type="button" class="ms-vrate" aria-label="Скорость воспроизведения" data-act="ms-vrate">${MS.rate}x</button></div></div>`}
+      else if(!F.doc&&F.ty.startsWith('image/')){kind='img';media=`<button type="button" class="ms-img" aria-label="Открыть фото" data-act="ms-view" data-k="${key}" style="${ar}${F.th?`background-image:url('${F.th}')`:''}"><img src="${esc(src)}" loading="${LS.get('msPref_saveData',false)?'lazy':'eager'}" alt="" decoding="async" onload="this.parentNode.classList.add('ld')">${m.pend?`<span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:''}</button>`}
+      else if(!F.doc&&F.rd){kind='rnd';media=`<div class="ms-rnd" data-k="${key}">${m.pend?`<img src="${F.th||''}" alt=""><span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:`<video src="${esc(src)}" ${F.th?`poster="${F.th}"`:''} playsinline role="button" tabindex="0" aria-label="Воспроизвести видеокружок" preload="metadata" data-act="ms-rplay" data-k="${key}" data-d="${F.d||0}"></video><span class="ma-play">${PLAYI}</span><svg class="ms-rnd-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg><small>${fdur(F.d)}</small>${F.once?`<span class="ms-1 rn">${ONEI}</span>`:''}`}</div>`}
+      else if(!F.doc&&F.ty.startsWith('video/')){kind='img';media=`<div class="ms-vid" style="${ar}" ${m.pend?'':`role="button" tabindex="0" aria-label="Открыть видео" data-act="ms-vopen" data-k="${key}"`}>${m.pend?`<img src="${F.th||''}" alt=""><span class="ms-prog"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:`<video src="${esc(src)}" ${F.th?`poster="${F.th}"`:''} muted loop playsinline preload="${LS.get('msPref_saveData',false)?'none':'metadata'}" ></video><span class="ma-play">${PLAYI}</span><span class="ms-vdur">${F.d?fdur(F.d):'0:00'}</span><span class="ms-vmute">${ico('vol','s')}</span>`}</div>`}
+      else if(!F.doc&&F.ty.startsWith('audio/')){kind='aud';media=`<div class="ms-voice ms-aud" data-k="${key}"><button type="button" class="ms-vplay" aria-label="Воспроизвести" data-act="ms-vplay" data-k="${key}" data-src="${esc(src)}">${m.pend?`<span class="ms-prog sm"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:PLAYI}</button><div class="ms-vw"><b>${esc(F.n.replace(/\.[a-z0-9]+$/i,''))}</b><div class="ms-abar"><i></i></div><small>${fsz(F.sz)}</small></div></div>`}
       else{const fi=msFileIcon(m,String(key));media=`<button type="button" class="ms-fl" ${m.pend?'':`data-act="ms-ftap" data-k="${key}"`}>${fi?fi:`<span class="ms-fli">${m.pend?`<span class="ms-prog sm"><i style="--p:${m.prog||0}%"></i><span class="ms-cxl" role="button" data-act="ms-upcancel" data-k="${key}" title="Отменить отправку">${ico('x','s')}</span></span>`:ico('down')}</span>`}<span><b>${esc(F.n)}</b><small>${MS.dl[String(key)]&&MS.dl[String(key)].tot?fsz(MS.dl[String(key)].got)+' / '+fsz(MS.dl[String(key)].tot):fsz(F.sz)}</small></span></button>`}}
     if(F&&MS.dl[String(m.i??m.tmp)]&&!(!F.vo&&!F.rd&&!/^(image|video)\//.test(F.ty)))media=media.replace(/<\/(button|div)>$/,msRing(MS.dl[String(m.i??m.tmp)].p,String(m.i??m.tmp),'ov')+'</$1>');
     const X=ed?ed.x:m.x;card=msCardHTML(X);const txt=card||(X?`<div class="ms-tx">${msUnames((MS.peers[m.f]||{}).bot||(!msIsG(MS.c)&&(MS.peers[MS.peer]||{}).bot)?linkify(esc(X)).replace(/(^|[\s(>])(\/[a-z][a-z0-9_]{0,31})(?=$|[\s.,!?)<])/gi,'$1<a class="ms-bc" data-act="ms-bcmd" data-c="$2">$2</a>'):linkify(esc(X)))}</div>`:'');
@@ -4162,7 +4321,7 @@ async function msMarkRead(){const c=MS.c,L=MS.msgs[c]||[];if(!c||document.hidden
 
 /* ---------- файлы: фото сжимаются, у видео — кадр-обложка; всё уходит кусками по 512 КБ ---------- */
 const CH_SZ=512*1024;
-async function msThumb(src,isVid){return new Promise(res=>{const done=(el,w,h)=>{try{const k=Math.min(1,40/Math.max(w,h)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));cv.getContext('2d').drawImage(el,0,0,cv.width,cv.height);res({th:cv.toDataURL('image/jpeg',.6),w,h})}catch(e){res({w,h})}};
+async function msThumb(src,isVid){return new Promise(res=>{const done=(el,w,h)=>{try{const k=Math.min(1,40/Math.max(w,h)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));cv.getContext('2d').drawImage(el,0,0,cv.width,cv.height);res({th:cv.toDataURL('image/jpeg',.6),w,h,d:isVid&&Number.isFinite(el.duration)?Math.ceil(el.duration):0})}catch(e){res({w,h})}};
   if(isVid){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=src;v.onloadeddata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/3)};v.onseeked=()=>done(v,v.videoWidth,v.videoHeight);v.onerror=()=>res({});setTimeout(()=>res({}),6000)}
   else{const i=new Image();i.onload=()=>done(i,i.naturalWidth,i.naturalHeight);i.onerror=()=>res({});i.src=src}})}
 async function msShrink(f){if(!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type)||f.size<350e3)return f;
@@ -4206,8 +4365,8 @@ async function msRun(j,m){if(MQ.busy.has(j.tmp))return;MQ.busy.add(j.tmp);m._j=j
 async function msAttach(items){if(!MS.c)return;const chat=MS.c,recipient=MS.peer,reply=MS.reply;let quote=reply?.i;for(const it of items){
   const f=it.raw?it.f:await msShrink(it.f);if(f.size>12*1024*1024){toast(`«${f.name}» больше 12 МБ`,'x');continue}
   const ty=f.type||'application/octet-stream',local=URL.createObjectURL(f),isImg=ty.startsWith('image/'),isVid=ty.startsWith('video/');
-  const meta=it.th||((isImg||isVid)&&!it.vo?await msThumb(local,isVid):{});
-  const fl={n:f.name,ty,sz:f.size,w:meta.w||0,h:meta.h||0,th:meta.th||'',...(it.vo?{vo:1,d:it.d,wf:it.wf}:{}),...(it.rd?{rd:1,d:it.d}:{}),...(it.once?{once:1}:{}),...(it.asFile&&/^(image|video|audio)\//.test(ty)?{doc:1}:{}),...(it.a>0?{a:it.a}:{}),...(it.b>0?{b:it.b}:{})};
+  const meta=it.th||((isImg||isVid)&&!it.vo&&!it.asFile?await msThumb(local,isVid):{});
+  const fl={n:f.name,ty,sz:f.size,w:meta.w||0,h:meta.h||0,th:meta.th||'',...(meta.d?{d:meta.d}:{}),...(it.vo?{vo:1,d:it.d,wf:it.wf}:{}),...(it.rd?{rd:1,d:it.d}:{}),...(it.once?{once:1}:{}),...(it.asFile&&/^(image|video|audio)\//.test(ty)?{doc:1}:{}),...(it.a>0?{a:it.a}:{}),...(it.b>0?{b:it.b}:{})};
   const tmp='f'+Date.now()+Math.random().toString(36).slice(2,6);
   const rr=quote;quote=null;if(reply&&MS.reply===reply&&MS.c===chat){MS.reply=null;msBar()}
   const j={tmp,me:MS.me,to:recipient,c:chat,f,x:it.x||'',fl,id:'',...(rr!=null?{r:rr}:{}),next:0,n:Math.max(1,Math.ceil(f.size/CH_SZ)),t:Date.now()};
@@ -4215,15 +4374,15 @@ async function msAttach(items){if(!MS.c)return;const chat=MS.c,recipient=MS.peer
   (MS.msgs[j.c]=MS.msgs[j.c]||[]).push(m);if(MS.c===j.c)msAppend([m]);await mqPut(j);msRun(j,m)}}
 
 /* ---------- несколько файлов: превью, убрать лишнее, подпись ---------- */
-function msPreview(files){let L=files.map(f=>({f,u:/^(image|video)\//.test(f.type)?URL.createObjectURL(f):''}));const inp=$('#msIn');
+function msPreview(files,asFile=false){const chat=MS.c;let L=files.map(f=>({f,u:/^(image|video)\//.test(f.type)?URL.createObjectURL(f):''}));const inp=$('#msIn');
   const v=document.createElement('div');v.className='ms-viewer ms-cmp ms-prev on';
-  const paint=()=>{v.querySelector('.ms-pg').innerHTML=L.map((x,i)=>`<div class="ms-pi">${x.f.type.startsWith('image/')?`<img src="${x.u}" alt="">`:x.f.type.startsWith('video/')?`<video src="${x.u}" muted playsinline></video><i class="ms-pv">${ico('play','f')}</i>`:`<span class="ms-pf">${ico('file')}<b>${esc(x.f.name)}</b><small>${fsz(x.f.size)}</small></span>`}<button data-rm="${i}">${ico('x','s')}</button></div>`).join('');v.querySelector('.ms-pn').textContent=L.length+' '+plural(L.length,'файл','файла','файлов');if(!L.length)close()};
+  const paint=()=>{v.querySelector('.ms-pg').innerHTML=L.map((x,i)=>`<div class="ms-pi">${x.f.type.startsWith('image/')?`<img src="${x.u}" alt="">`:x.f.type.startsWith('video/')?`<video src="${x.u}" muted playsinline></video><i class="ms-pv">${ico('play','f')}</i>`:`<span class="ms-pf">${ico('file')}<b>${esc(x.f.name)}</b><small>${fsz(x.f.size)}</small></span>`}<button aria-label="Убрать файл" data-rm="${i}">${ico('x','s')}</button></div>`).join('');v.querySelector('.ms-pn').textContent=L.length+' '+plural(L.length,'файл','файла','файлов');if(!L.length)close()};
   const close=()=>{v.remove();L.forEach(x=>x.u&&URL.revokeObjectURL(x.u))};
   v.innerHTML=`<div class="ms-vtop"><button class="ms-gbtn lq" data-x>${ico('x')}<span>Отмена</span></button><span class="ms-pn"></span></div><div class="ms-pg"></div>
-    <div class="ms-cbar"><div class="ms-inp lq"><textarea rows="1" placeholder="Добавить подпись…" data-cap>${esc(inp?inp.value:'')}</textarea></div><button class="ms-send lq on" data-send>${ico('send')}</button></div>`;
+    <div class="ms-cbar"><div class="ms-inp lq"><textarea rows="1" placeholder="Добавить подпись…" data-cap>${esc(inp?inp.value:'')}</textarea></div><button class="ms-send lq on" data-send aria-label="Отправить файлы">${ico('send')}</button></div>`;
   document.body.appendChild(v);paint();
   v.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.x!=null)return close();if(t.dataset.rm!=null){const x=L.splice(+t.dataset.rm,1)[0];if(x&&x.u)URL.revokeObjectURL(x.u);return paint()}
-    if(t.dataset.send!=null){const x=v.querySelector('[data-cap]').value.trim();v.remove();if(inp&&x&&x===inp.value.trim()){inp.value='';inp.dispatchEvent(new Event('input'))}msAttach(L.map((it,i)=>({f:it.f,x:i===0?x:''})))}})}
+    if(t.dataset.send!=null){const x=v.querySelector('[data-cap]').value.trim();if(chat!==MS.c){close();toast('Открой исходный чат','x');return}close();if(inp&&x&&x===inp.value.trim()){inp.value='';inp.dispatchEvent(new Event('input'))}msAttach(L.map((it,i)=>({f:it.f,raw:asFile,asFile,x:i===0?x:''})))}})}
 
 /* ---------- фото перед отправкой: подпись + рисование карандашом ---------- */
 /* ---------- редактор фото как в Telegram для iOS: снизу инструменты — обрезка, настройки, рисование, текст ---------- */
@@ -4354,17 +4513,18 @@ async function msCompose(file,opt={}){const f=await msShrink(file);const url=URL
 const CAM='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="currentColor"/></svg>';
 const LOCK='<svg class="i" viewBox="0 0 24 24"><rect x="6" y="10.5" width="12" height="9.5" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 MS.recMode=LS.get('msRecMode','voice');
-function msMicIcon(){const b=$('#msMic');if(b){b.innerHTML=MS.recMode==='video'?CAM:MIC;b.title=MS.recMode==='video'?'Видеосообщение: зажми и держи':'Голосовое: зажми и держи'}}
+function msMicIcon(){const b=$('#msMic');if(b){b.innerHTML=MS.recMode==='video'?CAM:MIC;b.setAttribute('aria-label',MS.recMode==='video'?'Записать видеокружок':'Записать голосовое');b.title=MS.recMode==='video'?'Видеосообщение: зажми и держи':'Голосовое: зажми и держи'}}
 function msMicBind(){const b=$('#msMic');if(!b)return;msMicIcon();
   b.addEventListener('contextmenu',e=>e.preventDefault());
   b.addEventListener('pointerdown',e=>{e.preventDefault();if(MS.rec&&MS.rec.locked)return;b.setPointerCapture(e.pointerId);const x0=e.clientX,y0=e.clientY,t0=Date.now();let started=false,gone=false;
-    const hold=setTimeout(()=>{started=true;msRecStart(MS.recMode)},220);
+    const hold=setTimeout(()=>{started=true;msRecStart(MS.recMode,()=>gone||!b.isConnected)},220);
     const mv=ev=>{if(!MS.rec||MS.rec.locked)return;const dy=y0-ev.clientY,dx=x0-ev.clientX;const lk=$('#msLock');if(lk)lk.style.setProperty('--d',Math.min(1,Math.max(0,dy/70)));const hint=$('#msRecHint');if(hint)hint.style.transform=`translateX(${-Math.min(110,Math.max(0,dx))}px)`;
       if(dy>70)msRecLock();
       else if(dx>110){gone=true;msRecStop(true)}};
-    const up=()=>{clearTimeout(hold);b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);
+    const up=ev=>{clearTimeout(hold);b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);
+      if(ev.type==='pointercancel'){gone=true;if(started&&MS.rec&&!MS.rec.locked)msRecStop(true);return}
       if(!started){MS.recMode=MS.recMode==='voice'?'video':'voice';LS.set('msRecMode',MS.recMode);msMicIcon();b.classList.add('flip');setTimeout(()=>b.classList.remove('flip'),300);return}
-      if(gone||!MS.rec)return;if(MS.rec.locked)return;msRecStop(false,Date.now()-t0)};
+      if(gone||!MS.rec){gone=true;return}if(MS.rec.locked)return;msRecStop(false,Date.now()-t0)};
     b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)})}
 /* ---------- звук как в Telegram: Opus 48 кГц моно, шумодав, автоуровень + обработка: срез гула, разборчивость, компрессор, лимитер ---------- */
 function msGetAC(){if(!MS.ac||MS.ac.state==='closed'){try{MS.ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'})}catch(e){MS.ac=new (window.AudioContext||window.webkitAudioContext)()}}if(MS.ac.state!=='running')MS.ac.resume().catch(()=>{});return MS.ac}
@@ -4383,27 +4543,49 @@ async function msVoiceChain(st){const ac=msGetAC();try{await Promise.race([ac.re
 const msRecEl=R=>(R.acc+(R.paused?0:Date.now()-R.seg0))/1000;
 const STOPI='<svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>';
 const CAMI='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>';
-async function msRecStart(mode='voice'){if(MS.rec)return;const vid=mode==='video';
+async function msRecStart(mode='voice',released=()=>false){
+  if(MS.rec)return;
+  if(!window.MediaRecorder||!navigator.mediaDevices?.getUserMedia){toast('Запись недоступна в этом браузере','x');return}
+  msPauseAudio();
+  const chat=MS.c;
+  const stale=()=>released()||!MS.on||MS.c!==chat||MS.pane!=='chat'||!!MS.rec;
+  const vid=mode==='video';
   const audio={echoCancellation:false,noiseSuppression:true,autoGainControl:false,channelCount:1,sampleRate:{ideal:48000},sampleSize:16};
   let st;try{st=await navigator.mediaDevices.getUserMedia(vid?{audio,video:{facingMode:'user',width:{ideal:480},height:{ideal:480},aspectRatio:1,frameRate:{ideal:30}}}:{audio})}
   catch(e){toast(vid?'Нет доступа к камере или микрофону — разреши их в настройках браузера':'Нет доступа к микрофону — разреши его в настройках браузера','x');return}
-  const ch=await msVoiceChain(st);let cam=null;
+  let ch,cam=null;
+  const dispose=()=>{
+    if(cam){cam.on=false;cancelAnimationFrame(cam.raf);cam.cs?.getTracks().forEach(t=>t.stop())}
+    st.getTracks().forEach(t=>t.stop());
+    ch?.out.getTracks().forEach(t=>t.stop());
+    ch?.nodes.forEach(n=>n.disconnect());
+  };
+  if(stale())return dispose();
+  try{
+  ch=await msVoiceChain(st);
+  if(stale())return dispose();
   if(vid){// кадр рисуем через холст: так можно сменить камеру прямо во время записи, не прерывая её
     const cv=document.createElement('canvas');cv.width=cv.height=480;const g=cv.getContext('2d');const ve=document.createElement('video');ve.muted=true;ve.playsInline=true;ve.srcObject=new MediaStream(st.getVideoTracks());ve.play().catch(()=>{});
     cam={cv,ve,vs:ve.srcObject,on:true};const draw=()=>{if(!cam.on)return;const w=ve.videoWidth,h=ve.videoHeight;if(w&&h){const k=Math.max(480/w,480/h);g.drawImage(ve,240-w*k/2,240-h*k/2,w*k,h*k)}cam.raf=requestAnimationFrame(draw)};draw();
     cam.cs=cv.captureStream(30);ch.out=new MediaStream([...ch.out.getAudioTracks(),...cam.cs.getVideoTracks()])}
-  const types=vid?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']:['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4;codecs=opus','audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm'];
+  // Chromium may emit only an MP4 header until stop(), leaving nothing to preview during pause.
+  const types=vid?['video/webm;codecs=vp8,opus','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm']:['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4;codecs=opus','audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm'];
   const mt=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
   const rec=new MediaRecorder(ch.out,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:vid?96000:64000,...(vid?{videoBitsPerSecond:2500000}:{})});const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   const an=ch.an,buf=new Uint8Array(an.fftSize);
-  const R=MS.rec={rec,st,ch,cam,face:'user',chunks,ac:ch.ac,an,buf,lv:[],t0:Date.now(),seg0:Date.now(),acc:0,paused:false,pos:0,mt:rec.mimeType||mt||(vid?'video/webm':'audio/webm'),vid,locked:false,max:vid?60:600};rec.start(250);
+  const R=MS.rec={chat,rec,st,ch,cam,face:'user',chunks,ac:ch.ac,an,buf,lv:[],t0:Date.now(),seg0:Date.now(),acc:0,paused:false,pos:0,mt:rec.mimeType||mt||(vid?'video/webm':'audio/webm'),vid,locked:false,max:vid?60:600};rec.start(250);
   const comp=$('#msComp');comp.classList.add('rec');if(vid)comp.classList.add('recv');$('#msRecBar').hidden=false;msRecBar();
   comp.insertAdjacentHTML('beforeend',`<button type="button" class="ms-lock lq" id="msLock">${LOCK}<i>${ico('chev','s')}</i></button>`);
   if(vid){const v=document.createElement('div');v.className='ms-rnd-rec';v.id='msRnd';v.innerHTML=`<svg class="ms-rnd-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg><video autoplay muted playsinline></video><span class="ms-rnd-pp" hidden>${PLAYI}</span>`;const fl=document.createElement('button');fl.type='button';fl.className='ms-flip lq';fl.dataset.act='ms-rec-flip';fl.title='Сменить камеру';fl.innerHTML=FLIPI;document.body.appendChild(fl);document.body.appendChild(v);const ve=v.querySelector('video');ve.srcObject=cam?cam.cs:st;ve.play().catch(()=>{});msRndRecBind(v)}
   try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
   R.iv=setInterval(()=>{if(R.paused)return;an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const d=(v-128)/128;s+=d*d}R.lv.push(Math.sqrt(s/buf.length));
     const sec=msRecEl(R);const tl=$('#msRecT');if(tl)tl.textContent=fdur(sec);const ring=$('#msRnd circle');if(ring)ring.style.strokeDashoffset=String(302*(1-Math.min(1,sec/R.max)));
-    if(sec>=R.max){R.locked?msRecPause():msRecStop(false,sec*1000);return}msRecWave()},80)}
+    if(sec>=R.max){R.locked?msRecPause():msRecStop(false,sec*1000);return}msRecWave()},80)
+  }catch(err){
+    if(MS.rec?.st===st)msRecStop(true);else dispose();
+    toast('Не удалось начать запись','x');
+  }
+}
 function msRecBar(){const R=MS.rec,b=$('#msRecBar');if(!R||!b)return;
   b.innerHTML=R.paused?`<button type="button" class="ms-rtrash" data-act="ms-rec-cancel" title="Удалить">${ico('trash')}</button><button type="button" class="ms-rpp" data-act="ms-rec-pp" title="Прослушать">${R.pl?PAUSEI:PLAYI}</button><canvas id="msRecWave" height="32"></canvas><span id="msRecT">${fdur(msRecEl(R))}</span><button type="button" class="ms-rone${R.once?' on':''}" id="msOnce" data-act="ms-rec-once" title="Одноразовое">${ONEI}</button>`
     :`<i class="ms-recdot"></i><span id="msRecT">${fdur(msRecEl(R))}</span><span class="ms-rechint" id="msRecHint">${ico('left','s')} влево — отмена</span><canvas id="msRecWave" height="28"></canvas><button type="button" class="ms-reccan" data-act="ms-rec-cancel">Отмена</button>`;
@@ -4423,16 +4605,20 @@ function msRndRing(p){const c=$('#msRnd circle');if(c)c.style.strokeDashoffset=S
 const msFixDur=m=>new Promise(res=>{const go=()=>{if(isFinite(m.duration))return res();const f=()=>{m.removeEventListener('durationchange',f);try{m.currentTime=0}catch(e){}res()};m.addEventListener('durationchange',f);try{m.currentTime=1e101}catch(e){res()}setTimeout(res,1500)};m.readyState>=1?go():m.addEventListener('loadedmetadata',go,{once:true});setTimeout(res,2500)});
 async function msRecPause(){const R=MS.rec;if(!R||R.paused)return;try{R.rec.pause()}catch(e){}R.acc+=Date.now()-R.seg0;R.paused=true;R.pos=0;R.pl=false;
   await new Promise(r=>{const t=setTimeout(r,800);R.rec.addEventListener('dataavailable',()=>{clearTimeout(t);r()},{once:true});try{R.rec.requestData()}catch(e){clearTimeout(t);r()}});
+  if(MS.rec!==R||!R.paused)return;
   if(R.pv)URL.revokeObjectURL(R.pv);R.pv=URL.createObjectURL(new Blob(R.chunks,{type:R.mt.split(';')[0]}));R.dur=msRecEl(R);
   const lk=$('#msLock');if(lk){lk.innerHTML=R.vid?CAMI:MIC;lk.title='Продолжить запись'}
-  if(R.vid){const box=$('#msRnd'),v=box.querySelector('video');v.srcObject=null;v.src=R.pv;v.muted=false;v.loop=false;v.pause();box.classList.add('pv');await msFixDur(v);v.currentTime=0;msRndRing(0)}
+  if(R.vid){const box=$('#msRnd'),v=box.querySelector('video');
+    if(R.cam)try{v.poster=R.cam.cv.toDataURL('image/jpeg',.8)}catch{}
+    v.autoplay=false;v.srcObject=null;v.src=R.pv;v.muted=false;v.loop=false;v.pause();box.classList.add('pv');await msFixDur(v);if(MS.rec!==R||!R.paused)return;v.currentTime=0;msRndRing(0)}
   else{R.au=new Audio(R.pv);R.au.preload='auto';await msFixDur(R.au)}
+  if(MS.rec!==R||!R.paused)return;
   const m=msRecMedia();if(m){m.ontimeupdate=()=>{const D=R.dur||1;R.pos=Math.min(1,m.currentTime/D);if(!R.vid&&R.tb!=null&&R.pos>=R.tb){m.pause();R.pos=R.ta||0}const tl=$('#msRecT');if(tl)tl.textContent=fdur(m.currentTime)+' / '+fdur(D);msRecWave();msRndRing(R.pos)};m.onended=()=>{R.pl=false;R.pos=0;msRecBar();msRndPP()};m.onpause=()=>{R.pl=false;const b=document.querySelector('.ms-rpp');if(b)b.innerHTML=PLAYI;msRndPP()};m.onplay=()=>{R.pl=true;const b=document.querySelector('.ms-rpp');if(b)b.innerHTML=PAUSEI;msRndPP()}}
   msRecBar();msRndPP();const tl=$('#msRecT');if(tl)tl.textContent=fdur(R.dur)}
 function msRndPP(){const R=MS.rec,b=document.querySelector('#msRnd .ms-rnd-pp');if(b&&R){b.hidden=!R.paused||R.pl;b.innerHTML=PLAYI}}
-function msRecPP(){const R=MS.rec;if(!R||!R.paused)return;const m=msRecMedia();if(!m)return;if(m.paused){const D=R.dur||0;if(R.pos>=(R.tb??1)-.005||R.pos<(R.ta||0))R.pos=R.ta||0;try{m.currentTime=R.pos*D}catch(e){}m.play().catch(()=>{})}else m.pause()}
+function msRecPP(){const R=MS.rec;if(!R||!R.paused)return;const m=msRecMedia();if(!m)return;if(m.paused){const D=R.dur||0;if(R.pos>=(R.tb??1)-.005||R.pos<(R.ta||0))R.pos=R.ta||0;try{m.currentTime=R.pos*D}catch(e){}m.play().catch(()=>{if(MS.rec===R&&R.paused)toast('Предпросмотр недоступен','x')})}else m.pause()}
 function msRecResume(){const R=MS.rec;if(!R||!R.paused)return;const m=msRecMedia();if(m){m.pause();m.ontimeupdate=m.onended=m.onplay=m.onpause=null}
-  if(R.vid){const box=$('#msRnd'),v=box.querySelector('video');v.removeAttribute('src');v.muted=true;v.srcObject=R.cam?R.cam.cs:R.st;v.style.transform=R.face==='user'?'':'none';v.play().catch(()=>{});box.classList.remove('pv')}
+  if(R.vid){const box=$('#msRnd'),v=box.querySelector('video');v.removeAttribute('src');v.removeAttribute('poster');v.autoplay=true;v.muted=true;v.srcObject=R.cam?R.cam.cs:R.st;v.style.transform=R.face==='user'?'':'none';v.play().catch(()=>{});box.classList.remove('pv')}
   R.au=null;R.paused=false;R.pl=false;R.ta=0;R.tb=null;R.seg0=Date.now();try{R.rec.resume()}catch(e){}const lk=$('#msLock');if(lk){lk.innerHTML=STOPI;lk.title='Пауза'}msRecBar();msRndPP();try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
 const FLIPI='<svg class="i" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 4v4h-4M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 async function msRecFlip(){const R=MS.rec;if(!R||!R.vid||!R.cam||R.flipping)return;R.flipping=1;const face=R.face==='environment'?'user':'environment';
@@ -4449,9 +4635,9 @@ function msRndRecBind(box){let sk=0;const ang=e=>{const r=box.getBoundingClientR
 async function msRecStop(cancel,held){const R=MS.rec;if(!R)return;MS.rec=null;clearInterval(R.iv);const c=$('#msComp');if(c)c.classList.remove('rec','recv','locked','paused');const b=$('#msRecBar');if(b)b.hidden=true;const lk=$('#msLock');if(lk)lk.remove();
   const pm=R.vid?null:R.au;if(pm)pm.pause();const flb=$('.ms-flip');if(flb)flb.remove();const rnd=$('#msRnd');if(rnd){const v=rnd.querySelector('video');if(v)v.pause();rnd.classList.add('off');setTimeout(()=>rnd.remove(),220)}
   const d=msRecEl(R);const done=new Promise(r=>R.rec.onstop=r);try{R.rec.stop()}catch(e){}await Promise.race([done,new Promise(r=>setTimeout(r,1500))]);R.st.getTracks().forEach(t=>t.stop());if(R.cam){R.cam.on=false;cancelAnimationFrame(R.cam.raf);R.cam.vs.getTracks().forEach(t=>t.stop());R.cam.cs.getTracks().forEach(t=>t.stop())}try{R.ch.nodes.forEach(n=>n.disconnect())}catch(e){}if(R.pv)URL.revokeObjectURL(R.pv);
-  if(cancel)return;if(d<.7){toast(R.vid?'Зажми и держи, чтобы записать кружок':'Зажми и держи, чтобы записать голосовое','mic');return}
+  if(cancel||R.chat!==MS.c)return;if(d<.7){toast(R.vid?'Зажми и держи, чтобы записать кружок':'Зажми и держи, чтобы записать голосовое','mic');return}
   const blob=new Blob(R.chunks,{type:R.mt.split(';')[0]});
-  if(R.vid){const ext=/mp4/.test(R.mt)?'mp4':'webm';const f=new File([blob],'circle.'+ext,{type:blob.type});const th=await msThumb(URL.createObjectURL(f),true);msAttach([{f,raw:true,rd:1,d:Math.round(d),th,once:R.once?1:0}]);return}
+  if(R.vid){const ext=/mp4/.test(R.mt)?'mp4':'webm';const f=new File([blob],'circle.'+ext,{type:blob.type});const url=URL.createObjectURL(f),th=await msThumb(url,true);URL.revokeObjectURL(url);if(MS.c!==R.chat)return;msAttach([{f,raw:true,rd:1,d:Math.round(d),th,once:R.once?1:0}]);return}
   const ext=/mp4/.test(R.mt)?'m4a':/ogg/.test(R.mt)?'ogg':'webm';
   const mx=Math.max(.02,...R.lv);const wf=Array.from({length:48},(_,i)=>{const seg=R.lv.slice(Math.floor(i*R.lv.length/48),Math.floor((i+1)*R.lv.length/48)+1);const v=seg.length?Math.max(...seg):0;return Math.min(9,Math.round(v/mx*9)).toString(36)}).join('');
   const ta=(R.ta||0),tb=(R.tb??1),trim=ta>.005||tb<.995;const wf2=trim?wf.slice(Math.floor(ta*48),Math.ceil(tb*48))||wf:wf;
@@ -4496,8 +4682,27 @@ function msRndSeekBind(ml){ml.addEventListener('pointerdown',e=>{const box=e.tar
   set(e);const mv=ev=>set(ev),up=()=>{box.removeEventListener('pointermove',mv);box.removeEventListener('pointerup',up);box._sk=Date.now()};box.addEventListener('pointermove',mv);box.addEventListener('pointerup',up)})}
 // проигрывание голосовых
 const MSV={a:null,k:null};
-function msVoiceSync(){if(!MSV.k)return;const el=document.querySelector(`.ms-voice[data-k="${MSV.k}"]`);if(!el)return;el.classList.add('pl');const b=el.querySelector('.ms-vplay');if(b&&MSV.a&&!MSV.a.paused)b.innerHTML=PAUSEI}
-function msVoiceTick(){const a=MSV.a;if(!a)return;const el=document.querySelector(`.ms-voice[data-k="${MSV.k}"]`);if(el){const R=MSV.R||{a:0,b:0},D=(R.b||a.duration||0)-R.a,p=D>0?Math.max(0,Math.min(1,(a.currentTime-R.a)/D)):0;const ab=el.querySelector('.ms-abar i');if(ab)ab.style.width=(p*100)+'%';const bars=el.querySelectorAll('.ms-bars i');const n=Math.round(p*bars.length);bars.forEach((b,i)=>b.classList.toggle('on',i<n));const sm=el.querySelector('small');if(sm&&!el.classList.contains('ms-aud'))sm.textContent=fdur(a.paused&&a.currentTime<=R.a?D:a.currentTime-R.a);else if(sm&&a.duration)sm.textContent=fdur(a.currentTime)+' / '+fdur(a.duration)}}
+function msPauseAudio(){
+  MSV.a?.pause();
+  $$('#msMsgs .ms-rnd video').forEach(v=>{if(!v.paused)v.pause()});
+}
+function msAudioClear(){
+  msPauseAudio();
+  const a=MSV.a;
+  if(a){a.onplaying=a.onpause=a.onended=a.ontimeupdate=null;a.removeAttribute('src');a.load()}
+  MSV.a=MSV.k=MSV.R=null;
+}
+function msVoiceSync(){
+  if(MSV.k==null||!MSV.a)return;
+  const el=document.querySelector(`#msMsgs .ms-voice[data-k="${MSV.k}"]`);
+  if(!el)return;
+  const active=!MSV.a.paused,b=el.querySelector('.ms-vplay');
+  el.classList.add('pl');el.classList.toggle('playing',active);
+  b.innerHTML=active?PAUSEI:PLAYI;
+  b.setAttribute('aria-label',active?'Пауза':'Воспроизвести');
+  msVoiceTick();
+}
+function msVoiceTick(){const a=MSV.a;if(!a||MSV.k==null)return;const el=document.querySelector(`#msMsgs .ms-voice[data-k="${MSV.k}"]`);if(el){const R=MSV.R||{a:0,b:0},D=(R.b||(Number.isFinite(a.duration)?a.duration:R.duration)||0)-R.a,p=D>0?Math.max(0,Math.min(1,(a.currentTime-R.a)/D)):0;const ab=el.querySelector('.ms-abar i');if(ab)ab.style.width=(p*100)+'%';const bars=el.querySelectorAll('.ms-bars i');const n=Math.round(p*bars.length);bars.forEach((b,i)=>b.classList.toggle('on',i<n));const sm=el.querySelector('small');if(sm&&!el.classList.contains('ms-aud'))sm.textContent=fdur(Math.max(0,a.currentTime-R.a))+' / '+(sm.dataset.duration||fdur(D));else if(sm&&a.duration)sm.textContent=fdur(a.currentTime)+' / '+fdur(a.duration)}}
 
 /* ---------- видео как в Telegram: в чате играет без звука по кругу, по нажатию — полноэкранный плеер ---------- */
 const GEAR='<svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.3 2.5h4l.4-2.5a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>';
@@ -4505,15 +4710,25 @@ const DOTS='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill
 const FWD='<svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M13 5l8 7-8 7v-4.2c-5.6 0-8.6 1.9-10 5.2.6-5.6 3.6-10 10-10.8z"/></svg>';
 const LOOPI='<svg class="i" viewBox="0 0 24 24"><path d="M4 12a6 6 0 0 1 6-6h8m-3-3 3 3-3 3M20 12a6 6 0 0 1-6 6H6m3 3-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let MSVO=null;
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('#msMsgs [data-act="ms-rplay"],#msMsgs [data-act="ms-vopen"]')){
+    e.preventDefault();if(!e.repeat)e.target.click();
+  }
+});
 function msVidObserve(){const ml=$('#msMsgs');if(!ml)return;MSVO=MSVO||new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!LS.get('msPref_saveData',false)&&LS.get('msPref_p_vid',false)&&!LS.get('msPref_power',0)){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{root:null,threshold:.35});
-  ml.querySelectorAll('.ms-vid video').forEach(v=>{if(v._o)return;v._o=1;MSVO.observe(v);const b=v.parentNode.querySelector('.ms-vdur');const upd=()=>{if(b&&v.duration)b.textContent=fdur(v.duration-v.currentTime)};v.addEventListener('loadedmetadata',upd);v.addEventListener('timeupdate',upd)})}
-function msVideo(m){const F=m.fl;if(!F)return;const src=F.local||msFile(F.id);const p=MS.peers[m.f]||{};const who=String(m.f)===String(MS.me)?(USR.name||'Вы'):p.name||'';
+  ml.querySelectorAll('.ms-vid video').forEach(v=>{if(v._o)return;v._o=1;MSVO.observe(v);const b=v.parentNode.querySelector('.ms-vdur');
+    if(!v.dataset.wired){v.dataset.wired='1';
+      v.addEventListener('playing',()=>v.parentElement?.classList.add('running'));
+      v.addEventListener('pause',()=>v.parentElement?.classList.remove('running'));
+    }else return;
+    const upd=()=>{if(b&&Number.isFinite(v.duration))b.textContent=fdur(v.duration-v.currentTime)};v.addEventListener('loadedmetadata',upd);v.addEventListener('timeupdate',upd)})}
+function msVideo(m){msPauseAudio();const F=m.fl;if(!F)return;const src=F.local||msFile(F.id);const p=MS.peers[m.f]||{};const who=String(m.f)===String(MS.me)?(USR.name||'Вы'):p.name||'';
   const ov=document.createElement('div');ov.className='ms-vv';
   ov.innerHTML=`<video src="${esc(src)}" playsinline autoplay ${F.th?`poster="${F.th}"`:''}></video>
     <div class="ms-vvtop"><button class="ib" data-v="x">${ico('left')}</button><div class="ms-vvt"><b>${esc(who)}</b><small>${new Date(m.t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} в ${msTime(m.t)}</small></div>
       ${m.i!=null?`<button class="ib" data-v="fwd" title="Переслать">${FWD}</button>`:''}<button class="ms-vsp" data-v="spd" title="Нажми — быстрее, зажми — выбрать скорость">1x</button><button class="ib" data-v="more">${DOTS}</button></div>
-    <button class="ms-vvc" data-v="pp">${PAUSEI}</button>
-    <div class="ms-vvbot"><div class="ms-vvpan lq"><div class="ms-vvsk"><span class="ms-vvtm">0:00</span><input type="range" min="0" max="1000" value="0" data-v="seek"><span class="ms-vvrm">-0:00</span></div><div class="ms-vvctl"><button type="button" class="ib" data-v="share" title="Поделиться"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v6.5A2 2 0 0 0 7 20.5h10a2 2 0 0 0 2-2V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ib" data-v="b10" title="Назад на 10 с"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" font-family="Inter,sans-serif">10</text></svg></button><button type="button" class="ib ms-vvpp" data-v="pp">${PAUSEI}</button><button type="button" class="ib" data-v="f10" title="Вперёд на 10 с"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" font-family="Inter,sans-serif">10</text></svg></button><button type="button" class="ib" data-v="pip" title="Картинка в картинке"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="11.5" width="7" height="5.5" rx="1.5" fill="currentColor"/></svg></button></div></div></div>
+    <button class="ms-vvc" aria-label="Воспроизведение и пауза" data-v="pp">${PAUSEI}</button>
+    <div class="ms-vvbot"><div class="ms-vvpan lq"><div class="ms-vvsk"><span class="ms-vvtm">0:00</span><input type="range" min="0" max="1000" value="0" data-v="seek" aria-label="Перемотка видео"><span class="ms-vvrm">-0:00</span></div><div class="ms-vvctl"><button type="button" class="ib" data-v="share" title="Поделиться"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v6.5A2 2 0 0 0 7 20.5h10a2 2 0 0 0 2-2V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ib" data-v="b10" title="Назад на 10 с"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" font-family="Inter,sans-serif">10</text></svg></button><button type="button" class="ib ms-vvpp" data-v="pp">${PAUSEI}</button><button type="button" class="ib" data-v="f10" title="Вперёд на 10 с"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" font-family="Inter,sans-serif">10</text></svg></button><button type="button" class="ib" data-v="pip" title="Картинка в картинке"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="11.5" width="7" height="5.5" rx="1.5" fill="currentColor"/></svg></button></div></div></div>
     <div class="ms-vvmenu" hidden></div>`;
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
   const v=ov.querySelector('video'),pp=ov.querySelector('.ms-vvc'),sk=ov.querySelector('[data-v=seek]'),tm=ov.querySelector('.ms-vvtm'),menu=ov.querySelector('.ms-vvmenu');
@@ -4752,7 +4967,7 @@ function msGestures(ml){let s=null,lastT=0,lastEl=null;
 // голосовые: скорость, перемотка по волне, обрезка (a..b), «непрослушанное»
 function msVoiceRange(m){const F=m&&m.fl||{};const a=+F.a||0,b=+F.b||0;return{a,b:b>a?b:0}}
 function msVoiceSeekBind(ml){ml.addEventListener('pointerdown',e=>{const bars=e.target.closest('.ms-voice .ms-bars');if(!bars)return;const v=bars.closest('.ms-voice');const k=v.dataset.k;if(MSV.k!==k||!MSV.a)return;e.stopPropagation();
-  const set=ev=>{const r=bars.getBoundingClientRect();const p=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width));const a=MSV.a,R=MSV.R||{a:0,b:0};const D=(R.b||a.duration||0)-R.a;if(D>0)a.currentTime=R.a+p*D;msVoiceTick()};set(e);bars.setPointerCapture(e.pointerId);
+  const set=ev=>{const r=bars.getBoundingClientRect();const p=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width));const a=MSV.a,R=MSV.R||{a:0,b:0};if(!a||MSV.k!==k)return;const D=(R.b||(Number.isFinite(a.duration)?a.duration:R.duration)||0)-R.a;if(D>0)a.currentTime=R.a+p*D;msVoiceTick()};set(e);bars.setPointerCapture(e.pointerId);
   const mv=ev=>set(ev),up=()=>{bars.removeEventListener('pointermove',mv);bars.removeEventListener('pointerup',up)};bars.addEventListener('pointermove',mv);bars.addEventListener('pointerup',up)})}
 // запись: «одноразовое» и обрезка на паузе
 function msRecOnce(){const R=MS.rec;if(!R)return;R.once=!R.once;const b=$('#msOnce');if(b)b.classList.toggle('on',R.once);toast(R.once?'Одноразовое: исчезнет после просмотра':'Обычное сообщение',R.once?'check':'chat')}
@@ -4806,8 +5021,8 @@ const AT={tab:'gal',sel:[],cam:null,pos:null};
 function msRecentMedia(kind){const out=[];for(const [c,L] of Object.entries(MS.msgs)){(L||[]).forEach(m=>{const F=m.fl;if(!F||m.d||m.i==null||!F.id)return;const im=/^(image|video)\//.test(F.ty)&&!F.rd&&!F.vo,au=/^audio\//.test(F.ty)&&!F.vo,doc=!im&&!au&&!F.vo&&!F.rd;
   if((kind==='media'&&im)||(kind==='audio'&&au)||(kind==='doc'&&doc))out.push({c,m})})}return out.sort((a,b)=>b.m.t-a.m.t).filter((x,i,a)=>a.findIndex(y=>y.m.fl.n===x.m.fl.n&&y.m.fl.sz===x.m.fl.sz)===i).slice(0,30)}
 function msAttachSheet(){msAttClose(true);AT.tab='gal';AT.sel=[];const ov=document.createElement('div');ov.className='ms-a2';ov.id='msAtt';
-  ov.innerHTML=`<div class="ms-a2bg" data-x></div><div class="ms-a2s"><i class="ms-a2grab"></i><div class="ms-a2h"><button type="button" class="ib lq" data-x title="Закрыть">${ico('x')}</button><b id="msAtTitle">Недавние</b><span></span></div><div class="ms-a2b" id="msAtBody"></div>
-    <div class="ms-a2bar" id="msAtBar" hidden><div class="ms-inp lq"><textarea rows="1" id="msAtCap" placeholder="Добавить подпись…"></textarea></div><button type="button" class="ms-a2sb" id="msAtSend">${ico('send')}<b>0</b></button></div>
+  ov.innerHTML=`<div class="ms-a2bg" data-x></div><div class="ms-a2s" role="dialog" aria-labelledby="msAtTitle"><i class="ms-a2grab"></i><div class="ms-a2h"><button type="button" class="ib lq" data-x title="Закрыть">${ico('x')}</button><b id="msAtTitle">Вложения</b><span></span></div><div class="ms-a2b" id="msAtBody"></div>
+    <div class="ms-a2bar" id="msAtBar" hidden><div class="ms-inp lq"><textarea rows="1" id="msAtCap" placeholder="Добавить подпись…"></textarea></div><button type="button" class="ms-a2sb" id="msAtSend" aria-label="Отправить выбранное">${ico('send')}<b>0</b></button></div>
     <nav class="ms-a2t lq" id="msAtTabs"><i class="ms-drop"></i>${AT_TABS.map(([k,n,c,i])=>`<button type="button" data-t="${k}" style="--c:${c}">${i}<span>${n}</span></button>`).join('')}</nav></div>`;
   document.body.appendChild(ov);requestAnimationFrame(()=>{ov.classList.add('on');setTimeout(()=>{if($('#msAtt')===ov)msAttTab(AT.tab)},30)});
   ov.addEventListener('click',e=>{if(e.target.closest('[data-x]'))return msAttClose();const t=e.target.closest('[data-t]');if(t)return msAttTab(t.dataset.t);const a=e.target.closest('[data-at]');if(a)msAttAct(a,e)});
@@ -4830,7 +5045,7 @@ function apvItems(){return [...document.querySelectorAll('.ms-a2it[data-md],.ms-
 const apvVid=x=>x.md?x.it.k==='v':/^video\//.test(x.m.fl.ty);
 async function apvSrc(x){if(!x.md)return msFile(x.m.fl.id);if(MD.full[x.key])return MD.full[x.key];const b=await mdRead(x.it);return MD.full[x.key]=URL.createObjectURL(b)}
 async function apvFile(x){if(!x.md){const r=await fetch(msFile(x.m.fl.id));if(!r.ok)throw new Error('Файл не загрузился');const b=await r.blob();return new File([b],x.m.fl.n||'photo.jpg',{type:x.m.fl.ty||b.type})}const b=await mdRead(x.it);return new File([b],x.it.n||'photo.jpg',{type:x.it.ty||b.type})}
-function msAttPrev(key){const L=apvItems();let idx=Math.max(0,L.findIndex(x=>x.key===key));if(!L.length)return;
+function msAttPrev(key){msPauseAudio();const L=apvItems();let idx=Math.max(0,L.findIndex(x=>x.key===key));if(!L.length)return;
   const ov=document.createElement('div');ov.className='ms-apv';ov.innerHTML=`<div class="ms-apvst"><div class="ms-apvm"></div></div>
     <div class="ms-apvtop"><button type="button" class="ib lq" data-p="x">${ico('left')}</button><b class="ms-apvn"></b><button type="button" class="ms-apvck" data-p="sel"><i></i></button></div>
     <div class="ms-apvbot"><button type="button" class="ib lq" data-p="edit" title="Изменить">${PEN}</button><div class="ms-inp lq"><textarea rows="1" placeholder="Добавить подпись…" data-p="cap"></textarea></div><button type="button" class="ms-a2sb" data-p="send">${ico('send')}<b></b></button></div>`;
@@ -4859,15 +5074,25 @@ async function mpvToggle(sp){const k=sp.dataset.k;if(MPV.k===k&&MPV.a){if(MPV.a.
   mpvStop();MPV.k=k;sp.innerHTML=ico('loader','s ldg');let u;try{if(k.startsWith('a:')){u=MD.aud[k]||(MD.aud[k]=URL.createObjectURL(await mdRead(MD.items.find(x=>x.k+':'+x.id===k))))}else{const [c,i]=k.split(':');const m=(MS.msgs[c]||[]).find(x=>x.i===+i);u=msFile(m.fl.id)}}catch(e){toast(e.message,'x');mpvStop();return}
   if(MPV.k!==k)return;const a=new Audio(u);MPV.a=a;a.ontimeupdate=()=>{if(a.duration)sp.style.setProperty('--p',(a.currentTime/a.duration*100)+'%')};a.onended=()=>mpvStop();a.play().then(()=>{sp.innerHTML=PAUSEI;sp.classList.add('pl')}).catch(()=>{toast('Не удалось воспроизвести','x');mpvStop()})}
 function msAttClose(now){mapGeoStop();mpvStop();const ov=$('#msAtt');if(AT.cam){AT.cam.getTracks().forEach(t=>t.stop());AT.cam=null}if(!ov)return;if(now){ov.remove();return}ov.classList.remove('on');setTimeout(()=>ov.remove(),320)}
-function msAttTab(t){AT.tab=t;AT.sel=[];msAttSendBtn();mpvStop();const tabs=$('#msAtTabs');if(!tabs)return;tabs.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const on=tabs.querySelector('.on'),d=tabs.querySelector('.ms-drop');
+function msGalleryActions(){
+  return `<div class="ma-choices">
+    <button type="button" data-at="cam"><svg viewBox="0 0 64 54" aria-hidden="true"><path fill="#d0bbff" d="M7 17Q7 11 13 11H20L24 5H40L44 11H51Q57 11 57 17V41Q57 47 51 47H13Q7 47 7 41Z"/><circle cx="32" cy="28" r="15" fill="#6242b9"/><circle cx="32" cy="28" r="11" stroke="#f4ecff" stroke-width="2.6" fill="#302659"/><circle cx="28" cy="24" r="3" fill="#c6a9ff"/><circle cx="49" cy="17" r="2" fill="white"/></svg><b>Камера</b><small>Снять сейчас</small></button>
+    <button type="button" data-at="pick" data-k="media"><svg viewBox="0 0 64 54" aria-hidden="true"><rect x="7" y="7" width="44" height="34" rx="8" fill="#749aef" transform="rotate(-13 29 24)"/><g transform="rotate(8 35 29)"><rect x="12" y="11" width="46" height="36" rx="8" fill="#e1faff"/><rect x="15" y="14" width="40" height="30" rx="6" fill="#78d8ea"/><circle cx="44" cy="22" r="5" fill="#fff5a8"/><path d="M15 35L28 22L49 44H21Q15 44 15 38" fill="#3275c8"/><path d="M29 44L45 30L55 38Q55 44 49 44" fill="#434ca7"/></g></svg><b>Фото и видео</b><small>С устройства</small></button>
+  </div>`;
+}
+function msAttTab(t){if(AT.tab!==t)mapGeoStop();AT.tab=t;AT.sel=[];msAttSendBtn();mpvStop();const tabs=$('#msAtTabs');if(!tabs)return;tabs.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const on=tabs.querySelector('.on'),d=tabs.querySelector('.ms-drop');
   if(on&&d){d.style.transform=`translateX(${on.offsetLeft}px)`;d.style.width=on.offsetWidth+'px';d.classList.remove('jelly');void d.offsetWidth;d.classList.add('jelly')}
   if(t!=='gal'&&AT.cam){AT.cam.getTracks().forEach(x=>x.stop());AT.cam=null}
-  const T=$('#msAtTitle'),B=$('#msAtBody');T.textContent={gal:'Недавние',file:'Файлы',geo:'Геопозиция',contact:'Контакты',music:'Музыка'}[t];msAttTab0(t,B)}
+  const T=$('#msAtTitle'),B=$('#msAtBody');B.dataset.tab=t;B.scrollTop=0;T.textContent={gal:'Вложения',file:'Файлы',geo:'Геопозиция',contact:'Контакты',music:'Музыка'}[t];msAttTab0(t,B);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===on)));
+  if(!$('#msgr')?.classList.contains('ms-reduced')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    B.animate?.([{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:195,easing:'ease-out'});
+}
 function msAttTab0(t,B){
   if(t==='gal'&&MD.on()){mdGallery(B);return}
   if(t==='music'&&MD.on()){mdMusic(B);return}
   B.onscroll=null;
-  if(t==='gal'){const R=msRecentMedia('media');MD.items=LOC.slice();B.innerHTML=`<div class="ms-a2g"><button type="button" class="ms-a2cam" aria-label="Камера" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button><button type="button" class="ms-a2tile" data-at="pick" data-k="media">${ico('grid')}<b>Выбрать</b><small>Фото и видео</small></button>${LOC.map(mdTile).join('')}${R.map(({c,m})=>{const v=m.fl.ty.startsWith('video/'),t=TC.get(m.fl.id);return `<button type="button" class="ms-a2it ld${t?'':' blur'}" data-at="sel" data-c="${c}" data-i="${m.i}" data-f="${m.fl.id}" data-v="${v?1:''}" style="background-image:url('${t||m.fl.th||''}')">${v?`<small>${m.fl.d?fdur(m.fl.d):''}</small>`:''}<i></i></button>`}).join('')}</div>${R.length||LOC.length?'':'<p class="ms-a2e">Нажми «Выбрать», чтобы добавить фото и видео с устройства</p>'}`;tcQueue();setTimeout(msAttCam,450)}
+  if(t==='gal'){const R=msRecentMedia('media');MD.items=LOC.slice();B.innerHTML=`${msGalleryActions()}${R.length||LOC.length?'<div class="ms-a2cap">Недавние</div>':''}<div class="ms-a2g">${LOC.map(mdTile).join('')}${R.map(({c,m})=>{const v=m.fl.ty.startsWith('video/'),t=TC.get(m.fl.id);return `<button type="button" class="ms-a2it ld${t?'':' blur'}" data-at="sel" data-c="${c}" data-i="${m.i}" data-f="${m.fl.id}" data-v="${v?1:''}" style="background-image:url('${t||m.fl.th||''}')">${v?`<small>${m.fl.d?fdur(m.fl.d):''}</small>`:''}<i></i></button>`}).join('')}</div>${R.length||LOC.length?'':`<div class="ms-a2l"><button type="button" data-at="pick" data-k="raw"><span style="--c:#7850d4">${ico('file')}</span><div><b>Отправить без сжатия</b><small>Фото и видео в исходном качестве</small></div>${ico('chev','s')}</button></div>`}`;tcQueue();}
   else if(t==='file'){const R=msRecentMedia('doc');B.innerHTML=`<div class="ms-a2l"><button type="button" data-at="pick" data-k="file"><span style="--c:#3e88f7">${ico('file')}</span><div><b>Выбрать файл</b><small>Любой файл до 12 МБ</small></div></button><button type="button" data-at="pick" data-k="raw"><span style="--c:#3e88f7">${ico('grid')}</span><div><b>Фото или видео без сжатия</b><small>Отправить как файл в исходном качестве</small></div></button></div>${R.length?`<div class="ms-a2cap">Недавние файлы</div><div class="ms-a2l">${R.map(({c,m})=>{const ext=((m.fl.n||'').match(/\.([a-z0-9]{1,5})$/i)||[])[1]||'';return `<button type="button" data-at="fwd" data-c="${c}" data-i="${m.i}"><span class="ms-fext" style="--c:${EXTC[ext.toLowerCase()]||'#3e88f7'}">${esc(ext.toUpperCase().slice(0,4)||'FILE')}</span><div><b>${esc(m.fl.n)}</b><small>${fsz(m.fl.sz)} · ${msWhen(m.t)}</small></div></button>`}).join('')}</div>`:''}`}
   else if(t==='music'){const R=msRecentMedia('audio');B.innerHTML=`<div class="ms-a2l"><button type="button" data-at="pick" data-k="audio"><span style="--c:#e93d82">${AT_TABS[4][3]}</span><div><b>Выбрать аудиофайл</b><small>MP3, M4A, WAV, OGG</small></div></button></div>${R.length?`<div class="ms-a2cap">Недавняя музыка</div><div class="ms-a2l">${R.map(({c,m})=>`<button type="button" data-at="fwd" data-c="${c}" data-i="${m.i}"><span class="ms-mpv" role="button" data-at="mprev" data-k="${c}:${m.i}" style="--c:#e93d82">${PLAYI}</span><div><b>${esc(m.fl.n.replace(/\.[a-z0-9]+$/i,''))}</b><small>${fsz(m.fl.sz)}</small></div></button>`).join('')}</div>`:''}`}
   else if(t==='contact'){const ids=[...new Set(MS.chats.map(c=>String(c.p)))].filter(id=>id!==String(MS.me)&&MS.peers[id]&&!MS.peers[id].gone);B.innerHTML=`<label class="ms-a2q lq">${ico('search','s')}<input id="msAtQ" placeholder="Поиск контактов"></label><div class="ms-a2l" id="msAtCt">${ids.map(id=>{const p=MS.peers[id];return `<button type="button" data-at="contact" data-id="${id}">${msAva(p,'sm')}<div><b>${msName(p)}</b><small>ID ${id}</small></div></button>`}).join('')||'<p class="ms-a2e">Пока нет контактов</p>'}</div>`;
@@ -4916,7 +5141,6 @@ async function geoTab(B){let st='prompt';try{st=(await navigator.permissions.que
   if(st==='granted'||AT.geoAsked||(+LS.get('msGeoOk',0)&&st!=='denied'))return msAttTabGeo(B);
   B.innerHTML=`<div class="ms-a2ask"><div class="ce-orb" style="color:#30a46c">${AT_TABS[2][3]}</div><b>Предоставьте доступ к геопозиции, чтобы пользоваться этим</b>${st==='denied'?'<span>Доступ запрещён. Разреши геопозицию для Mundora в настройках браузера или телефона.</span>':''}<button type="button" class="ms-a2btn" data-at="geoask">Предоставить доступ</button></div>`}
 function msAttTabGeo(B){mapOpen(B)}
-async function msAttCam(){const v=document.querySelector('.ms-a2cam video');if(!v||!navigator.mediaDevices)return;try{AT.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640}}});if(AT.tab!=='gal'||!$('#msAtt')){AT.cam.getTracks().forEach(t=>t.stop());AT.cam=null;return}v.srcObject=AT.cam;v.play().catch(()=>{});v.parentNode.classList.add('oncam')}catch(e){}}
 function msAttSendBtn(){const bar=$('#msAtBar');if(!bar)return;const n=AT.sel.length;bar.hidden=!n;$('#msAtt').classList.toggle('sel',n>0);bar.querySelector('b').textContent=n}
 async function msAttAct(a,e){const k=a.dataset.at;
   if((k==='sel'||k==='mdsel')&&e&&!e.target.closest('i'))return msAttPrev(k==='mdsel'?a.dataset.md:a.dataset.c+':'+a.dataset.i);
@@ -4937,11 +5161,11 @@ async function msAttSendSel(){const cap=(($('#msAtCap')||{}).value||'').trim();c
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#msAtSend'))msAttSendSel()});
 function msSendText(x){if(!MS.c)return;$('#msBotCmd')?.remove();return msQueueText(x,null)}
 // встроенная камера: снять фото и сразу в редактор с подписью
-async function msCamera(){let st=null,face='environment';const ov=document.createElement('div');ov.className='ms-camv';ov.innerHTML=`<video playsinline autoplay muted></video><div class="ms-camtop"><button class="ib lq" data-c="x">${ico('x')}</button></div><div class="ms-cambot"><span></span><button class="ms-shut" data-c="shot" aria-label="Снять"></button><button class="ib lq" data-c="flip">${FLIPI}</button></div>`;document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
-  const v=ov.querySelector('video');const start=async()=>{if(st)st.getTracks().forEach(t=>t.stop());try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1920},height:{ideal:1080}}});v.srcObject=st;v.style.transform=face==='user'?'scaleX(-1)':'';v.play().catch(()=>{})}catch(e){toast('Нет доступа к камере — разреши её в настройках','x');close()}};
-  const close=()=>{if(st)st.getTracks().forEach(t=>t.stop());ov.classList.remove('on');setTimeout(()=>ov.remove(),250)};await start();
+async function msCamera(){msPauseAudio();let st=null,face='environment';const ov=document.createElement('div');ov.className='ms-camv';ov.innerHTML=`<video playsinline autoplay muted></video><div class="ms-camtop"><button class="ib lq" data-c="x">${ico('x')}</button></div><div class="ms-cambot"><span></span><button class="ms-shut" data-c="shot" aria-label="Снять"></button><button class="ib lq" data-c="flip">${FLIPI}</button></div>`;document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
+  const v=ov.querySelector('video');let generation=0;const start=async()=>{const token=++generation;if(st)st.getTracks().forEach(t=>t.stop());try{const next=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1920},height:{ideal:1080}}});if(token!==generation||!ov.isConnected){next.getTracks().forEach(t=>t.stop());return}st=next;v.srcObject=st;v.style.transform=face==='user'?'scaleX(-1)':'';v.play().catch(()=>{})}catch(e){toast('Нет доступа к камере — разреши её в настройках','x');close()}};
+  const close=()=>{generation++;if(st)st.getTracks().forEach(t=>t.stop());ov.classList.remove('on');setTimeout(()=>ov.remove(),250)};start();
   ov.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;if(k==='x')return close();if(k==='flip'){face=face==='user'?'environment':'user';return start()}
-    if(k==='shot'){const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;const g=cv.getContext('2d');if(face==='user'){g.translate(cv.width,0);g.scale(-1,1)}g.drawImage(v,0,0);ov.classList.add('flash');const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));close();if(blob)msCompose(new File([blob],'photo.jpg',{type:'image/jpeg'}))}})}
+    if(k==='shot'){if(!v.videoWidth||!v.videoHeight)return;const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;const g=cv.getContext('2d');if(face==='user'){g.translate(cv.width,0);g.scale(-1,1)}g.drawImage(v,0,0);ov.classList.add('flash');const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));close();if(blob)msCompose(new File([blob],'photo.jpg',{type:'image/jpeg'}))}})}
 // карточки геопозиции и контакта в сообщении
 function msMapHTML(lat,lon,z=15){const n=2**z,xf=(lon+180)/360*n,yr=lat*Math.PI/180,yf=(1-Math.log(Math.tan(yr)+1/Math.cos(yr))/Math.PI)/2*n;const tx=Math.floor(xf),ty=Math.floor(yf),ox=(xf-tx)*256,oy=(yf-ty)*256;let t='';
   for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)t+=`<img src="https://tile.openstreetmap.org/${z}/${tx+dx}/${ty+dy}.png" alt="" style="left:calc(50% + ${(dx*256-ox)}px);top:calc(50% + ${(dy*256-oy)}px)" loading="lazy">`;
@@ -4965,8 +5189,8 @@ function mdAskHTML(what){return `<div class="ms-a2ask"><div class="ce-orb">${wha
 function mdLoad(kind,more){if(!more){MD.items=[];MD.off=0;MD.done=false}if(MD.done)return[];let L=[];try{L=JSON.parse(MundoraMedia.list(kind,MD.off,90))}catch(e){}MD.off+=L.length;if(L.length<90)MD.done=true;MD.items=MD.items.concat(L);return L}
 function mdTile(it){const k=it.k+':'+it.id,t=MD.thumbs[k];return `<button type="button" class="ms-a2it${t?' ld':''}" data-at="mdsel" data-md="${k}" ${t?`style="background-image:url('${t}')"`:''}>${it.k==='v'?`<small>${ico('play','s')}</small>`:''}<i></i></button>`}
 function mdThumbs(L){const need=L.map(it=>it.k+':'+it.id).filter(k=>!MD.thumbs[k]);for(let i=0;i<need.length;i+=24)MundoraMedia.thumbs(need.slice(i,i+24).join(','))}
-function mdGallery(B){const P=mdPerm();if(P.media==='no'){B.innerHTML=`<div class="ms-a2g"><button type="button" class="ms-a2cam" aria-label="Камера" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button><button type="button" class="ms-a2tile" data-at="pick" data-k="media">${ico('grid')}<b>Выбрать</b><small>Фото и видео</small></button></div>${mdAskHTML('media')}`;setTimeout(msAttCam,450);return}
-  const L=mdLoad('media');B.innerHTML=`${P.media==='some'?`<div class="ms-a2part">Открыт доступ только к выбранным фото. <button type="button" data-at="mdask">Изменить</button></div>`:''}<div class="ms-a2g" id="mdGrid"><button type="button" class="ms-a2cam" aria-label="Камера" data-at="cam"><video muted playsinline autoplay></video><span>${CAM}</span></button>${L.map(mdTile).join('')}</div>${L.length?'':'<p class="ms-a2e">В галерее пока пусто</p>'}`;mdThumbs(L);setTimeout(msAttCam,450);
+function mdGallery(B){const P=mdPerm();if(P.media==='no'){B.innerHTML=`${msGalleryActions()}${mdAskHTML('media')}`;;return}
+  const L=mdLoad('media');B.innerHTML=`${P.media==='some'?`<div class="ms-a2part">Открыт доступ только к выбранным фото. <button type="button" data-at="mdask">Изменить</button></div>`:''}${msGalleryActions()}<div class="ms-a2g" id="mdGrid">${L.map(mdTile).join('')}</div>${L.length?'':'<p class="ms-a2e">В галерее пока пусто</p>'}`;mdThumbs(L);;
   B.onscroll=()=>{if(AT.tab!=='gal'||MD.done||B.scrollTop+B.clientHeight<B.scrollHeight-400)return;const N=mdLoad('media',1);$('#mdGrid')?.insertAdjacentHTML('beforeend',N.map(mdTile).join(''));mdThumbs(N)}}
 function mdMusic(B){const P=mdPerm();if(!P.audio){B.innerHTML=`<div class="ms-a2l"><button type="button" data-at="pick" data-k="audio"><span style="--c:#e93d82">${AT_TABS[4][3]}</span><div><b>Выбрать аудиофайл</b><small>MP3, M4A, WAV, OGG</small></div></button></div>${mdAskHTML('audio')}`;return}
   const L=mdLoad('audio');B.innerHTML=`<label class="ms-a2q lq">${ico('search','s')}<input id="mdQ" placeholder="Поиск музыки"></label><div class="ms-a2l" id="mdAud">${L.map(it=>`<button type="button" data-at="mdsend" data-md="a:${it.id}"><span class="ms-mpv" role="button" data-at="mprev" data-k="a:${it.id}" style="--c:#e93d82">${PLAYI}</span><div><b>${esc(it.title||it.n)}</b><small>${esc(it.artist&&it.artist!=='<unknown>'?it.artist+' · ':'')}${fdur(it.d||0)} · ${fsz(it.sz)}</small></div></button>`).join('')||'<p class="ms-a2e">Музыки на телефоне не нашлось</p>'}</div>`;
@@ -5387,13 +5611,53 @@ const MS_ACT={
     if(m._j){msPaintMsgs();return msRun(m._j,m)}
     msPost(m,{to:MS.peer,x:m.x,...(m.r!=null?{r:m.r}:{})});msPaintMsgs()},
   'ms-rplay'(el){const v=el,box=v.closest('.ms-rnd');if(!box)return;if(box._sk&&Date.now()-box._sk<500)return;$$('.ms-rnd video').forEach(o=>{if(o!==v&&!o.paused){o.pause();o.closest('.ms-rnd').classList.remove('pl')}});
-    if(v.paused){v.muted=false;v.play().catch(()=>{});box.classList.add('pl','big');const ring=box.querySelector('circle');v.ontimeupdate=()=>{if(ring&&v.duration)ring.style.strokeDashoffset=String(302*(1-v.currentTime/v.duration));const sm=box.querySelector('small');if(sm)sm.textContent=fdur(v.currentTime)};v.onended=()=>{box.classList.remove('pl','big');if(ring)ring.style.strokeDashoffset='302';const cm=msFind(box.dataset.k);if(cm&&cm.fl&&cm.fl.once)msOnceDone(cm)}}
+    if(v.paused){
+      MSV.a?.pause();v.muted=false;
+      const sync=()=>{box.classList.toggle('pl',!v.paused);v.setAttribute('aria-label',v.paused?'Воспроизвести видеокружок':'Пауза')};
+      v.onplaying=()=>{box.classList.add('big');sync();const ml=$('#msMsgs');if(ml&&ml.scrollHeight-ml.scrollTop-ml.clientHeight<50)box.scrollIntoView({block:'nearest'})};
+      v.onpause=sync;
+      v.play().catch(err=>{sync();if(err.name!=='AbortError')toast('Не удалось открыть видеокружок','x')});const ring=box.querySelector('circle');v.ontimeupdate=()=>{const duration=Number.isFinite(v.duration)?v.duration:+v.dataset.d;if(ring&&duration>0)ring.style.strokeDashoffset=String(302*(1-v.currentTime/duration));const sm=box.querySelector('small');if(sm)sm.textContent=fdur(v.currentTime)};v.onended=()=>{box.classList.remove('pl','big');box.querySelector('small').textContent=fdur(+v.dataset.d||v.duration);if(ring)ring.style.strokeDashoffset='302';const cm=msFind(box.dataset.k);if(cm&&cm.fl&&cm.fl.once)msOnceDone(cm)}}
     else{v.pause();box.classList.remove('pl')}},
-  'ms-vplay'(el){const k=el.dataset.k,src=el.dataset.src;if(!src)return;
-    if(MSV.k===k&&MSV.a){if(MSV.a.paused){MSV.a.play();el.innerHTML=PAUSEI}else{MSV.a.pause();el.innerHTML=PLAYI}return}
-    if(MSV.a){MSV.a.pause();const pb=document.querySelector(`.ms-voice[data-k="${MSV.k}"] .ms-vplay`);if(pb)pb.innerHTML=PLAYI}
-    const vm=msFind(k);const VR=msVoiceRange(vm);const a=new Audio(src);a.preload='auto';a.playbackRate=MS.rate;a.defaultPlaybackRate=MS.rate;MSV.a=a;MSV.k=k;MSV.R=VR;if(vm&&vm.i!=null){msHeardAdd(MS.c+':'+vm.i);const u=document.querySelector(`.ms-voice[data-k="${k}"] .ms-unh`);if(u)u.remove()}
-    const fin=()=>{a.pause();el.innerHTML=PLAYI;MSV.k=null;msVoiceTick();if(vm&&vm.fl&&vm.fl.once)msOnceDone(vm)};if(VR.a)a.addEventListener('loadedmetadata',()=>{a.currentTime=VR.a},{once:true});a.ontimeupdate=()=>{if(VR.b&&a.currentTime>=VR.b)return fin();msVoiceTick()};a.onended=fin;document.querySelector(`.ms-voice[data-k="${k}"]`)?.classList.add('pl');a.play().then(()=>{el.innerHTML=PAUSEI}).catch(()=>toast('Не удалось воспроизвести','x'))},
+  'ms-vplay'(el){
+    const k=el.dataset.k,src=el.dataset.src;
+    if(!src||el.querySelector('.ms-prog'))return;
+    const play=a=>a.play().catch(err=>{
+      if(a!==MSV.a)return;
+      msVoiceSync();
+      if(err.name!=='AbortError')toast('Не удалось воспроизвести','x');
+    });
+    if(MSV.k===k&&MSV.a){
+      if(MSV.a.paused){msPauseAudio();play(MSV.a)}else MSV.a.pause();
+      return;
+    }
+    const last=MSV.k;
+    if(last!=null){
+      const old=document.querySelector(`#msMsgs .ms-voice[data-k="${last}"]`);
+      if(old){old.classList.remove('playing','pl');const b=old.querySelector('.ms-vplay');b.innerHTML=PLAYI;b.setAttribute('aria-label','Воспроизвести');
+        old.querySelectorAll('.ms-bars i.on').forEach(i=>i.classList.remove('on'));
+        const time=old.querySelector('small');if(time?.dataset.duration)time.textContent=time.dataset.duration;
+        const bar=old.querySelector('.ms-abar i');if(bar)bar.style.width='0%'}
+    }
+    msAudioClear();
+    const vm=msFind(k),VR=msVoiceRange(vm),a=new Audio(src),chat=MS.c;
+    VR.duration=Number(vm?.fl?.d)||0;
+    a.preload='auto';a.playbackRate=MS.rate;a.defaultPlaybackRate=MS.rate;
+    Object.assign(MSV,{a,k,R:VR});
+    const fin=()=>{
+      if(a!==MSV.a)return;
+      a.pause();a.currentTime=VR.a;msVoiceSync();
+      if(vm?.fl?.once){msAudioClear();msOnceDone(vm)}
+    };
+    if(VR.a)a.addEventListener('loadedmetadata',()=>{if(a===MSV.a)a.currentTime=VR.a},{once:true});
+    a.onplaying=()=>{
+      if(a!==MSV.a||MS.c!==chat)return;
+      if(vm?.fl?.vo&&vm.i!=null){msHeardAdd(chat+':'+vm.i);el.closest('.ms-voice')?.querySelector('.ms-unh')?.remove()}
+      msVoiceSync();
+    };
+    a.onpause=()=>{if(a===MSV.a)msVoiceSync()};
+    a.ontimeupdate=()=>{if(a!==MSV.a)return;if(VR.b&&a.currentTime>=VR.b)return fin();msVoiceTick()};
+    a.onended=fin;play(a);
+  },
   'ms-save'(el){closeSheet();msSelClose();const m=msFind(el.dataset.k);if(m)msSaveFile(m)},
   'ms-view'(el){const m=msFind(el.dataset.k);if(!m||!m.fl)return;const src=m.fl.local||msFile(m.fl.id);const v=document.createElement('div');v.className='ms-viewer';
     v.innerHTML=`<img src="${esc(src)}" alt=""><div class="ms-vtop"><button class="ms-gbtn lq" data-x>${ico('x')}<span>Закрыть</span></button><button class="ms-gbtn lq" data-s>${ico('down')}<span>Сохранить</span></button></div>${m.x?`<div class="ms-vcap">${esc(m.x)}</div>`:''}`;
